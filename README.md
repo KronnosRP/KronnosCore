@@ -8,6 +8,7 @@
 [![FiveM](https://img.shields.io/badge/FiveM-build%202802-orange.svg)](https://fivem.net)
 [![Banco](https://img.shields.io/badge/banco-MySQL%20%2F%20MariaDB-4479A1.svg)](https://mariadb.org)
 [![Versão](https://img.shields.io/badge/vers%C3%A3o-v1.0.0-green.svg)](CHANGELOG.md)
+[![Download](https://img.shields.io/badge/download-assets%20%2B%20mods-2ea44f?logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1k8QAi_tgYtXJ836i1VwRzvZ0YksFToj9/view?usp=sharing)
 
 [Visão geral](#visão-geral) • [Funcionalidades](#funcionalidades) • [Instalação](#instalação) • [Configuração](#configuração) • [Documentação](#documentação)
 
@@ -97,7 +98,7 @@ O código é publicado para uso em servidor próprio, estudo técnico e adaptaç
 ### 1. Baixe o código
 
 ```powershell
-git clone https://github.com/USUARIO/KronnosCore.git
+git clone https://github.com/MamuteRP/KronnosCore.git
 cd KronnosCore
 ```
 
@@ -132,7 +133,7 @@ Passo a passo detalhado: [docs/INSTALACAO.md](docs/INSTALACAO.md).
 
 A pasta `server-data/resources/[-KronnosMods]` contém mapas, viaturas, fardas e favelas. Por causa do tamanho (~5,5 GB), ela **não é versionada no Git** e é publicada como um ZIP no Google Drive.
 
-1. Baixe `KronnosMods.zip` no link **LINK_DO_DRIVE**.
+1. Baixe o [pacote de assets no Google Drive](https://drive.google.com/file/d/1k8QAi_tgYtXJ836i1VwRzvZ0YksFToj9/view?usp=sharing) — arquivo `KronnosMods.zip`.
 2. Extraia com o instalador:
 
 ```powershell
@@ -141,25 +142,24 @@ powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -Archive C:\
 
 O script extrai em `server-data\resources\[-KronnosMods]` e aceita `.zip` ou `.7z`, com ou sem a pasta `[-KronnosMods]` na raiz do arquivo.
 
-Conferência de integridade:
+Conferência de integridade (opcional):
 
 ```powershell
 Get-FileHash C:\Downloads\KronnosMods.zip -Algorithm SHA256
 ```
 
-Compare com o hash publicado: `SHA256_DO_ARQUIVO`.
+Guarde o hash exibido. Se um hash for divulgado junto ao download, compare os dois valores antes de extrair.
 
-Download direto com validação:
+Download direto pelo instalador:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 `
-  -Url "https://drive.usercontent.google.com/download?id=ID_DO_ARQUIVO&export=download&confirm=t" `
-  -Sha256 SHA256_DO_ARQUIVO
+  -Url "https://drive.usercontent.google.com/download?id=1k8QAi_tgYtXJ836i1VwRzvZ0YksFToj9&export=download&confirm=t"
 ```
 
 Instalação manual: extraia o ZIP e copie a pasta `[-KronnosMods]` para `server-data\resources`.
 
-> Os marcadores `LINK_DO_DRIVE`, `SHA256_DO_ARQUIVO` e `ID_DO_ARQUIVO` são preenchidos pelo mantenedor após o upload. Nunca versione o pacote no Git.
+> O pacote tem cerca de 5,5 GB. Se o Drive exibir aviso de cota excedida, faça uma cópia do arquivo na sua conta ou tente o download mais tarde. Nunca versione o ZIP no Git.
 
 ## Configuração
 
