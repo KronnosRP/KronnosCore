@@ -117,7 +117,7 @@ O `KronnosCore.rar` já contém `server-data`, todos os recursos versionados e a
 Indicado para acompanhar atualizações via Git.
 
 ```powershell
-git clone https://github.com/MamuteRP/KronnosCore.git
+git clone https://github.com/KronnosRP/KronnosCore.git
 cd KronnosCore
 ```
 
