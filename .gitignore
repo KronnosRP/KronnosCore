@@ -6,9 +6,8 @@ server-data/logs/
 server-data/server.cfg
 server-data/.replxx_history
 
-# Assets grandes (distribuidos via GitHub Releases)
+# Assets grandes (distribuidos via Google Drive)
 server-data/resources/\[-KronnosMods\]/
-assets-release/
 *.7z
 *.7z.*
 *.zip

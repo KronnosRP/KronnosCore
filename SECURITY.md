@@ -2,7 +2,7 @@
 
 ## Versões suportadas
 
-Apenas a versão mais recente publicada em Releases recebe correções de segurança.
+Apenas a versão mais recente recebe correções de segurança.
 
 ## Como reportar
 
@@ -16,7 +16,7 @@ Não abra issue pública para vulnerabilidades exploráveis. Envie um relato pri
 
 Canal: mensagem direta para a staff no Discord da Kronnos Solutions — https://discord.gg/S2dMBN7uFD.
 
-Você receberá confirmação de recebimento em até 7 dias. Correções são publicadas em uma Release e registradas no `CHANGELOG.md`, com crédito ao autor do relato quando autorizado.
+Você receberá confirmação de recebimento em até 7 dias. Correções são publicadas no repositório e registradas no `CHANGELOG.md`, com crédito ao autor do relato quando autorizado.
 
 ## Escopo
 

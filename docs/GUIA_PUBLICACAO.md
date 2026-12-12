@@ -9,20 +9,21 @@ O KronnosCore está preparado para publicação:
 - código malicioso removido ou neutralizado;
 - manifests quebrados corrigidos;
 - assets de 5,5 GB separados do histórico Git;
-- scripts de empacotamento e instalação prontos;
-- auditor estático sem FAIL.
+- `scripts/install-assets.ps1` testado com `.zip`, `.7z`, hash válido e hash inválido;
+- auditor estático sem FAIL;
+- commit inicial e tag `v1.0.0` criados localmente.
 
-O que ainda depende do responsável: rotacionar credenciais expostas, confirmar licenças de terceiros, testar em servidor FiveM real e executar o primeiro commit/push.
+O que ainda depende do responsável: compactar e enviar os assets para o Google Drive, rotacionar credenciais expostas, confirmar licenças de terceiros, testar em servidor FiveM real, criar o repositório remoto e enviar o código.
 
 ## 2. Estratégia de publicação
 
 | Conteúdo | Onde fica |
 |---|---|
-| Código, docs, configs de exemplo, `[-KronnosFamework]`, `[Kronnos_scripts]`, `[kronnos_module]`, `[smartphone]` | Repositório Git (~125 MB) |
-| `server-data/resources/[-KronnosMods]` (~5,5 GB) | GitHub Releases, em partes de até 1,8 GB |
-| `server.cfg`, `smartphone/config.json`, cache, db, logs, backups | Fora do Git e fora da Release |
+| Código, docs, configs de exemplo, `[-KronnosFamework]`, `[Kronnos_scripts]`, `[kronnos_module]`, `[smartphone]` | Repositório Git (~105 MB) |
+| `server-data/resources/[-KronnosMods]` (~5,5 GB) | ZIP único no Google Drive |
+| `server.cfg`, `smartphone/config.json`, cache, db, logs, backups | Fora do Git e fora do Drive público |
 
-O GitHub recomenda repositórios abaixo de 1 GB e limita cada asset de Release a 2 GB. Por isso o pacote de assets é dividido com 7-Zip.
+O GitHub recomenda repositórios abaixo de 1 GB e bloqueia arquivos acima de 100 MB. Por isso os assets ficam em um ZIP no Drive e o instalador apenas baixa/extrai o pacote.
 
 ## 3. Checklist antes de publicar
 
@@ -57,15 +58,15 @@ O GitHub recomenda repositórios abaixo de 1 GB e limita cada asset de Release a
 - [ ] Preservar LICENSE, NOTICE e copyrights de terceiros.
 - [ ] Revisar a convivência entre MIT própria, LGPL-3.0 e AGPL-3.0.
 
-## 4. Primeiro commit
+## 4. Commit e envio do código
 
-O commit inicial já foi criado localmente:
+O commit inicial e a tag `v1.0.0` já existem. Confira com:
 
-```text
-aba2ee2 chore: prepare KronnosCore for public release
+```powershell
+git -C C:\BASE\KronnosCore log --oneline --decorate
 ```
 
-Para conferir o estado a qualquer momento:
+Para conferir o estado:
 
 ```powershell
 $repo = 'C:\BASE\KronnosCore'
@@ -82,82 +83,92 @@ git -C $repo gc --prune=now
 git -C $repo add .
 git -C $repo status
 git -C $repo commit -m "chore: prepare KronnosCore for public release"
-```
-
-Crie a tag da versão depois do commit final:
-
-```powershell
 git -C $repo tag -a v1.0.0 -m "KronnosCore v1.0.0"
 ```
 
-## 5. Criar o repositório remoto
-
-1. Crie um repositório vazio no GitHub, sem README, licença ou `.gitignore`.
-2. Adicione o remote e envie a branch:
+Crie um repositório vazio no GitHub, sem README, licença ou `.gitignore`, e envie:
 
 ```powershell
 git -C C:\BASE\KronnosCore remote add origin https://github.com/USUARIO/KronnosCore.git
-git -C C:\BASE\KronnosCore push -u origin main
+git -C C:\BASE\KronnosCore push -u origin main --tags
 ```
 
-3. Confira no GitHub se `server.cfg`, `config.json` e `[-KronnosMods]` estão ausentes.
+Confira no GitHub se `server.cfg`, `config.json` e `[-KronnosMods]` estão ausentes.
 
-## 6. Empacotar os assets
+## 5. Compactar os assets
 
-Requisito: [7-Zip](https://7-zip.org/) instalado.
+Compacte a pasta:
+
+```text
+C:\BASE\KronnosCore\server-data\resources\[-KronnosMods]
+```
+
+Recomendações:
+
+- use ZIP (Explorer, 7-Zip ou WinRAR) e mantenha a pasta `[-KronnosMods]` na raiz do arquivo;
+- nome sugerido: `KronnosMods.zip`;
+- não inclua `server.cfg`, `config.json`, cache, logs ou bancos;
+- o instalador aceita `.zip` e `.7z`, com ou sem a pasta raiz.
+
+Gere o hash para publicar junto com o link:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File C:\BASE\KronnosCore\scripts\pack-assets.ps1
+Get-FileHash C:\caminho\KronnosMods.zip -Algorithm SHA256 | Format-List
 ```
 
-Saída esperada em `assets-release/`:
+O campo `Hash` é o valor que o usuário final compara.
+
+## 6. Publicar no Google Drive
+
+1. Envie `KronnosMods.zip` para o Google Drive.
+2. Clique com o botão direito no arquivo → **Compartilhar**.
+3. Em **Acesso geral**, escolha **Qualquer pessoa com o link**.
+4. Copie o link e guarde também o ID do arquivo (trecho entre `/d/` e `/view`).
+5. Opcional: crie uma cópia do arquivo como backup em outra conta.
+
+Para download direto pelo instalador, monte a URL no formato:
 
 ```text
-KronnosMods.7z.001
-KronnosMods.7z.002
-...
-SHA256SUMS.txt
+https://drive.usercontent.google.com/download?id=ID_DO_ARQUIVO&export=download&confirm=t
 ```
 
-O script preserva a pasta `[-KronnosMods]` na raiz do arquivo e gera partes de até 1,8 GB.
+O Drive exibe aviso de verificação em arquivos grandes; o parâmetro `confirm=t` evita a página intermediária. Se o download automático falhar, baixe pelo navegador e use `-Archive`.
 
-O pacote já foi gerado em `assets-release/` e validado:
+> Arquivos muito baixados podem esbarrar na cota de download do Drive ("exceeded quota"). Se isso acontecer, mantenha uma cópia do ZIP em outra conta ou serviço e atualize o link do README.
 
-```text
-KronnosMods.7z.001   1.800,0 MB
-KronnosMods.7z.002   1.800,0 MB
-KronnosMods.7z.003     944,3 MB
-SHA256SUMS.txt
+## 7. Atualizar o README
+
+Substitua os marcadores no README:
+
+- `LINK_DO_DRIVE` → link de compartilhamento do ZIP;
+- `SHA256_DO_ARQUIVO` → hash gerado no passo 5;
+- `ID_DO_ARQUIVO` → ID do arquivo no Drive.
+
+Depois registre no Git:
+
+```powershell
+git -C C:\BASE\KronnosCore add README.md
+git -C C:\BASE\KronnosCore commit -m "docs: add assets download link"
+git -C C:\BASE\KronnosCore push
 ```
-
-O teste de integridade do 7-Zip retornou `Everything is Ok` para 7.879 arquivos e os três hashes conferem com o `SHA256SUMS.txt`. O conteúdo da raiz é apenas `[-KronnosMods]`.
-
-## 7. Publicar a Release
-
-1. No GitHub, abra **Releases → Draft a new release**.
-2. Crie a tag `v1.0.0`.
-3. Título: `KronnosCore v1.0.0`.
-4. Anexe **todas** as partes `KronnosMods.7z.*` e o `SHA256SUMS.txt`.
-5. Publique a release.
-6. Copie a URL da release para o README, se desejar.
 
 ## 8. Instalação para o usuário final
-
-Com o repositório publicado:
 
 ```powershell
 git clone https://github.com/USUARIO/KronnosCore.git
 cd KronnosCore
-powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -Repo USUARIO/KronnosCore
+powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -Archive C:\Downloads\KronnosMods.zip
 ```
 
-O instalador baixa a release `latest`, confere os SHA256, extrai em `server-data/resources` e valida a pasta `[-KronnosMods]`.
-
-Se o usuário preferir baixar manualmente:
+Ou, com link direto e verificação:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -PartsDirectory C:\Downloads\kronnos-assets
+powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 `
+  -Url "https://drive.usercontent.google.com/download?id=ID_DO_ARQUIVO&export=download&confirm=t" `
+  -Sha256 SHA256_DO_ARQUIVO
 ```
+
+O instalador extrai em `server-data\resources\[-KronnosMods]` e valida a pasta final.
 
 ## 9. Configuração pós-instalação
 
@@ -170,7 +181,7 @@ powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -PartsDirect
 ## 10. Pós-publicação
 
 - Executar novamente a busca por credenciais no repositório remoto.
-- Confirmar que a Release contém todas as partes e o `SHA256SUMS.txt`.
+- Confirmar que o link do Drive abre em janela anônima e permite download.
 - Testar o instalador em uma pasta limpa.
 - Testar o servidor com o pacote de assets extraído.
 - Registrar no CHANGELOG qualquer correção feita após o lançamento.
@@ -182,6 +193,7 @@ powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -PartsDirect
 - `server-data/cache/`, `server-data/db/` e `server-data/logs/`;
 - `build/` e `node_modules/`;
 - arquivos `.env`, dumps, logs, bancos e backups;
+- o ZIP dos assets dentro do repositório Git;
 - chaves Cfx.re, tokens Discord, senhas e IPs privados;
 - assets sem autorização de redistribuição;
 - scripts crackeados ou com bypass de licença (`nation_creator`, `nation_barbershop` e similares).

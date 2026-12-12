@@ -26,12 +26,11 @@ Todas as mudanças relevantes deste projeto serão documentadas neste arquivo.
 
 ### Distribuição
 
-- Assets grandes (`[-KronnosMods]`, ~5,5 GB) passam a ser distribuídos por GitHub Releases, fora do histórico Git.
-- Adicionados `scripts/pack-assets.ps1` (partes de até 1,8 GB + SHA256) e `scripts/install-assets.ps1` (download, verificação e extração).
-- Scripts de distribuição validados com um pacote de teste: empacotamento, checksum e extração local aprovados.
+- Assets grandes (`[-KronnosMods]`, ~5,5 GB) passam a ser distribuídos como ZIP no Google Drive, fora do histórico Git.
+- `scripts/install-assets.ps1` substitui o empacotador anterior: instala o pacote `.zip`/`.7z` baixado, com verificação opcional de SHA-256.
 - `.gitignore` atualizado para excluir assets, arquivos compactados, banco runtime e históricos locais.
 
 ### Documentação
 
-- README revisado: instalação, assets via Release e remoção da referência a um atualizador que não existe no repositório.
+- README revisado: instalação, assets via Google Drive e remoção da referência a um atualizador que não existe no repositório.
 - Relatórios de auditoria e guia de publicação reconciliados com o estado real do projeto.

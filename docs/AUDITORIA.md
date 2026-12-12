@@ -19,10 +19,10 @@ Auditoria técnica realizada em `C:\BASE\KronnosCore` em 2026-12-11 e 2026-12-12
 - `server-data/resources/[-KronnosFamework]/`: framework vRP/VRPEX e núcleo.
 - `server-data/resources/[kronnos_module]/`: módulos próprios.
 - `server-data/resources/[Kronnos_scripts]/`: scripts próprios e de terceiros.
-- `server-data/resources/[-KronnosMods]/`: mapas, veículos, fardas e assets (distribuído via Release).
+- `server-data/resources/[-KronnosMods]/`: mapas, veículos, fardas e assets (distribuído via Google Drive).
 - `server-data/resources/[smartphone]/`: smartphone NUI.
 - `server-data/[- APIs ]/`: APIs auxiliares e schema SQL.
-- `scripts/`: empacotamento e instalação dos assets da Release.
+- `scripts/`: instalação dos assets baixados do Google Drive.
 - `server-data/cache/`, `server-data/db/`, `server-data/logs/`: runtime local, não publicado.
 
 ## Recursos

@@ -39,12 +39,12 @@ KronnosCore/
 │   │   ├── [-KronnosFamework]/   # vRP e integrações do núcleo
 │   │   ├── [kronnos_module]/     # módulos da Kronnos Solutions
 │   │   ├── [Kronnos_scripts]/    # scripts próprios e terceiros
-│   │   ├── [-KronnosMods]/       # mapas, veículos, fardas (via Release)
+│   │   ├── [-KronnosMods]/       # mapas, veículos, fardas (via Google Drive)
 │   │   └── [smartphone]/         # recurso de smartphone
 │   ├── server.cfg.example
 │   └── [- APIs ]/
 ├── docs/
-├── scripts/                      # empacotar/instalar assets da Release
+├── scripts/                      # instalar assets baixados do Drive
 ├── .gitignore
 ├── .gitattributes
 └── LICENSE
@@ -75,7 +75,7 @@ Os recursos são iniciados pelo `server.cfg`. O framework principal é vRP/VRPEX
 1. Faça backup da instalação existente.
 2. Clone o repositório ou baixe o código-fonte.
 3. Copie o conteúdo de `server-data` para o diretório de dados do seu servidor FiveM.
-4. Instale os assets grandes da Release (veja [Assets grandes](#assets-grandes)).
+4. Baixe e instale os assets grandes do Google Drive (veja [Assets grandes](#assets-grandes)).
 5. Copie `server-data/server.cfg.example` para `server-data/server.cfg`.
 6. Copie `config.example.json` do smartphone para `config.json`.
 7. Importe o schema disponível em `server-data/[- APIs ]/[DataBase]/DATABASE.sql`.
@@ -123,29 +123,36 @@ Não mova recursos sem revisar imports, exports e referências.
 
 ## Assets grandes
 
-O pacote `server-data/resources/[-KronnosMods]` (mapas, veículos, fardas e outros assets) tem cerca de 5,5 GB e **não é versionado no Git**. Ele é distribuído como partes de um arquivo 7z nas Releases do GitHub.
+O pacote `server-data/resources/[-KronnosMods]` (mapas, veículos, fardas e outros assets) tem cerca de 5,5 GB e **não é versionado no Git**. Ele é distribuído como um arquivo ZIP no Google Drive.
 
-Instalação automática (baixa a release `latest`, confere os hashes e extrai):
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -Repo SEU_USUARIO/KronnosCore
-```
-
-Substitua `SEU_USUARIO` pelo dono do repositório publicado.
-
-Instalação manual: baixe todas as partes `KronnosMods.7z.001`, `.002`, ... e o `SHA256SUMS.txt` da release e execute:
+1. Baixe `KronnosMods.zip` no link **LINK_DO_DRIVE**.
+2. Extraia com o script:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -PartsDirectory C:\caminho\das\partes
+powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -Archive C:\Downloads\KronnosMods.zip
 ```
 
-Para gerar o pacote (mantenedores):
+O script extrai o conteúdo em `server-data\resources\[-KronnosMods]` e aceita `.zip` ou `.7z`, com ou sem a pasta `[-KronnosMods]` na raiz do arquivo.
+
+Para conferir a integridade do download:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\pack-assets.ps1
+Get-FileHash C:\Downloads\KronnosMods.zip -Algorithm SHA256
 ```
 
-Os scripts exigem [7-Zip](https://7-zip.org/) instalado. O empacotador gera partes de até 1,8 GB, preservando a pasta `[-KronnosMods]` na raiz do arquivo.
+Compare com o hash publicado: `SHA256_DO_ARQUIVO`.
+
+Também é possível baixar direto por um link de download e validar o hash:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 `
+  -Url "https://drive.usercontent.google.com/download?id=ID_DO_ARQUIVO&export=download&confirm=t" `
+  -Sha256 SHA256_DO_ARQUIVO
+```
+
+Instalação manual: extraia o ZIP e copie a pasta `[-KronnosMods]` para `server-data\resources`.
+
+> `LINK_DO_DRIVE`, `SHA256_DO_ARQUIVO` e `ID_DO_ARQUIVO` são preenchidos pelo mantenedor após o upload. Não versione o pacote no Git.
 
 ## Solução de problemas
 

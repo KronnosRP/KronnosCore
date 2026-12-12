@@ -14,13 +14,13 @@ Faça backup da instalação atual e copie `server-data` para o diretório de da
 
 ## 2. Instalar os assets
 
-O pacote `server-data/resources/[-KronnosMods]` (~5,5 GB) não está no Git. Baixe a Release e extraia com:
+O pacote `server-data/resources/[-KronnosMods]` (~5,5 GB) não está no Git. Baixe `KronnosMods.zip` no Google Drive e extraia com:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -Repo USUARIO/KronnosCore
+powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -Archive C:\Downloads\KronnosMods.zip
 ```
 
-Ou baixe as partes `KronnosMods.7z.*` manualmente e use `-PartsDirectory`.
+O script também aceita um link direto (`-Url`) e a verificação de integridade (`-Sha256`). Na instalação manual, basta extrair o ZIP e copiar a pasta `[-KronnosMods]` para `server-data\resources`.
 
 ## 3. Criar configurações locais
 

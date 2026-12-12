@@ -1,30 +1,32 @@
 # ==========================================================
-# KronnosCore - Instalador dos assets (GitHub Releases)
+# KronnosCore - Instalador dos assets (pacote do Google Drive)
 # ==========================================================
-# Baixa as partes do pacote [-KronnosMods] de uma release do
-# GitHub, confere os checksums e extrai em server-data\resources.
+# Extrai o pacote [-KronnosMods] baixado do Google Drive para
+# server-data\resources, conferindo o hash quando informado.
 #
-# Uso com download automatico:
-#   powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -Repo usuario/KronnosCore
+# Uso com arquivo baixado (recomendado):
+#   powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -Archive C:\Downloads\KronnosMods.zip
 #
-# Uso com partes ja baixadas manualmente:
-#   powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -PartsDirectory C:\Downloads\kronnos-assets
+# Uso com link direto:
+#   powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -Url "https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t"
 #
-# Requisitos: 7-Zip instalado (https://7-zip.org/) e PowerShell 5.1+.
+# Com verificacao de integridade:
+#   ... -Sha256 0123456789abcdef...
+#
+# Requisitos: PowerShell 5.1+. ZIP usa Expand-Archive; 7z exige 7-Zip instalado.
 
-[CmdletBinding(DefaultParameterSetName = 'GitHub')]
+[CmdletBinding(DefaultParameterSetName = 'Archive')]
 param(
-    [Parameter(ParameterSetName = 'GitHub', Mandatory = $true)]
-    [string]$Repo,
+    [Parameter(ParameterSetName = 'Archive', Mandatory = $true)]
+    [string]$Archive,
 
-    [Parameter(ParameterSetName = 'GitHub')]
-    [string]$Tag = 'latest',
+    [Parameter(ParameterSetName = 'Url', Mandatory = $true)]
+    [string]$Url,
 
-    [Parameter(ParameterSetName = 'Local', Mandatory = $true)]
-    [string]$PartsDirectory,
-
+    [string]$Sha256,
     [string]$Destination,
-    [switch]$KeepArchive
+    [switch]$Force,
+    [switch]$KeepDownload
 )
 
 $ErrorActionPreference = 'Stop'
@@ -33,7 +35,7 @@ $ErrorActionPreference = 'Stop'
 $scriptDir = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
 if (-not $Destination) { $Destination = Join-Path (Split-Path -Parent $scriptDir) 'server-data\resources' }
 
-function Find-SevenZip {
+function Get-SevenZip {
     $candidates = @(
         'C:\Program Files\7-Zip\7z.exe',
         'C:\Program Files (x86)\7-Zip\7z.exe',
@@ -46,110 +48,108 @@ function Find-SevenZip {
     return @($candidates)[0]
 }
 
-function Test-Checksums {
+function Get-PackageKind {
+    param([string]$File)
+
+    $bytes = New-Object byte[] 6
+    $stream = [System.IO.File]::OpenRead($File)
+    try { [void]$stream.Read($bytes, 0, 6) } finally { $stream.Dispose() }
+
+    if ($bytes[0] -eq 0x50 -and $bytes[1] -eq 0x4B) { return 'zip' }
+    if ($bytes[0] -eq 0x37 -and $bytes[1] -eq 0x7A) { return '7z' }
+    throw 'Formato do pacote nao reconhecido. Use um arquivo .zip ou .7z.'
+}
+
+function Expand-Package {
     param(
-        [string]$Directory,
-        [string]$SumsFile
+        [string]$File,
+        [string]$Target
     )
 
-    if (-not (Test-Path -LiteralPath $SumsFile)) {
-        Write-Warning "SHA256SUMS.txt nao encontrado em $Directory. Checksums nao serao verificados."
+    New-Item -ItemType Directory -Path $Target -Force | Out-Null
+
+    if ((Get-PackageKind -File $File) -eq 'zip') {
+        Expand-Archive -LiteralPath $File -DestinationPath $Target -Force
         return
     }
 
-    $failures = @()
-    foreach ($line in Get-Content -LiteralPath $SumsFile) {
-        if ($line -match '^\s*([0-9a-fA-F]{64})\s+\*?(.+?)\s*$') {
-            $expected = $Matches[1].ToLowerInvariant()
-            $name = $Matches[2]
-            $file = Join-Path $Directory $name
-            if (-not (Test-Path -LiteralPath $file)) {
-                $failures += "ausente: $name"
-                continue
-            }
-            $actual = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
-            if ($actual -ne $expected) {
-                $failures += "hash invalido: $name"
-            }
-        }
+    $sevenZip = Get-SevenZip
+    & $sevenZip x $File "-o$Target" -y | Out-Null
+    if ($LASTEXITCODE -ne 0) {
+        throw "7-Zip retornou codigo $LASTEXITCODE."
     }
-
-    if ($failures.Count -gt 0) {
-        throw ("Falha na verificacao dos arquivos:`n  " + ($failures -join "`n  "))
-    }
-    Write-Host 'Checksums verificados com sucesso.'
 }
 
-$sevenZip = Find-SevenZip
+$downloaded = $false
+$staging = $null
+$package = $null
 
-if ($PSCmdlet.ParameterSetName -eq 'GitHub') {
-    $work = Join-Path ([System.IO.Path]::GetTempPath()) ('kronnos-assets-' + [Guid]::NewGuid().ToString('N'))
-    New-Item -ItemType Directory -Path $work | Out-Null
-    Write-Host "Baixando assets de $Repo ($Tag) para $work"
-
+if ($PSCmdlet.ParameterSetName -eq 'Url') {
+    $package = Join-Path ([System.IO.Path]::GetTempPath()) ('kronnos-assets-' + [Guid]::NewGuid().ToString('N') + '.bin')
+    $downloaded = $true
+    Write-Host "Baixando pacote de $Url"
     $headers = @{ 'User-Agent' = 'KronnosCore-installer' }
-    if ($env:GITHUB_TOKEN) {
-        $headers['Authorization'] = "Bearer $env:GITHUB_TOKEN"
-    }
-
-    if ($Tag -eq 'latest') {
-        $release = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/releases/latest" -Headers $headers
-    }
-    else {
-        $release = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/releases/tags/$Tag" -Headers $headers
-    }
-
-    $assets = $release.assets | Where-Object {
-        $_.name -like 'KronnosMods.7z.*' -or $_.name -eq 'SHA256SUMS.txt'
-    }
-
-    if (-not ($assets | Where-Object { $_.name -like 'KronnosMods.7z.*' })) {
-        throw 'A release nao possui partes KronnosMods.7z.*. Verifique a tag informada.'
-    }
-
-    foreach ($asset in $assets) {
-        $target = Join-Path $work $asset.name
-        Write-Host "  baixando $($asset.name) ($([math]::Round($asset.size / 1MB, 1)) MB)"
-        Invoke-WebRequest -Uri $asset.browser_download_url -Headers $headers -OutFile $target
-    }
-
-    Test-Checksums -Directory $work -SumsFile (Join-Path $work 'SHA256SUMS.txt')
-    $partsDir = $work
+    Invoke-WebRequest -Uri $Url -Headers $headers -OutFile $package -MaximumRedirection 10
 }
 else {
-    if (-not (Test-Path -LiteralPath $PartsDirectory)) {
-        throw "Pasta de partes nao encontrada: $PartsDirectory"
+    if (-not (Test-Path -LiteralPath $Archive)) {
+        throw "Arquivo nao encontrado: $Archive"
     }
-    Test-Checksums -Directory $PartsDirectory -SumsFile (Join-Path $PartsDirectory 'SHA256SUMS.txt')
-    $partsDir = $PartsDirectory
+    $package = (Resolve-Path -LiteralPath $Archive).Path
 }
 
-$firstPart = Get-ChildItem -LiteralPath $partsDir -Filter 'KronnosMods.7z.001' -File |
-    Select-Object -First 1
+try {
+    if ($Sha256) {
+        Write-Host 'Conferindo SHA-256 do pacote...'
+        $actual = (Get-FileHash -LiteralPath $package -Algorithm SHA256).Hash
+        if ($actual -ne $Sha256.Trim()) {
+            throw "Hash nao confere.`n  esperado: $($Sha256.Trim())`n  obtido:   $actual"
+        }
+        Write-Host 'Hash verificado.'
+    }
+    else {
+        Write-Warning 'Nenhum -Sha256 informado. A integridade do pacote nao sera verificada.'
+    }
 
-if (-not $firstPart) {
-    throw "Parte inicial KronnosMods.7z.001 nao encontrada em $partsDir."
+    $staging = Join-Path ([System.IO.Path]::GetTempPath()) ('kronnos-extract-' + [Guid]::NewGuid().ToString('N'))
+    Write-Host "Extraindo $([System.IO.Path]::GetFileName($package))..."
+    Expand-Package -File $package -Target $staging
+
+    $source = Join-Path $staging '[-KronnosMods]'
+    if (-not (Test-Path -LiteralPath $source)) {
+        # Pacote criado a partir do conteudo da pasta, sem a pasta raiz.
+        $source = $staging
+    }
+
+    $target = Join-Path $Destination '[-KronnosMods]'
+    if (Test-Path -LiteralPath $target) {
+        if (-not $Force) {
+            throw "A pasta $target ja existe. Use -Force para substituir."
+        }
+        Remove-Item -LiteralPath $target -Recurse -Force
+    }
+
+    if (-not (Test-Path -LiteralPath $Destination)) {
+        New-Item -ItemType Directory -Path $Destination | Out-Null
+    }
+
+    Move-Item -LiteralPath $source -Destination $target
+
+    $files = Get-ChildItem -LiteralPath $target -Recurse -File
+    $size = ($files | Measure-Object -Property Length -Sum).Sum
+    if (-not $size) { $size = 0 }
+
+    Write-Host ''
+    Write-Host "Assets instalados em $target"
+    Write-Host ('  {0:N0} arquivos, {1:N2} GB' -f $files.Count, ($size / 1GB))
+    Write-Host ''
+    Write-Host 'Confirme que [-KronnosMods] esta listado no server.cfg antes de iniciar.'
 }
-
-if (-not (Test-Path -LiteralPath $Destination)) {
-    New-Item -ItemType Directory -Path $Destination | Out-Null
+finally {
+    if ($staging -and (Test-Path -LiteralPath $staging)) {
+        Remove-Item -LiteralPath $staging -Recurse -Force -ErrorAction SilentlyContinue
+    }
+    if ($downloaded -and -not $KeepDownload -and $package -and (Test-Path -LiteralPath $package)) {
+        Remove-Item -LiteralPath $package -Force -ErrorAction SilentlyContinue
+    }
 }
-
-Write-Host "Extraindo $($firstPart.Name) em $Destination"
-& $sevenZip x $firstPart.FullName "-o$Destination" -y
-if ($LASTEXITCODE -ne 0) {
-    throw "7-Zip retornou codigo $LASTEXITCODE."
-}
-
-$expected = Join-Path $Destination '[-KronnosMods]'
-if (-not (Test-Path -LiteralPath $expected)) {
-    throw "Extracao terminou, mas $expected nao foi encontrado. Verifique o conteudo do pacote."
-}
-
-if (-not $KeepArchive -and $PSCmdlet.ParameterSetName -eq 'GitHub') {
-    Remove-Item -LiteralPath $partsDir -Recurse -Force
-}
-
-Write-Host ''
-Write-Host "Assets instalados em $expected"
-Write-Host 'Inicie o servidor e confirme que [-KronnosMods] esta listado no server.cfg.'

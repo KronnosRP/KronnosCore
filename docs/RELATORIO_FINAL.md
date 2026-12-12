@@ -65,9 +65,8 @@ O KronnosCore foi auditado, saneado e preparado para publicação no GitHub. O b
 
 ### Distribuição
 
-- Assets de 5,5 GB separados do Git e distribuídos via GitHub Releases.
-- `scripts/pack-assets.ps1` gera partes de até 1,8 GB com SHA256.
-- `scripts/install-assets.ps1` baixa, verifica e extrai a Release.
+- Assets de 5,5 GB separados do Git e distribuídos como ZIP no Google Drive.
+- `scripts/install-assets.ps1` instala o pacote baixado, com verificação opcional de SHA-256.
 - `.gitignore` cobre assets, arquivos compactados, banco runtime e históricos locais.
 
 ### Documentação
@@ -84,7 +83,7 @@ O KronnosCore foi auditado, saneado e preparado para publicação no GitHub. O b
 - Revisar os dois arquivos ofuscados com Luraph (`nation_tattoos/server.lua` e `lafy/client.lua`).
 - Testar em servidor FiveM real: inicialização, banco, NUI, inventário, garagem, tuning, KronnosGuard e smartphone.
 - Validar os globs de assets que só funcionam em runtime (`dynamic`, `Kronnos_survival`, `bennys`, `vrp_doorchime` etc.).
-- Publicar a Release com as partes dos assets e configurar o `-Repo` no instalador.
+- Publicar o ZIP dos assets no Google Drive e colar o link/hash no README.
 
 ## Melhorias de segurança
 
@@ -109,8 +108,8 @@ O KronnosCore foi auditado, saneado e preparado para publicação no GitHub. O b
 
 - Repositório local inicializado na branch `main`.
 - Commit inicial criado com os 1.496 arquivos elegíveis; `server.cfg`, `config.json` e `[-KronnosMods]` ficaram fora do índice.
-- Scripts `pack-assets.ps1` e `install-assets.ps1` validados com um pacote de teste (empacotamento, checksum e extração).
-- Assets grandes fora do Git, empacotados em três partes e com integridade verificada.
+- `scripts/install-assets.ps1` validado com pacotes de teste `.zip`, `.7z`, hash correto/incorreto e instalação repetida.
+- Assets grandes fora do Git; o instalador foi validado com pacotes `.zip` e `.7z`.
 - Publicação depende apenas de revisão de licenças, rotação de credenciais, teste real e envio ao repositório remoto.
 
 ## Testes realizados
