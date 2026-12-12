@@ -1,0 +1,101 @@
+<!--
+==========================================================
+KRONNOS SOLUTIONS | KRONNOSCORE
+Desenvolvedor: Kronnos
+Empresa: Kronnos Solutions
+Projeto: KronnosCore
+Descrição: Código-fonte do recurso Kronnos_jobs: index.html.
+==========================================================
+-->
+<!DOCTYPE html>
+<html lang="pt-BR" style="background: transparent;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KronnosCore - Agência</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="background: transparent;">
+    
+    <main id="app" class="hidden">
+        <div class="window-container">
+            
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    
+                    <div class="brand">
+                        <div class="brand-typographic">
+                            <span class="letter">K</span><span class="dot">.</span>
+                        </div>
+                        <div class="brand-divider"></div>
+                        <div class="brand-text">
+                            <span>KRONNOS CORE</span>
+                            <strong>Agência de Empregos</strong>
+                        </div>
+                    </div>
+
+                    <p>Selecione um contrato, retire o veículo fornecido e cumpra a rota para receber o pagamento.</p>
+                </div>
+
+                <div class="job-list" id="jobList">
+                    </div>
+            </aside>
+
+            <section class="main-content">
+                
+                <div class="hero-image-container">
+                    <img id="jobImage" src="" alt="Trabalho">
+                    <div class="hero-gradient"></div>
+                    <div class="hero-texts">
+                        <span id="jobCategory" class="badge">Categoria</span>
+                        <h1 id="jobTitle">Título</h1>
+                        <p id="jobDesc">Descrição do trabalho</p>
+                    </div>
+                </div>
+
+                <div class="action-footer">
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <small>VEÍCULO ALOCADO</small>
+                            <strong id="jobVehicle">MODELO</strong>
+                        </div>
+                        <div class="stat-box">
+                            <small>PONTOS DE PARADA</small>
+                            <strong id="jobStops">0 PONTOS</strong>
+                        </div>
+                        <div class="stat-box">
+                            <small>ESTIMATIVA DE GANHO</small>
+                            <strong id="jobPay">$0 - $0</strong>
+                        </div>
+                        <div class="stat-box">
+                            <small>NÍVEL DO SERVIÇO</small>
+                            <strong id="jobDiff">FÁCIL</strong>
+                        </div>
+                    </div>
+
+                    <div class="footer-bar">
+                        <div class="security-check">
+                            <div class="pulse"></div>
+                            <div class="sec-text">
+                                <strong>Contrato verificado</strong>
+                                <span>Monitoramento ativo pelo servidor</span>
+                            </div>
+                        </div>
+                        
+                        <div class="footer-buttons">
+                            <button id="closeBtn" class="btn-cancel">CANCELAR</button>
+                            <button id="startBtn" class="btn-start">
+                                INICIAR TRABALHO
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!--
+==========================================================
+KRONNOS SOLUTIONS | KRONNOSCORE
+Desenvolvedor: Kronnos
+Empresa: Kronnos Solutions
+Projeto: KronnosCore
+Descrição: Código-fonte do recurso ks_admin: index.html.
+==========================================================
+-->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>KRONNOS CORE Admin</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app" style="display: none;">
+        
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon"><i class="fa-solid fa-layer-group"></i></div>
+                <div class="brand-text">
+                    <h1>KRONNOS <span class="text-accent">CORE</span></h1>
+                    <span>Desenvolvido por KRONNOS</span>
+                </div>
+            </div>
+
+            <div class="user-card">
+                <img src="https://ui-avatars.com/api/?name=Admin&background=random" class="avatar-img">
+                <div class="user-info">
+                    <h3 id="admin-name">Admin</h3>
+                    <span class="badge">ROOT</span>
+                </div>
+            </div>
+
+            <nav>
+                <div class="nav-label">GERAL</div>
+                <button class="nav-item active" data-target="dashboard">
+                    <i class="fa-solid fa-grid-2"></i> Dashboard
+                </button>
+                <button class="nav-item" data-target="players">
+                    <i class="fa-solid fa-users"></i> Jogadores <span class="nav-count" id="nav-count">0</span>
+                </button>
+                <button class="nav-item" data-target="items">
+                    <i class="fa-solid fa-box-open"></i> Itens
+                </button>
+                <button class="nav-item" data-target="groups">
+                    <i class="fa-solid fa-shield-halved"></i> Grupos
+                </button>
+                <button class="nav-item" data-target="world">
+                    <i class="fa-solid fa-earth-americas"></i> Mundo & Clima
+                </button>
+                
+                <div class="nav-label">ADMINISTRAÇÃO</div>
+                <button class="nav-item" data-target="vehicles">
+                    <i class="fa-solid fa-car"></i> Veículos
+                </button>
+                <button class="nav-item" data-target="logs">
+                    <i class="fa-solid fa-terminal"></i> Live Logs
+                </button>
+            </nav>
+
+            <div class="monitor">
+                <div class="mon-row"><span>CPU</span> <span class="accent">12%</span></div>
+                <div class="bar"><div class="fill" style="width: 12%"></div></div>
+                <div class="mon-row"><span>RAM</span> <span class="accent">4.2GB</span></div>
+                <div class="bar"><div class="fill" style="width: 45%"></div></div>
+            </div>
+        </aside>
+
+        <main>
+            <header>
+                <div class="header-title">
+                    <h2 id="page-title">Dashboard Overview</h2>
+                    <span class="server-status">● Kronnos Core</span>
+                </div>
+                <div class="header-toggles">
+                    <button class="toggle-btn" id="btn-noclip" onclick="toggle('noclip')"><i class="fa-solid fa-plane"></i> NOCLIP</button>
+                    <button class="toggle-btn" id="btn-god" onclick="toggle('god')"><i class="fa-solid fa-shield-halved"></i> GOD</button>
+                    <button class="toggle-btn" id="btn-invisible" onclick="toggle('invisible')"><i class="fa-solid fa-ghost"></i> INVIS</button>
+                    <button class="toggle-btn" id="btn-esp" onclick="toggle('esp')"><i class="fa-solid fa-eye"></i> ESP</button>
+                    <button class="settings-btn" onclick="closePanel()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </header>
+
+            <div class="content">
+                
+                <!-- DASHBOARD -->
+                <section id="dashboard" class="page active">
+                    <div class="stats-row">
+                        <div class="card stat-card">
+                            <i class="fa-solid fa-users stat-icon"></i>
+                            <span class="stat-label">JOGADORES ONLINE</span>
+                            <h2 id="dash-online">0<span class="sub">/64</span></h2>
+                            <span class="stat-meta green">● Estável</span>
+                        </div>
+                        <div class="card stat-card">
+                            <i class="fa-solid fa-triangle-exclamation stat-icon"></i>
+                            <span class="stat-label">REPORTS ATIVOS</span>
+                            <h2 id="dash-reports">0</h2>
+                            <span class="stat-meta red">Atenção Necessária</span>
+                        </div>
+                        <div class="card stat-card">
+                            <i class="fa-solid fa-money-bill stat-icon"></i>
+                            <span class="stat-label">ECONOMIA TOTAL</span>
+                            <h2 id="dash-eco">$0</h2>
+                            <span class="stat-meta">Em circulação</span>
+                        </div>
+                        <div class="card stat-card">
+                            <i class="fa-solid fa-server stat-icon"></i>
+                            <span class="stat-label">UPTIME</span>
+                            <h2 id="dash-uptime">0h 0m</h2>
+                            <span class="stat-meta">Desde restart</span>
+                        </div>
+                    </div>
+
+                    <div class="dash-grid-new">
+                        <div class="card logs-container-new">
+                            <h3><i class="fa-solid fa-list"></i> Atividade Administrativa</h3>
+                            <div class="logs-list" id="activity-logs"></div>
+                        </div>
+
+                        <div class="card quick-actions-new">
+                            <h3><i class="fa-solid fa-bolt"></i> Gestão Rápida</h3>
+                            <div class="q-grid">
+                                <button class="q-btn-new blue" onclick="act('clearchat')">
+                                    <i class="fa-regular fa-comment-dots"></i>
+                                    <span>Limpar Chat</span>
+                                </button>
+                                <button class="q-btn-new yellow" onclick="act('dvall')">
+                                    <i class="fa-solid fa-car-side"></i>
+                                    <span>DV All</span>
+                                </button>
+                                <button class="q-btn-new green" onclick="act('reviveall')">
+                                    <i class="fa-solid fa-heart-pulse"></i>
+                                    <span>Revive All</span>
+                                </button>
+                                <button class="q-btn-new red" onclick="openAnnouncementModal()">
+                                    <i class="fa-solid fa-bullhorn"></i>
+                                    <span>Anúncio</span>
+                                </button>
+                                <button class="q-btn-new purple" onclick="openTeleportModal()">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <span>Teleport</span>
+                                </button>
+                                <button class="q-btn-new orange" onclick="freezeAll()">
+                                    <i class="fa-solid fa-snowflake"></i>
+                                    <span>Freeze All</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="card server-stats">
+                            <h3><i class="fa-solid fa-chart-line"></i> Estatísticas do Servidor</h3>
+                            <div class="stat-item">
+                                <span>Uptime</span>
+                                <span class="stat-val" id="stat-uptime">0h 0m</span>
+                            </div>
+                            <div class="stat-item">
+                                <span>Economia</span>
+                                <span class="stat-val" id="stat-eco">$0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span>Players</span>
+                                <span class="stat-val" id="stat-players">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- JOGADORES -->
+                <section id="players" class="page">
+                    <div class="players-layout">
+                        <div class="player-list-box card">
+                            <div class="p-header">
+                                <h3><i class="fa-solid fa-users"></i> Jogadores Online</h3>
+                                <input type="text" id="p-search" placeholder="Buscar jogador ou ID...">
+                            </div>
+                            <div class="p-list" id="p-list-ul"></div>
+                        </div>
+                        
+                        <div class="player-detail-box hidden card" id="p-details">
+                            <div class="detail-head">
+                                <img src="" id="d-avatar" class="d-avatar">
+                                <div class="d-info">
+                                    <h2 id="d-name">Nome</h2>
+                                    <span class="d-id" id="d-id">ID: 0</span>
+                                </div>
+                                <div class="d-btns">
+                                    <button class="btn-act" onclick="actP('teleport_to')"><i class="fa-solid fa-location-dot"></i> Ir</button>
+                                    <button class="btn-act green" onclick="openItemSelectorModal()"><i class="fa-solid fa-plus"></i> Item</button>
+                                    <button class="btn-act blue" onclick="openGroupsModal()"><i class="fa-solid fa-shield"></i> Grupos</button>
+                                    <button class="btn-act red" onclick="actP('ban')"><i class="fa-solid fa-ban"></i> Ban</button>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-body">
+                                <div class="stat-row">
+                                    <span><i class="fa-solid fa-heart"></i> Vida</span>
+                                    <div class="prog"><div class="fill green" id="bar-hp" style="width:100%"></div></div>
+                                    <span id="val-hp">100%</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span><i class="fa-solid fa-shield"></i> Colete</span>
+                                    <div class="prog"><div class="fill blue" id="bar-arm" style="width:0%"></div></div>
+                                    <span id="val-arm">0%</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span><i class="fa-solid fa-burger"></i> Fome</span>
+                                    <div class="prog"><div class="fill orange" id="bar-hunger" style="width:100%"></div></div>
+                                    <span id="val-hunger">100%</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span><i class="fa-solid fa-droplet"></i> Sede</span>
+                                    <div class="prog"><div class="fill cyan" id="bar-thirst" style="width:100%"></div></div>
+                                    <span id="val-thirst">100%</span>
+                                </div>
+
+                                <div class="inventory-area">
+                                    <h4><i class="fa-solid fa-box"></i> Inventário</h4>
+                                    <div class="inv-grid"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ITENS -->
+                <section id="items" class="page">
+                    <div class="items-container">
+                        <div class="items-header">
+                            <h3><i class="fa-solid fa-box-open"></i> Biblioteca de Itens</h3>
+                            <div class="items-search-wrap">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="items-search" placeholder="Buscar item...">
+                            </div>
+                        </div>
+
+                        <div class="categories-tabs" id="categories-tabs"></div>
+                        <div class="items-grid" id="items-grid"></div>
+                    </div>
+                </section>
+
+                <!-- GRUPOS -->
+                <section id="groups" class="page">
+                    <div class="groups-container">
+                        <div class="groups-header">
+                            <h3><i class="fa-solid fa-shield-halved"></i> Gerenciamento de Grupos</h3>
+                            <p>Selecione um jogador para gerenciar seus grupos</p>
+                        </div>
+                        
+                        <div class="groups-layout">
+                            <div class="card groups-player-list">
+                                <h4><i class="fa-solid fa-users"></i> Jogadores Online</h4>
+                                <input type="text" id="groups-search" placeholder="Buscar jogador...">
+                                <div class="groups-players" id="groups-players-list"></div>
+                            </div>
+                            
+                            <div class="card groups-management hidden" id="groups-management">
+                                <h4><i class="fa-solid fa-shield"></i> Grupos de <span id="groups-player-name">Jogador</span></h4>
+                                <div class="groups-current" id="groups-current"></div>
+                                
+                                <h4 style="margin-top: 20px;"><i class="fa-solid fa-plus"></i> Adicionar Grupo</h4>
+                                <div class="groups-available" id="groups-available"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MUNDO & CLIMA -->
+                <section id="world" class="page">
+                    <div class="world-container">
+                        <div class="card world-card">
+                            <h3><i class="fa-solid fa-cloud-sun"></i> Clima</h3>
+                            <div class="world-grid">
+                                <button class="world-btn" onclick="world('weather','EXTRASUNNY')">
+                                    <i class="fa-solid fa-sun"></i>
+                                    <span>Sol</span>
+                                </button>
+                                <button class="world-btn" onclick="world('weather','RAIN')">
+                                    <i class="fa-solid fa-cloud-rain"></i>
+                                    <span>Chuva</span>
+                                </button>
+                                <button class="world-btn" onclick="world('weather','THUNDER')">
+                                    <i class="fa-solid fa-bolt"></i>
+                                    <span>Raios</span>
+                                </button>
+                                <button class="world-btn" onclick="world('weather','FOGGY')">
+                                    <i class="fa-solid fa-smog"></i>
+                                    <span>Neblina</span>
+                                </button>
+                                <button class="world-btn" onclick="world('weather','CLEAR')">
+                                    <i class="fa-solid fa-cloud"></i>
+                                    <span>Limpo</span>
+                                </button>
+                                <button class="world-btn" onclick="world('weather','CLOUDS')">
+                                    <i class="fa-solid fa-cloud-sun"></i>
+                                    <span>Nublado</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card world-card">
+                            <h3><i class="fa-solid fa-clock"></i> Tempo</h3>
+                            <div class="world-grid">
+                                <button class="world-btn" onclick="world('time','6')">
+                                    <i class="fa-solid fa-sunrise"></i>
+                                    <span>06:00</span>
+                                </button>
+                                <button class="world-btn" onclick="world('time','9')">
+                                    <i class="fa-solid fa-sun-bright"></i>
+                                    <span>09:00</span>
+                                </button>
+                                <button class="world-btn" onclick="world('time','12')">
+                                    <i class="fa-solid fa-sun"></i>
+                                    <span>12:00</span>
+                                </button>
+                                <button class="world-btn" onclick="world('time','18')">
+                                    <i class="fa-solid fa-cloud-sun"></i>
+                                    <span>18:00</span>
+                                </button>
+                                <button class="world-btn" onclick="world('time','21')">
+                                    <i class="fa-solid fa-moon"></i>
+                                    <span>21:00</span>
+                                </button>
+                                <button class="world-btn" onclick="world('time','0')">
+                                    <i class="fa-solid fa-moon-stars"></i>
+                                    <span>00:00</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VEÍCULOS -->
+                <section id="vehicles" class="page">
+                    <div class="header-section">
+                        <h3><i class="fa-solid fa-car"></i> Showroom de Veículos</h3>
+                        <p>Gerenciamento e spawn de veículos premium.</p>
+                    </div>
+                    <div class="veh-grid" id="veh-list"></div>
+                </section>
+                
+                <!-- LOGS -->
+                <section id="logs" class="page">
+                     <div class="card full-h">
+                        <h3><i class="fa-solid fa-terminal"></i> Live Logs</h3>
+                        <div class="logs-list" id="full-logs"></div>
+                     </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL CUSTOMIZADO -->
+    <div id="custom-modal" class="custom-modal">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-box">
+            <h3 id="modal-title">Modal</h3>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

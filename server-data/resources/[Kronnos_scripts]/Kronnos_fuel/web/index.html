@@ -1,0 +1,153 @@
+<!--
+==========================================================
+KRONNOS SOLUTIONS | KRONNOSCORE
+Desenvolvedor: Kronnos
+Empresa: Kronnos Solutions
+Projeto: KronnosCore
+Descrição: Código-fonte do recurso Kronnos_fuel: index.html.
+==========================================================
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kronnos Fuel</title>
+    <link rel="stylesheet" href="style.css?v=3">
+    <!-- FontAwesome para icones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- PAINEL PRINCIPAL DE LOJA (LATERAL DIREITA) -->
+    <main class="fuel-wrapper" aria-label="Painel de abastecimento">
+        <div class="panel-card">
+            <header>
+                <div class="brand-wrapper">
+                    <div class="brand-icon">
+                        <i class="fa-solid fa-gas-pump" style="color:white;"></i>
+                    </div>
+                    <div>
+                        <span class="eyebrow">Kronnos Energy</span>
+                        <h1 id="stationName">Posto Zancudo</h1>
+                    </div>
+                </div>
+                <button class="icon-button" id="closeButton" type="button" title="Fechar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </header>
+
+            <section class="vehicle-status" id="vehicleStatus">
+                <!-- GAUGE CIRCULAR -->
+                <div class="gauge-wrapper">
+                    <svg viewBox="0 0 36 36" class="circular-chart">
+                        <path class="circle-bg"
+                          d="M18 2.0845
+                            a 15.9155 15.9155 0 0 1 0 31.831
+                            a 15.9155 15.9155 0 0 1 0 -31.831"
+                        />
+                        <path class="circle" id="gaugeCircle"
+                          stroke-dasharray="0, 100"
+                          d="M18 2.0845
+                            a 15.9155 15.9155 0 0 1 0 31.831
+                            a 15.9155 15.9155 0 0 1 0 -31.831"
+                        />
+                    </svg>
+                    <div class="gauge-content">
+                        <div class="percent"><span id="fuelPercent">0</span><span>%</span></div>
+                        <div class="liters-text">COMBUSTÍVEL</div>
+                    </div>
+                </div>
+
+                <div class="vehicle-details">
+                    <div class="detail-item">
+                        <span>Atual</span>
+                        <strong><span id="currentFuel">0</span> L</strong>
+                    </div>
+                    <div class="detail-item" style="text-align: right;">
+                        <span>Capacidade</span>
+                        <strong><span id="maxFuel">100</span> L</strong>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="panel-card" id="purchaseSection">
+            <div class="section-title">
+                <span>Quantidade</span>
+                <button class="text-button" id="fullTankButton" type="button">Completar</button>
+            </div>
+
+            <div class="slider-container">
+                <input class="range" id="litersRange" type="range" min="1" max="100" step="0.5" value="10">
+            </div>
+
+            <div class="quick-values">
+                <button type="button" id="decreaseButton"><i class="fa-solid fa-minus"></i></button>
+                <button type="button" data-liters="10">10 L</button>
+                <button type="button" data-liters="50">50 L</button>
+                <button type="button" id="increaseButton"><i class="fa-solid fa-plus"></i></button>
+                <!-- Escondi o input numérico, usando o range e botões -->
+                <input id="litersInput" type="hidden" value="10">
+            </div>
+
+            <div class="section-title">
+                <span>Pagamento</span>
+                <span style="color: white; font-weight: 500;">$<span id="literPrice">0</span> / L</span>
+            </div>
+            
+            <div class="payment-options">
+                <button class="payment-option active" type="button" data-payment="cash">
+                    <span><i class="fa-solid fa-money-bill"></i> Dinheiro</span>
+                    <strong>$<span id="cashBalance">0</span></strong>
+                </button>
+                <button class="payment-option" type="button" data-payment="bank">
+                    <span><i class="fa-solid fa-credit-card"></i> Cartão</span>
+                    <strong>$<span id="bankBalance">0</span></strong>
+                </button>
+            </div>
+
+            <div class="footer-action" id="fuelFooter">
+                <div class="total-price">
+                    <span>Total Estimado</span>
+                    <strong>$<span id="totalPrice">0</span></strong>
+                </div>
+                <button class="primary-button" id="fuelButton" type="button">
+                    INICIAR <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+            
+            <p class="feedback" id="feedback"></p>
+        </div>
+
+        <div class="jerry-panel" id="jerryActions">
+            <button type="button" class="jerry-button" id="buyJerryButton">
+                <i class="fa-solid fa-jug-detergent"></i> Comprar Galão <strong id="jerryBuyPrice">$0</strong>
+            </button>
+            <button type="button" class="jerry-button" id="refillJerryButton">
+                <i class="fa-solid fa-fill-drip"></i> Encher Galão <strong id="jerryRefillPrice">$0</strong>
+            </button>
+        </div>
+    </main>
+
+    <!-- PROGRESS DASHBOARD -->
+    <aside class="progress-panel" id="progressPanel">
+        <div class="progress-header">
+            <div class="progress-title"><i class="fa-solid fa-circle-dot"></i> ABASTECENDO</div>
+            <div class="progress-liters-big"><span id="progressLiters">0.0</span> <span>/ <span id="progressTarget">0.0</span> L</span></div>
+        </div>
+        
+        <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+        
+        <div class="progress-footer">
+            <span>Custo:</span>
+            <strong>$<span id="progressCost">0</span></strong>
+        </div>
+        
+        <div class="progress-hint">Pressione [ X ] para cancelar o abastecimento</div>
+    </aside>
+
+    <script src="script.js"></script>
+</body>
+</html>

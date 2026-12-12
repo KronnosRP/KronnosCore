@@ -1,0 +1,85 @@
+<!--
+==========================================================
+KRONNOS SOLUTIONS | KRONNOSCORE
+Desenvolvedor: Kronnos
+Empresa: Kronnos Solutions
+Projeto: KronnosCore
+Descrição: Código-fonte do recurso Kronnos_tuning: index.html.
+==========================================================
+-->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kronnos Tuning</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <main id="app" class="app hidden">
+        <section class="tuning-window">
+            <header class="topbar">
+                <div class="brand">
+                    <span class="brand-mark"></span>
+                    <div>
+                        <strong>Kronnos Tuning</strong>
+                        <small id="shopName">Centro de Tunagem</small>
+                    </div>
+                </div>
+
+                <div class="vehicle-block">
+                    <small>Veiculo em atendimento</small>
+                    <h1 id="vehicleName">Veiculo</h1>
+                </div>
+
+                <div class="window-actions">
+                    <button id="resetBtn" class="ghost">Resetar</button>
+                    <button id="cancelBtn" class="ghost">Cancelar</button>
+                    <button id="confirmBtn" class="primary">Comprar</button>
+                </div>
+            </header>
+
+            <section class="quickbar">
+                <nav id="categoryList" class="category-list"></nav>
+
+                <section class="summary">
+                    <span>Total</span>
+                    <strong id="totalPrice">$0</strong>
+                </section>
+            </section>
+
+            <section class="camera-tools">
+                <div class="tool-group">
+                    <button data-rotate="-7.5">Girar esquerda</button>
+                    <button data-rotate="7.5">Girar direita</button>
+                </div>
+                <div id="cameraViews" class="tool-group"></div>
+                <div class="tool-group">
+                    <button data-zoom="-0.5">Zoom +</button>
+                    <button data-zoom="0.5">Zoom -</button>
+                </div>
+            </section>
+
+            <section class="content">
+                <div>
+                    <div class="section-title">
+                        <span id="categoryName">Performance</span>
+                        <small>Preview em tempo real. Salve para persistir na garagem.</small>
+                    </div>
+                    <div id="items" class="items"></div>
+                </div>
+            </section>
+        </section>
+
+        <div id="savingOverlay" class="saving hidden">
+            <div>
+                <span class="loader"></span>
+                <strong>Validando compra</strong>
+                <small>Aguarde a confirmacao do servidor.</small>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

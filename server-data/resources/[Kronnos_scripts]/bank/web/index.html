@@ -1,0 +1,125 @@
+<!--
+==========================================================
+KRONNOS SOLUTIONS | KRONNOSCORE
+Desenvolvedor: Kronnos
+Empresa: Kronnos Solutions
+Projeto: KronnosCore
+Descrição: Código-fonte do recurso bank: index.html.
+==========================================================
+-->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Kronnos Finance Premium</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container" id="app" style="display: none;">
+        
+        <aside>
+            <div class="brand">
+                <div class="brand-text">
+                    <h2>KRONNOS</h2>
+                    <span>FINANCE SOLUTIONS</span>
+                </div>
+            </div>
+            
+            <nav>
+                <button class="nav-item active" onclick="switchTab('dashboard')">
+                    <i class="fa-solid fa-chart-pie"></i> <span>Visão Geral</span>
+                </button>
+                <button class="nav-item" onclick="switchTab('transactions')">
+                    <i class="fa-solid fa-list-ul"></i> <span>Extrato Completo</span>
+                </button>
+                <button class="nav-item" onclick="switchTab('fines')">
+                    <i class="fa-solid fa-file-invoice-dollar"></i> <span>Multas</span>
+                </button>
+            </nav>
+            
+            <button class="btn-logout" onclick="closeBank()">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> <span>SAIR</span>
+            </button>
+        </aside>
+
+        <main>
+            <header>
+                <div class="titles">
+                    <h1>Dashboard</h1>
+                    <span>Cliente: <b id="player-name-header">Carregando...</b></span>
+                </div>
+                <div class="wallet-pill">
+                    <i class="fa-solid fa-wallet"></i> Carteira: <span id="header-wallet">$0</span>
+                </div>
+            </header>
+
+            <div id="tab-dashboard" class="page active dashboard-layout">
+                <section class="stats-row">
+                    <div class="glass-card stat-box">
+                        <div class="stat-icon"><i class="fa-solid fa-building-columns"></i></div>
+                        <div class="stat-data"><small>Saldo em Conta</small><h2 id="dash-balance">$0</h2></div>
+                    </div>
+                    <div class="glass-card stat-box">
+                        <div class="stat-icon"><i class="fa-solid fa-arrow-turn-down"></i></div>
+                        <div class="stat-data"><small>Entradas (7d)</small><h2 id="dash-income">$0</h2></div>
+                    </div>
+                    <div class="glass-card stat-box">
+                        <div class="stat-icon"><i class="fa-solid fa-arrow-turn-up"></i></div>
+                        <div class="stat-data"><small>Saídas (7d)</small><h2 id="dash-expense">$0</h2></div>
+                    </div>
+                </section>
+
+                <section class="middle-row">
+                    <div class="glass-card chart-area">
+                        <div class="card-header"><h3>Fluxo Financeiro</h3></div>
+                        <div class="chart-wrapper"><canvas id="financeChart"></canvas></div>
+                    </div>
+
+                    <div class="glass-card operations-area">
+                        <div class="card-header"><h3>Operações</h3></div>
+                        <div class="quick-actions">
+                            <div class="input-group">
+                                <i class="fa-solid fa-dollar-sign"></i>
+                                <input type="number" id="action-amount" placeholder="Valor">
+                            </div>
+                            <div class="action-buttons">
+                                <button class="btn-glow" onclick="sendAction('deposit')">Depositar</button>
+                                <button class="btn-glow outline" onclick="sendAction('withdraw')">Sacar</button>
+                            </div>
+                            <hr class="divider">
+                            <div class="input-group">
+                                <i class="fa-solid fa-user"></i>
+                                <input type="number" id="transfer-id" placeholder="ID Destino">
+                            </div>
+                            <button class="btn-glow solid" onclick="sendAction('transfer')">Transferir</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="bottom-row glass-card">
+                    <div class="card-header"><h3>Últimas Transações</h3></div>
+                    <div class="trans-list-scroll" id="trans-list-dashboard"></div>
+                </section>
+            </div>
+
+            <div id="tab-transactions" class="page">
+                <div class="glass-card full-list-container">
+                    <div class="card-header"><h3>Histórico Completo</h3></div>
+                    <div class="trans-list-scroll" id="trans-list-full"></div>
+                </div>
+            </div>
+
+            <div id="tab-fines" class="page">
+                <div class="glass-card full-list-container">
+                    <div class="card-header"><h3>Multas Pendentes</h3></div>
+                    <div class="trans-list-scroll" id="fines-list"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

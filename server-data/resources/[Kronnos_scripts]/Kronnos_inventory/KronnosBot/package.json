@@ -1,0 +1,27 @@
+{
+  "name": "kronnosbot",
+  "version": "1.0.0",
+  "description": "Bot Discord profissional para comunidades FiveM/RP com tickets, verificacao, painel staff e logs.",
+  "main": "dist/index.js",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "commands:deploy": "tsx src/scripts/deployCommands.ts",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.10.1",
+    "discord.js": "^14.21.0",
+    "dotenv": "^16.4.7",
+    "zod": "^3.25.67"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.4",
+    "prisma": "^6.10.1",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3"
+  }
+}

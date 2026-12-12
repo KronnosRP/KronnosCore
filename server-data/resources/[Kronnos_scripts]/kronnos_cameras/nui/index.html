@@ -1,0 +1,105 @@
+<!--
+==========================================================
+KRONNOS SOLUTIONS | KRONNOSCORE
+Desenvolvedor: Kronnos
+Empresa: Kronnos Solutions
+Projeto: KronnosCore
+Descrição: Código-fonte do recurso kronnos_cameras: index.html.
+==========================================================
+-->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container" id="main-ui">
+        <aside>
+            <div class="brand">
+                <div class="brand-icon"><i class="fa-solid fa-eye"></i></div>
+                <div class="brand-text"><h2>KRONNOS</h2><span>SECURITY</span></div>
+            </div>
+
+            <div class="cam-list-container">
+                <h3>Dispositivos Conectados</h3>
+                <div class="cam-list" id="cam-list">
+                    </div>
+            </div>
+
+            <div class="create-box" id="admin-controls">
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-video"></i>
+                    <input type="text" id="new-cam-name" placeholder="Nome do Local...">
+                </div>
+                <button class="btn-create" onclick="createCam()">
+                    <i class="fa-solid fa-plus"></i> INSTALAR CÂMERA
+                </button>
+            </div>
+        </aside>
+
+        <main>
+            <header>
+                <div class="header-title">
+                    <h1>Central de Monitoramento</h1>
+                    <span>Selecione um feed para iniciar a transmissão.</span>
+                </div>
+                <button class="btn-close" onclick="closeUI()"><i class="fa-solid fa-power-off"></i></button>
+            </header>
+
+            <div class="preview-area">
+                <div class="static-noise"></div>
+                
+                <div class="preview-placeholder" id="preview-placeholder">
+                    <i class="fa-solid fa-satellite-dish"></i>
+                    <h3>Sinal Desconectado</h3>
+                    <p>Aguardando seleção de dispositivo.</p>
+                </div>
+
+                <div class="preview-active" id="preview-active">
+                    <div class="cam-header-info">
+                        <div class="signal-status"><div class="blink-dot"></div> SINAL ESTÁVEL</div>
+                        <div class="cam-id-display" id="selected-cam-name">CAM-01</div>
+                    </div>
+                    
+                    <div class="cam-actions-center">
+                        <button class="btn-access" onclick="viewCam()">
+                            <i class="fa-solid fa-expand"></i> ACESSAR FEED
+                        </button>
+                    </div>
+                    
+                    <div style="text-align: center; color: #555; font-size: 0.8rem;">
+                        <i class="fa-solid fa-lock"></i> Conexão Criptografada
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="camera-overlay">
+        <div class="scanlines"></div>
+        <div class="cam-hud-top">
+            <div class="rec-indicator"><div class="rec-circle"></div> REC</div>
+            <div class="cam-data-text">
+                <span id="overlay-cam-name">CAM 01</span>
+                <span id="overlay-time">00:00:00</span>
+            </div>
+        </div>
+        <div class="cam-hud-bottom">
+            <div class="controls-info">
+                <span><kbd>WASD</kbd> MOVER</span>
+                <span><kbd>SCROLL</kbd> ZOOM</span>
+                <span><kbd>SPACE</kbd> VISÃO NOTURNA</span>
+                <span><kbd>ESC</kbd> SAIR</span>
+            </div>
+            <div style="font-family: 'Rajdhani'; font-weight: 700; font-size: 1.5rem; color: rgba(255,255,255,0.2);">KRONNOS</div>
+        </div>
+        <div class="vignette"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

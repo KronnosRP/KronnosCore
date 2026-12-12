@@ -1,0 +1,123 @@
+<!--
+==========================================================
+KRONNOS SOLUTIONS | KRONNOSCORE
+Desenvolvedor: Kronnos
+Empresa: Kronnos Solutions
+Projeto: KronnosCore
+Descrição: Código-fonte do recurso kronnos_loadingscreen: index.html.
+==========================================================
+-->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Kronnos Core</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="matrix"></canvas>
+    <div class="backdrop"></div>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+
+    <main class="interface">
+        <header>
+            <div class="identity">
+                <div class="logo-crop"><img src="assets/logo.png" alt="Kronnos"></div>
+                <span></span>
+                <div>
+                    <b>KRONNOS</b>
+                    <small>CORE NETWORK</small>
+                </div>
+            </div>
+
+            <div class="header-data">
+                <div><small>NODE</small><b>BR-01</b></div>
+                <div><small>SHIELD</small><b class="cyan">ACTIVE</b></div>
+                <div class="signal"><i></i><i></i><i></i><i></i></div>
+            </div>
+        </header>
+
+        <section class="stage">
+            <aside class="telemetry left">
+                <div class="rail-title"><span></span> LIVE TELEMETRY</div>
+                <div class="data-block">
+                    <small>SESSION HASH</small>
+                    <b id="sessionHash">7F2A-90C1-E84B</b>
+                </div>
+                <div class="wave">
+                    <svg viewBox="0 0 320 80" preserveAspectRatio="none">
+                        <path class="wave-dim" d="M0 45 L20 45 L28 22 L39 65 L51 35 L64 45 L92 45 L102 8 L116 71 L129 38 L143 45 L170 45 L180 27 L190 59 L202 40 L215 45 L245 45 L253 16 L266 68 L278 36 L290 45 L320 45"/>
+                        <path class="wave-live" d="M0 45 L20 45 L28 22 L39 65 L51 35 L64 45 L92 45 L102 8 L116 71 L129 38 L143 45 L170 45 L180 27 L190 59 L202 40 L215 45 L245 45 L253 16 L266 68 L278 36 L290 45 L320 45"/>
+                    </svg>
+                </div>
+                <div class="metrics">
+                    <div><span>NET</span><b>12 ms</b><i style="--value:88%"></i></div>
+                    <div><span>CORE</span><b>100%</b><i style="--value:100%"></i></div>
+                    <div><span>SYNC</span><b>LIVE</b><i style="--value:76%"></i></div>
+                </div>
+                <div class="terminal" id="terminal">
+                    <p><span>01</span> secure channel established</p>
+                    <p><span>02</span> integrity layer verified</p>
+                    <p><span>03</span> awaiting resource stream</p>
+                </div>
+            </aside>
+
+            <div class="core">
+                <div class="orbit orbit-outer"><i></i><i></i><i></i></div>
+                <div class="orbit orbit-mid"><i></i><i></i></div>
+                <div class="orbit orbit-inner"></div>
+                <div class="crosshair horizontal"></div>
+                <div class="crosshair vertical"></div>
+                <div class="core-glow"></div>
+                <div class="core-mark">
+                    <div class="logo-crop large"><img src="assets/logo.png" alt=""></div>
+                </div>
+                <div class="target target-a">+</div>
+                <div class="target target-b">+</div>
+                <div class="target target-c">+</div>
+                <div class="radar-sweep"></div>
+            </div>
+
+            <aside class="telemetry right">
+                <div class="rail-title"><span></span> SECURITY LAYER</div>
+                <div class="security-grid">
+                    <div><i></i><span>EVENTS</span><b>LOCKED</b></div>
+                    <div><i></i><span>ENTITY</span><b>FILTERED</b></div>
+                    <div><i></i><span>NETWORK</span><b>SECURE</b></div>
+                    <div><i></i><span>SESSION</span><b>VERIFIED</b></div>
+                </div>
+                <div class="hex-map">
+                    <span class="hex h1"></span><span class="hex h2"></span>
+                    <span class="hex h3"></span><span class="hex h4"></span>
+                    <span class="hex h5"></span><span class="hex h6"></span>
+                    <span class="hex h7"></span>
+                </div>
+                <div class="guard-signature">
+                    <div class="kg">K<i></i>G</div>
+                    <div><small>KRONNOS GUARD</small><b>PROTECTION ONLINE</b></div>
+                    <em></em>
+                </div>
+            </aside>
+        </section>
+
+        <footer>
+            <div class="load-info">
+                <div class="percentage"><span id="percentage">0</span><small>%</small></div>
+                <div>
+                    <b id="status">Estabelecendo canal seguro</b>
+                    <small id="tipText">Sincronizando sistemas protegidos</small>
+                </div>
+            </div>
+            <div class="progress-shell">
+                <div id="progress" class="progress"></div>
+                <div class="segments"></div>
+            </div>
+            <div class="footer-code">KG // CORE // <span id="clock">00:00:00</span></div>
+        </footer>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!--
+==========================================================
+KRONNOS SOLUTIONS | KRONNOSCORE
+Desenvolvedor: Kronnos
+Empresa: Kronnos Solutions
+Projeto: KronnosCore
+Descrição: Código-fonte do recurso vrp_doorchime: index.html.
+==========================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Audio Player</title>
+    <style>
+        body { display: none; overflow: hidden; }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <script>
+        window.addEventListener('message', function(event) {
+            if (event.data.action == 'playSound') {
+                // Cria o objeto de áudio dinamicamente
+                var audio = new Audio('./sounds/' + event.data.file);
+                
+                // Define o volume calculado pelo Lua
+                audio.volume = event.data.volume; 
+                
+                // Toca o som
+                audio.play().catch(function(err) {
+                    // Captura erros comuns (ex: arquivo não encontrado)
+                    console.log("Erro ao tocar som: " + err);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

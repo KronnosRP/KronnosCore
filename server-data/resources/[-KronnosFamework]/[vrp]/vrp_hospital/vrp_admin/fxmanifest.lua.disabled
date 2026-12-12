@@ -1,0 +1,25 @@
+---shared_script "@ThnAC/native.lua"
+----shared_script "@ThnAC/natives.lua"
+--shared_script "@vrp/lib/lib.lua" --Para remover esta pendencia de todos scripts, execute no console o comando "uninstall"
+
+
+fx_version 'adamant'
+game 'gta5'
+author 'Kronnos'
+contact 'E-mail: contato@unsaintedcity.com.br - Discord: discord.gg/MTdNX9G4Cb'
+client_scripts {
+	'@vrp/lib/utils.lua',
+	'config/config.lua',
+	'hansolo/*.lua'
+}
+server_scripts {
+	'@vrp/lib/utils.lua',
+--	'@mysql-async/lib/MySQL.lua',
+	'@oxmysql/lib/MySQL.lua',
+	'config/config.lua',
+	'skywalker.lua'
+}
+dependencies {
+ --   'mysql-async'
+    'oxmysql'
+}              

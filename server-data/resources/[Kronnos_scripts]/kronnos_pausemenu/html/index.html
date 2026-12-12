@@ -1,0 +1,110 @@
+<!--
+==========================================================
+KRONNOS SOLUTIONS | KRONNOSCORE
+Desenvolvedor: Kronnos
+Empresa: Kronnos Solutions
+Projeto: KronnosCore
+Descrição: Código-fonte do recurso kronnos_pausemenu: index.html.
+==========================================================
+-->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Kronnos Menu</title>
+    <!-- CSS versioning para evitar cache do FiveM -->
+    <link rel="stylesheet" href="style.css?v=2">
+    <!-- FontAwesome para icones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="app" class="overlay">
+        <div class="dashboard-container">
+            
+            <!-- COLUNA ESQUERDA: MAPA -->
+            <div class="col col-map">
+                <div class="card map-box" onclick="openMap()">
+                    <div class="map-overlay">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>ABRIR MAPA</span>
+                    </div>
+                    <img src="map.jpg" alt="Mapa da Cidade" class="map-img">
+                </div>
+            </div>
+
+            <!-- COLUNA CENTRAL: CONFIGS & INFO -->
+            <div class="col col-center">
+                <div class="card settings-btn" onclick="openSettings()">
+                    <i class="fa-solid fa-gear"></i>
+                    <h2>CONFIGURAÇÕES</h2>
+                </div>
+
+                <div class="card info-box">
+                    <div class="info-title">
+                        <i class="fa-brands fa-discord"></i> INFORMAÇÃO
+                    </div>
+                    <p>
+                        Se você ainda não está em nosso Discord, clique no ícone abaixo para não perder novidades.
+                        Obrigado por escolher nossa cidade para fazer seu Roleplay!
+                    </p>
+                </div>
+            </div>
+
+            <!-- COLUNA DIREITA: ESTATISTICAS E BOTOES -->
+            <div class="col col-stats">
+                
+                <div class="card stat-row">
+                    <div class="stat-icon"><i class="fa-solid fa-id-card"></i></div>
+                    <div class="stat-content">
+                        <label>IDENTIDADE</label>
+                        <span id="char-name">Carregando...</span>
+                    </div>
+                </div>
+
+                <div class="card stat-row">
+                    <div class="stat-icon"><i class="fa-solid fa-user-tie"></i></div>
+                    <div class="stat-content">
+                        <label>TRABALHO</label>
+                        <span id="char-job">...</span>
+                    </div>
+                </div>
+
+                <div class="card stat-row">
+                    <div class="stat-icon"><i class="fa-solid fa-wallet"></i></div>
+                    <div class="stat-content">
+                        <label>CARTEIRA</label>
+                        <span id="char-money" class="money">$0</span>
+                    </div>
+                </div>
+
+                <div class="card stat-row">
+                    <div class="stat-icon"><i class="fa-solid fa-building-columns"></i></div>
+                    <div class="stat-content">
+                        <label>BANCO</label>
+                        <span id="char-bank" class="money">$0</span>
+                    </div>
+                </div>
+
+                <div class="footer-actions">
+                    <button class="btn btn-quit" onclick="quit()">
+                        <i class="fa-solid fa-power-off"></i> SAIR
+                    </button>
+                    
+                    <button class="btn btn-discord" onclick="openLink('discord')">
+                        <i class="fa-brands fa-discord"></i>
+                    </button>
+
+                    <button class="btn btn-close" onclick="resume()">
+                        <i class="fa-solid fa-play"></i> FECHAR
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+node_modules
+dist
+.turbo
+.idea
+router-local.ts
+tmp

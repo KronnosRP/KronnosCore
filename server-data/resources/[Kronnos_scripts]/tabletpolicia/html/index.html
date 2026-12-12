@@ -1,0 +1,379 @@
+<!--
+==========================================================
+KRONNOS SOLUTIONS | KRONNOSCORE
+Desenvolvedor: Kronnos
+Empresa: Kronnos Solutions
+Projeto: KronnosCore
+Descrição: Código-fonte do recurso tabletpolicia: index.html.
+==========================================================
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kronnos CAD</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="notification-toast" class="toast" role="status"></div>
+
+    <div class="tablet-container">
+        <div class="tablet-screen">
+            <aside class="sidebar">
+                <div class="brand">
+                    <img src="img/police-badge-ui.png" alt="Brasão policial" class="brand-badge">
+                    <div class="brand-copy">
+                        <strong>CENTRAL DE POLÍCIA</strong>
+                        <span>SISTEMA OPERACIONAL</span>
+                    </div>
+                </div>
+
+                <nav class="main-nav" aria-label="Navegação principal">
+                    <button class="nav-item active" data-page="dashboard">
+                        <span class="nav-icon">⌂</span>
+                        <span>Visão geral</span>
+                    </button>
+                    <button class="nav-item" data-page="dados">
+                        <span class="nav-icon">⌕</span>
+                        <span>Consulta civil</span>
+                    </button>
+                    <button class="nav-item" data-page="boletim">
+                        <span class="nav-icon">＋</span>
+                        <span>Novo boletim</span>
+                    </button>
+                    <button class="nav-item" data-page="registros">
+                        <span class="nav-icon">≡</span>
+                        <span>Ocorrências</span>
+                    </button>
+                    <button class="nav-item" data-page="oficiais">
+                        <span class="nav-icon">◎</span>
+                        <span>Efetivo</span>
+                    </button>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <div class="officer-profile">
+                        <div class="avatar" id="user-initials">KC</div>
+                        <div class="officer-copy">
+                            <strong id="user-name-side">Carregando...</strong>
+                            <span><i></i> Em serviço</span>
+                        </div>
+                    </div>
+                    <button class="close-btn" title="Fechar tablet" aria-label="Fechar tablet">×</button>
+                </div>
+            </aside>
+
+            <main>
+                <header class="topbar">
+                    <div>
+                        <span class="eyebrow" id="page-eyebrow">CENTRAL OPERACIONAL</span>
+                        <h1 id="page-title">Visão geral</h1>
+                    </div>
+                    <div class="topbar-meta">
+                        <div class="system-state"><i></i> SISTEMA ONLINE</div>
+                        <time id="system-clock">--:--</time>
+                    </div>
+                </header>
+
+                <div class="content">
+                    <section id="dashboard" class="page active">
+                        <div class="welcome-row">
+                            <div>
+                                <h2>Central de comando</h2>
+                                <p id="dash-date">Atualizando horário operacional...</p>
+                            </div>
+                            <div class="quick-actions">
+                                <button data-go="dados">Consultar cidadão</button>
+                                <button class="primary" data-go="boletim">Registrar ocorrência</button>
+                            </div>
+                        </div>
+
+                        <div class="metrics">
+                            <div class="metric">
+                                <span>OFICIAIS EM SERVIÇO</span>
+                                <strong id="stat-oficiais">0</strong>
+                                <small>Efetivo conectado agora</small>
+                            </div>
+                            <div class="metric">
+                                <span>OCORRÊNCIAS</span>
+                                <strong id="stat-boletins">0</strong>
+                                <small>Registros no sistema</small>
+                            </div>
+                            <div class="metric metric-status">
+                                <span>REDE OPERACIONAL</span>
+                                <strong>ATIVA</strong>
+                                <small>Sincronização estabelecida</small>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-grid">
+                            <section class="work-panel recent-panel">
+                                <div class="panel-heading">
+                                    <div>
+                                        <span class="section-kicker">ATIVIDADE RECENTE</span>
+                                        <h3>Últimos registros</h3>
+                                    </div>
+                                    <button class="text-action" data-go="registros">Ver todos</button>
+                                </div>
+                                <div class="activity-list" id="dashboard-feed"></div>
+                            </section>
+
+                            <aside class="work-panel shift-panel">
+                                <div class="panel-heading">
+                                    <div>
+                                        <span class="section-kicker">PLANTÃO</span>
+                                        <h3>Situação atual</h3>
+                                    </div>
+                                </div>
+                                <div class="shift-status">
+                                    <span class="pulse"></span>
+                                    <div>
+                                        <strong>Operação normal</strong>
+                                        <small>Nenhum alerta de sistema</small>
+                                    </div>
+                                </div>
+                                <div class="shift-line"><span>Data</span><strong id="shift-date">--/--/----</strong></div>
+                                <div class="shift-line"><span>Horário</span><strong id="shift-time">--:--</strong></div>
+                                <div class="shift-line"><span>Operador</span><strong id="shift-operator">--</strong></div>
+                            </aside>
+                        </div>
+                    </section>
+
+                    <section id="dados" class="page">
+                        <div class="section-head">
+                            <div>
+                                <span class="section-kicker">BANCO DE DADOS CIVIL</span>
+                                <h2>Consulta por passaporte</h2>
+                                <p>Localize dados pessoais, pendências e veículos registrados.</p>
+                            </div>
+                        </div>
+
+                        <div class="search-command">
+                            <label for="search-id">PASSAPORTE</label>
+                            <div class="search-control">
+                                <input type="number" id="search-id" placeholder="Informe o número do passaporte">
+                                <button id="btn-search" class="primary">Consultar</button>
+                            </div>
+                        </div>
+
+                        <div id="search-empty" class="empty-state">
+                            <div class="empty-symbol">⌕</div>
+                            <strong>Nenhuma consulta ativa</strong>
+                            <span>Use o campo acima para acessar a ficha de um cidadão.</span>
+                        </div>
+
+                        <div id="search-result" class="person-record">
+                            <aside class="identity-column">
+                                <div class="identity-avatar" id="res-initials">--</div>
+                                <span class="status-badge clean" id="res-status-badge">REGULAR</span>
+                                <h3 id="res-nome">Nome do cidadão</h3>
+                                <span class="muted">Passaporte <b id="res-id">--</b></span>
+                                <button class="secondary full" id="btn-person-history">Abrir histórico</button>
+                            </aside>
+
+                            <div class="record-content">
+                                <div class="record-toolbar">
+                                    <div>
+                                        <span class="section-kicker">FICHA INDIVIDUAL</span>
+                                        <h3>Dados cadastrais</h3>
+                                    </div>
+                                    <div class="record-actions">
+                                        <button class="warning" data-modal="multa">Aplicar multa</button>
+                                        <button class="danger" data-modal="prisao">Registrar prisão</button>
+                                    </div>
+                                </div>
+
+                                <div class="data-grid">
+                                    <div><span>RG</span><strong id="res-rg">--</strong></div>
+                                    <div><span>IDADE</span><strong id="res-idade">--</strong></div>
+                                    <div><span>TELEFONE</span><strong id="res-telefone">--</strong></div>
+                                    <div><span>PENDÊNCIAS</span><strong id="res-multas">R$ 0</strong></div>
+                                </div>
+
+                                <div class="vehicles-section">
+                                    <div class="subsection-head">
+                                        <h4>Veículos registrados</h4>
+                                        <span id="vehicle-count">0 veículos</span>
+                                    </div>
+                                    <div id="res-veiculos-list" class="vehicle-list"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="boletim" class="page">
+                        <div class="section-head compact">
+                            <div>
+                                <span class="section-kicker">REGISTRO OPERACIONAL</span>
+                                <h2>Novo boletim</h2>
+                                <p>Preencha as etapas e revise antes de protocolar.</p>
+                            </div>
+                            <div class="step-counter">ETAPA <b id="current-step-label">1</b> DE 3</div>
+                        </div>
+
+                        <div class="report-layout">
+                            <div class="report-form">
+                                <div class="wizard-progress">
+                                    <button class="prog-step active" id="prog-1" data-step="1"><b>1</b><span>Envolvido</span></button>
+                                    <span></span>
+                                    <button class="prog-step" id="prog-2" data-step="2"><b>2</b><span>Infrações</span></button>
+                                    <span></span>
+                                    <button class="prog-step" id="prog-3" data-step="3"><b>3</b><span>Relato</span></button>
+                                </div>
+
+                                <div id="step-1" class="step active">
+                                    <label class="field-label" for="bol-acusado-id">PASSAPORTE DO ENVOLVIDO</label>
+                                    <input type="number" id="bol-acusado-id" placeholder="Ex.: 1042">
+                                    <p class="field-help">O nome será associado pelo servidor no momento do protocolo.</p>
+                                    <div class="step-actions end">
+                                        <button class="primary" data-next="2">Continuar</button>
+                                    </div>
+                                </div>
+
+                                <div id="step-2" class="step">
+                                    <div class="crime-tools">
+                                        <label class="field-label" for="crime-filter">INFRAÇÕES</label>
+                                        <input type="search" id="crime-filter" placeholder="Filtrar artigos">
+                                    </div>
+                                    <div id="crimes-grid-container" class="crimes-grid-container"></div>
+                                    <div class="step-actions">
+                                        <button class="secondary" data-prev="1">Voltar</button>
+                                        <button class="primary" data-next="3">Continuar</button>
+                                    </div>
+                                </div>
+
+                                <div id="step-3" class="step">
+                                    <label class="field-label" for="bol-atenuantes">ATENUANTES</label>
+                                    <input type="text" id="bol-atenuantes" placeholder="Opcional">
+                                    <label class="field-label" for="bol-descricao">RELATO DOS FATOS</label>
+                                    <textarea id="bol-descricao" maxlength="1200" placeholder="Descreva a ocorrência de forma objetiva..."></textarea>
+                                    <div class="textarea-meta"><span>Máximo de 1200 caracteres</span><b id="report-char-count">0</b></div>
+                                    <div class="step-actions">
+                                        <button class="secondary" data-prev="2">Voltar</button>
+                                        <button class="success" id="btn-save-boletim">Protocolar boletim</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <aside class="report-summary">
+                                <span class="section-kicker">RESUMO DO PROTOCOLO</span>
+                                <h3>Conferência</h3>
+                                <div class="summary-row"><span>Passaporte</span><strong id="summary-passport">Não informado</strong></div>
+                                <div class="summary-row"><span>Infrações</span><strong id="summary-crime-count">0 selecionadas</strong></div>
+                                <div id="selected-crimes-summary" class="selected-crimes">
+                                    <span>Nenhuma infração selecionada.</span>
+                                </div>
+                                <div class="protocol-note">O registro ficará vinculado ao oficial em serviço e não poderá ser editado pelo painel.</div>
+                            </aside>
+                        </div>
+                    </section>
+
+                    <section id="registros" class="page">
+                        <div class="section-head list-head">
+                            <div>
+                                <span class="section-kicker">ARQUIVO OPERACIONAL</span>
+                                <h2>Ocorrências registradas</h2>
+                                <p>Consulte os últimos 50 registros do sistema.</p>
+                            </div>
+                            <div class="inline-filter">
+                                <input type="search" id="records-filter" placeholder="Buscar ID, oficial ou cidadão">
+                                <span id="records-count">0 registros</span>
+                            </div>
+                        </div>
+                        <div class="data-table">
+                            <div class="table-header record-row">
+                                <span>PROTOCOLO</span><span>OFICIAL</span><span>CIDADÃO</span><span>DATA</span><span></span>
+                            </div>
+                            <div id="registros-list" class="table-body"></div>
+                        </div>
+                    </section>
+
+                    <section id="oficiais" class="page">
+                        <div class="section-head list-head">
+                            <div>
+                                <span class="section-kicker">RECURSOS HUMANOS</span>
+                                <h2>Efetivo em serviço</h2>
+                                <p>Oficiais conectados e autorizados no momento.</p>
+                            </div>
+                            <div class="inline-filter">
+                                <input type="search" id="officers-filter" placeholder="Buscar oficial">
+                                <span id="officers-count">0 online</span>
+                            </div>
+                        </div>
+                        <div id="oficiais-list" class="officer-grid"></div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="modal-multa" class="modal">
+        <div class="modal-dialog">
+            <div class="modal-title">
+                <div><span class="section-kicker">SANÇÃO ADMINISTRATIVA</span><h3>Aplicar multa</h3></div>
+                <button data-close-modal="multa" aria-label="Fechar">×</button>
+            </div>
+            <label class="field-label" for="multa-valor">VALOR</label>
+            <input type="number" id="multa-valor" placeholder="R$ 0">
+            <label class="field-label" for="multa-motivo">MOTIVO</label>
+            <textarea id="multa-motivo" placeholder="Descreva o motivo da multa"></textarea>
+            <div class="modal-actions">
+                <button class="secondary" data-close-modal="multa">Cancelar</button>
+                <button class="warning" id="confirm-fine">Confirmar multa</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-prisao" class="modal">
+        <div class="modal-dialog">
+            <div class="modal-title">
+                <div><span class="section-kicker">MEDIDA JUDICIAL</span><h3>Registrar prisão</h3></div>
+                <button data-close-modal="prisao" aria-label="Fechar">×</button>
+            </div>
+            <label class="field-label" for="prisao-tempo">PENA EM MESES</label>
+            <input type="number" id="prisao-tempo" placeholder="0">
+            <label class="field-label" for="prisao-motivo">MOTIVO</label>
+            <textarea id="prisao-motivo" placeholder="Descreva o fundamento da prisão"></textarea>
+            <div class="modal-actions">
+                <button class="secondary" data-close-modal="prisao">Cancelar</button>
+                <button class="danger" id="confirm-jail">Registrar prisão</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-detalhes" class="modal">
+        <div class="modal-dialog modal-wide">
+            <div class="modal-title">
+                <div><span class="section-kicker">PROTOCOLO <b id="det-id">--</b></span><h3>Detalhes da ocorrência</h3></div>
+                <button data-close-modal="detalhes" aria-label="Fechar">×</button>
+            </div>
+            <div class="detail-grid">
+                <div><span>OFICIAL RESPONSÁVEL</span><strong id="det-autor">--</strong></div>
+                <div><span>CIDADÃO ENVOLVIDO</span><strong id="det-acusado">--</strong></div>
+                <div><span>DATA DO REGISTRO</span><strong id="det-data">--</strong></div>
+            </div>
+            <span class="field-label">INFRAÇÕES</span>
+            <div id="det-crimes" class="tags-wrapper"></div>
+            <span class="field-label">DESCRIÇÃO</span>
+            <div id="det-descricao" class="detail-description"></div>
+            <div class="modal-actions"><button class="primary" data-close-modal="detalhes">Fechar</button></div>
+        </div>
+    </div>
+
+    <div id="modal-historico" class="modal">
+        <div class="modal-dialog modal-wide">
+            <div class="modal-title">
+                <div><span class="section-kicker">PASSAPORTE <b id="hist-id-target">--</b></span><h3>Histórico individual</h3></div>
+                <button data-close-modal="historico" aria-label="Fechar">×</button>
+            </div>
+            <div class="data-table history-table">
+                <div class="table-header history-row"><span>PROTOCOLO</span><span>TIPO</span><span>DESCRIÇÃO</span><span>DATA</span></div>
+                <div id="historico-list" class="table-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

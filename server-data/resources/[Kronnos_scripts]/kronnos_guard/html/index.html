@@ -1,0 +1,134 @@
+<!--
+==========================================================
+KRONNOS SOLUTIONS | KRONNOSCORE
+Desenvolvedor: Kronnos
+Empresa: Kronnos Solutions
+Projeto: KronnosCore
+Descrição: Código-fonte do recurso kronnos_guard: index.html.
+==========================================================
+-->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>KronnosGuard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main id="app" class="app hidden">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-symbol">
+                    <span>K</span><i></i><span>G</span>
+                </div>
+                <div>
+                    <strong>KRONNOS</strong>
+                    <span>SISTEMA DE PROTEÇÃO</span>
+                </div>
+            </div>
+
+            <div class="server-card">
+                <span class="server-pulse"></span>
+                <div><b>Unity Roleplay</b><small>Servidor conectado</small></div>
+                <span class="server-count" id="sidebarOnline">0</span>
+            </div>
+
+            <nav id="navigation">
+                <p class="nav-label">Visão geral</p>
+                <button class="nav active" data-tab="dashboard">
+                    <svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
+                    <span>Painel geral</span>
+                </button>
+                <button class="nav" data-tab="players">
+                    <svg viewBox="0 0 24 24"><path d="M16 20v-1.5a4.5 4.5 0 0 0-4.5-4.5h-3A4.5 4.5 0 0 0 4 18.5V20M10 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM17 11h5M19.5 8.5v5"/></svg>
+                    <span>Jogadores</span><i id="navPlayersCount">0</i>
+                </button>
+
+                <p class="nav-label">Monitoramento</p>
+                <button class="nav" data-tab="detections">
+                    <svg viewBox="0 0 24 24"><path d="M12 3 2.8 19h18.4L12 3Z"/><path d="M12 9v4M12 17h.01"/></svg>
+                    <span>Detecções</span>
+                </button>
+                <button class="nav" data-tab="bans">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/></svg>
+                    <span>Banimentos</span>
+                </button>
+                <button class="nav" data-tab="logs">
+                    <svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/></svg>
+                    <span>Registros</span>
+                </button>
+
+                <p class="nav-label">Sistema</p>
+                <button class="nav" data-tab="trusted">
+                    <svg viewBox="0 0 24 24"><path d="M12 3 4 6.5v5.2c0 4.6 3.2 7.8 8 9.3 4.8-1.5 8-4.7 8-9.3V6.5L12 3Z"/><path d="m8.5 12 2.2 2.2 4.8-4.9"/></svg>
+                    <span>Lista segura</span>
+                </button>
+                <button class="nav" data-tab="events">
+                    <svg viewBox="0 0 24 24"><path d="M13 2 5 14h6l-1 8 8-12h-6l1-8Z"/></svg>
+                    <span>Eventos</span>
+                </button>
+                <button class="nav" data-tab="settings">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3V2.8h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></svg>
+                    <span>Configurações</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="protection-card">
+                    <span class="protection-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.2 2.8 7.1 7 8.7 4.2-1.6 7-4.5 7-8.7V6l-7-3Z"/><path d="m9 11.8 2 2 4-4"/></svg>
+                    </span>
+                    <div><b>Anti-cheat ativo</b><small id="runtimeStatus">Todos os módulos operacionais</small></div>
+                    <span class="live-dot"></span>
+                </div>
+                <button id="closeButton" class="close-sidebar">
+                    <span>Fechar painel</span><kbd>ESC</kbd>
+                </button>
+            </div>
+        </aside>
+
+        <section class="workspace">
+            <header class="topbar">
+                <div class="page-heading">
+                    <p>KronnosGuard <span>/</span> <b id="crumb">Painel geral</b></p>
+                    <h1 id="pageTitle">Painel geral</h1>
+                    <span id="pageDescription">Acompanhe a proteção do servidor em tempo real.</span>
+                </div>
+                <div class="top-actions">
+                    <label class="search-box">
+                        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                        <input id="search" type="search" placeholder="Pesquisar">
+                    </label>
+                    <div class="auto-status">
+                        <span class="status-emblem">01</span>
+                        <div><small>Status da proteção</small><b>Automática</b></div>
+                    </div>
+                    <button id="refreshButton" class="icon-button" title="Sincronizar">
+                        <svg viewBox="0 0 24 24"><path d="M20 6v5h-5M4 18v-5h5"/><path d="M6.1 9A7 7 0 0 1 18.6 6L20 11M4 13l1.4 5A7 7 0 0 0 17.9 15"/></svg>
+                    </button>
+                    <button id="topCloseButton" class="icon-button" title="Fechar">
+                        <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                    </button>
+                </div>
+            </header>
+
+            <section id="content" class="content"></section>
+        </section>
+    </main>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div><span>KRONNOSGUARD</span><h2 id="modalTitle">Gerenciar</h2></div>
+                <button id="modalClose" class="modal-close">
+                    <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                </button>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+    <div id="toasts" class="toasts"></div>
+    <script src="app.js"></script>
+</body>
+</html>

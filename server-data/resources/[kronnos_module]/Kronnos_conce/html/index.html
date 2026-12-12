@@ -1,0 +1,78 @@
+<!--
+==========================================================
+KRONNOS SOLUTIONS | KRONNOSCORE
+Desenvolvedor: Kronnos
+Empresa: Kronnos Solutions
+Projeto: KronnosCore
+Descrição: Código-fonte do recurso Kronnos_conce: index.html.
+==========================================================
+-->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Kronnos Dealership</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Nova tipografia Premium inserida -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container" id="app" style="display: none;">
+        
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>KRONNOS</h2>
+                <span>MOTORS ENTERPRISE</span>
+            </div>
+
+            <div class="categories-header">
+                <span>Categorias</span>
+            </div>
+            
+            <nav id="category-list">
+                </nav>
+
+            <button class="btn-close" onclick="closeUI()">
+                <i class="fa-solid fa-xmark"></i> FECHAR
+            </button>
+        </aside>
+
+        <main class="content">
+            <header>
+                <div class="header-titles">
+                    <h1 id="current-category-title">Catálogo</h1>
+                    <p>Selecione um veículo para visualizar ou adquirir.</p>
+                </div>
+                <div class="wallet-info">
+                    <span>Saldo Disponível</span>
+                    <h3 id="player-wallet">$ 0</h3>
+                </div>
+            </header>
+
+            <div class="vehicle-grid" id="vehicle-list">
+                </div>
+        </main>
+
+        <div class="purchase-overlay" id="purchase-modal" style="display: none;">
+            <div class="purchase-box">
+                <div class="box-header">
+                    <h3>Confirmar Aquisição</h3>
+                    <i class="fa-solid fa-xmark" onclick="closeModal()"></i>
+                </div>
+                <div class="box-content">
+                    <img src="" id="modal-img" alt="Carro">
+                    <h2 id="modal-name">Veículo</h2>
+                    <div class="modal-price" id="modal-price">$0</div>
+                </div>
+                <div class="box-actions">
+                    <button class="btn-outline" onclick="closeModal()">Cancelar</button>
+                    <button class="btn-solid" onclick="confirmPurchase()">Assinar Contrato</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

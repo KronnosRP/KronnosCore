@@ -1,0 +1,181 @@
+/*
+==========================================================
+KRONNOS SOLUTIONS | KRONNOSCORE
+==========================================================
+
+Desenvolvedor: Kronnos
+Empresa: Kronnos Solutions
+Projeto: KronnosCore
+
+Descrição: Código-fonte do recurso kronnos_cameras: style.css.
+
+==========================================================
+*/
+:root {
+    --bg: #09090b;
+    --primary: #8257e5;
+    --primary-glow: rgba(130, 87, 229, 0.5);
+    --text: #ffffff;
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --danger: #ff4b4b;
+    --success: #00e676;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; user-select: none; outline: none; }
+
+
+body {
+    height: 100vh; width: 100vw;
+    background: transparent !important; 
+    display: none;
+    align-items: center; justify-content: center;
+    overflow: hidden;
+}
+
+
+.app-container {
+    width: 1000px; height: 600px;
+    background: #0a0a0c; 
+    border-radius: 20px;
+    display: flex;
+    overflow: hidden;
+    /* Sombra forte para destacar do jogo */
+    box-shadow: 0 0 0 1px var(--glass-border), 0 50px 100px -20px rgba(0,0,0,0.8);
+    position: relative;
+}
+
+
+aside {
+    width: 300px; background: rgba(255, 255, 255, 0.02);
+    border-right: 1px solid var(--glass-border);
+    padding: 1.5rem; display: flex; flex-direction: column;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 2rem; }
+.brand-icon { width: 36px; height: 36px; background: var(--primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 0 20px var(--primary-glow); }
+.brand-text h2 { font-family: 'Rajdhani'; font-weight: 700; color: #fff; line-height: 1; font-size: 1.3rem; }
+.brand-text span { font-size: 0.65rem; color: #888; letter-spacing: 2px; font-weight: 600; }
+
+.cam-list-container h3 { font-size: 0.75rem; color: #666; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+.cam-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 5px; }
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+
+.cam-item {
+    background: rgba(255, 255, 255, 0.03); padding: 12px 14px; border-radius: 10px;
+    border: 1px solid transparent; cursor: pointer; transition: 0.2s;
+    display: flex; justify-content: space-between; align-items: center; color: #ccc;
+    font-size: 0.9rem;
+}
+.cam-item:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+.cam-item.active { background: rgba(130, 87, 229, 0.15); border-color: var(--primary); color: #fff; }
+.cam-item i { margin-right: 10px; color: var(--primary); }
+
+.btn-trash { color: #555; cursor: pointer; transition: 0.2s; font-size: 0.8rem; }
+.btn-trash:hover { color: var(--danger); transform: scale(1.1); }
+
+
+.create-box { margin-top: auto; padding-top: 20px; border-top: 1px solid var(--glass-border); display: flex; flex-direction: column; gap: 10px; }
+.input-wrapper { position: relative; width: 100%; }
+.input-wrapper i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #666; font-size: 0.8rem; }
+input {
+    width: 100%; background: #000; border: 1px solid var(--glass-border);
+    padding: 10px 10px 10px 32px; border-radius: 8px; color: #fff; outline: none; transition: 0.3s; font-size: 0.85rem;
+}
+input:focus { border-color: var(--primary); }
+.btn-create {
+    width: 100%; padding: 10px; background: var(--primary); border: none; border-radius: 8px;
+    color: #fff; font-weight: 600; cursor: pointer; transition: 0.3s; font-size: 0.8rem;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-create:hover { background: #6c47ff; box-shadow: 0 0 15px var(--primary-glow); }
+
+
+main { flex: 1; padding: 2rem; display: flex; flex-direction: column; }
+
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.header-title h1 { font-family: 'Rajdhani'; font-size: 1.8rem; color: #fff; }
+.header-title span { color: #888; font-size: 0.85rem; }
+.btn-close {
+    background: rgba(255, 75, 75, 0.1); color: var(--danger); border: none;
+    width: 36px; height: 36px; border-radius: 8px; cursor: pointer; transition: 0.3s; font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+}
+.btn-close:hover { background: var(--danger); color: #fff; }
+
+
+.preview-area {
+    flex: 1; background: #000; border-radius: 16px; border: 1px solid var(--glass-border);
+    position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    background-image: radial-gradient(#1a1a1a 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+
+.static-noise {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    opacity: 0.05; background: url('https://media.giphy.com/media/oEI9uBYSzLpBK/giphy.gif');
+    background-size: cover; pointer-events: none;
+}
+
+
+.preview-placeholder { text-align: center; color: #333; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+.preview-placeholder i { font-size: 3rem; margin-bottom: 15px; opacity: 0.3; }
+.preview-placeholder h3 { color: #fff; font-weight: 500; font-size: 1rem; }
+.preview-placeholder p { font-size: 0.8rem; color: #666; }
+
+.preview-active {
+    display: none; 
+    width: 100%; height: 100%;
+    flex-direction: column; justify-content: space-between;
+    padding: 30px; z-index: 5;
+    background: rgba(0,0,0,0.3);
+}
+
+.cam-header-info { display: flex; justify-content: space-between; align-items: flex-start; }
+.signal-status { 
+    color: var(--success); font-family: 'Rajdhani'; font-weight: 700; font-size: 1.2rem; 
+    display: flex; align-items: center; gap: 10px; text-shadow: 0 0 10px rgba(0, 230, 118, 0.4);
+}
+.blink-dot { width: 8px; height: 8px; background: var(--success); border-radius: 50%; animation: blink 1s infinite; }
+.cam-id-display { color: #fff; font-family: monospace; font-size: 2rem; font-weight: 700; opacity: 0.8; }
+
+.cam-actions-center { display: flex; justify-content: center; align-items: center; flex: 1; }
+.btn-access {
+    padding: 15px 40px; background: #fff; color: #000; border: none; border-radius: 50px;
+    font-weight: 800; cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 10px;
+    font-family: 'Rajdhani'; font-size: 1.1rem;
+}
+.btn-access:hover { transform: scale(1.05); background: var(--primary); color: #fff; box-shadow: 0 0 30px var(--primary-glow); }
+#camera-overlay {
+    display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    pointer-events: none; z-index: 9999;
+}
+.scanlines {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 2px, 3px 100%; z-index: 10; pointer-events: none;
+}
+.vignette {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle, transparent 50%, rgba(0,0,0,0.9) 100%); z-index: 11;
+}
+.cam-hud-top {
+    position: absolute; top: 40px; left: 40px; right: 40px;
+    display: flex; justify-content: space-between; align-items: center; z-index: 12;
+}
+.rec-indicator { display: flex; align-items: center; gap: 10px; color: var(--danger); font-family: 'Rajdhani'; font-weight: 700; font-size: 1.5rem; letter-spacing: 2px; }
+.rec-circle { width: 12px; height: 12px; background: var(--danger); border-radius: 50%; animation: blink 1s infinite; }
+.cam-data-text { text-align: right; color: rgba(255,255,255,0.8); font-family: monospace; font-size: 1.2rem; text-shadow: 0 0 5px #000; }
+.cam-data-text span { display: block; }
+
+.cam-hud-bottom {
+    position: absolute; bottom: 40px; left: 40px; right: 40px;
+    display: flex; justify-content: space-between; align-items: flex-end; z-index: 12;
+}
+.controls-info { display: flex; gap: 20px; }
+.controls-info span { color: rgba(255,255,255,0.7); font-size: 0.8rem; font-weight: 600; background: rgba(0,0,0,0.6); padding: 6px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); }
+.controls-info kbd { background: #fff; color: #000; padding: 2px 6px; border-radius: 4px; font-family: monospace; margin-right: 6px; font-weight: 800; }
+
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }

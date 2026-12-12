@@ -1,0 +1,220 @@
+/*
+==========================================================
+KRONNOS SOLUTIONS | KRONNOSCORE
+==========================================================
+
+Desenvolvedor: Kronnos
+Empresa: Kronnos Solutions
+Projeto: KronnosCore
+
+Descrição: Código-fonte do recurso kronnos_lavagem: style.css.
+
+==========================================================
+*/
+:root {
+    --bg-dark: #080a0f;
+    --bg-panel: #0d1117;
+    --primary-accent: #fc2727;
+    --primary-glow: rgba(59, 130, 246, 0.25);
+    --text-white: #fc0000;
+    --text-gray: #6b7280;
+    --danger: #ef4444;
+    --success: #10b981;
+    --font-tech: 'Saira', sans-serif;
+    --font-ui: 'Manrope', sans-serif;
+}
+
+* {
+    margin: 0; padding: 0; box-sizing: border-box; user-select: none;
+}
+
+/* --- CORREÇÃO DO FUNDO PRETO AQUI --- */
+body {
+    width: 100vw; height: 100vh; overflow: hidden;
+    display: flex; justify-content: center; align-items: center;
+    /* Garante que o fundo fora da NUI seja transparente */
+    background-color: transparent !important; 
+}
+
+.hidden { display: none !important; }
+
+/* --- CONTAINER PRINCIPAL DA NUI --- */
+.interface-container {
+    /* O fundo escuro fica apenas DENTRO deste container agora */
+    background-color: var(--bg-dark); 
+    width: 1000px;
+    height: 540px;
+    display: grid;
+    grid-template-columns: 32% 68%;
+    border-radius: 32px;
+    overflow: hidden;
+    /* Sombra forte para destacar do jogo */
+    box-shadow: 0 0 150px rgba(0,0,0,0.8); 
+    opacity: 0;
+    transform: scale(0.95);
+    animation: intro 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    position: relative;
+}
+
+/* Adiciona um leve blur no jogo atrás APENAS do painel */
+.interface-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(10px);
+    z-index: -1;
+}
+
+@keyframes intro {
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* --- COLUNA ESQUERDA --- */
+.left-panel {
+    background: var(--bg-dark);
+    padding: 40px 30px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative;
+    border-right: 1px solid rgba(255,255,255,0.05);
+}
+
+.left-panel::after {
+    content: ''; position: absolute; top: 0; right: 0; width: 1px; height: 100%;
+    background: linear-gradient(to bottom, transparent, var(--primary-accent), transparent);
+    opacity: 0.5;
+}
+
+.brand-id {
+    font-family: var(--font-tech);
+    color: var(--text-gray);
+    font-size: 11px; letter-spacing: 3px;
+    line-height: 1.4; display: flex; gap: 12px;
+}
+
+.brand-line { width: 4px; height: 100%; background: var(--primary-accent); }
+
+.balance-wrapper label {
+    display: block; font-family: var(--font-ui);
+    color: var(--primary-accent); font-size: 11px; letter-spacing: 1px;
+    margin-bottom: 5px; font-weight: 600;
+}
+
+.hero-number {
+    display: block;
+    font-family: var(--font-tech);
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--text-white);
+    line-height: 1;
+    letter-spacing: -2px;
+}
+
+.currency { font-size: 20px; color: var(--text-gray); font-family: var(--font-ui); vertical-align: top; }
+
+.security-status {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-ui); font-size: 10px; color: var(--text-gray);
+    background: rgba(255,255,255,0.03); padding: 8px 12px; border-radius: 6px;
+}
+
+.status-dot {
+    width: 6px; height: 6px; background: var(--success); border-radius: 50%;
+    box-shadow: 0 0 10px var(--success);
+}
+
+/* --- COLUNA DIREITA --- */
+.right-panel {
+    background: rgba(13, 17, 23, 0.95);
+    backdrop-filter: blur(20px);
+    padding: 40px 50px;
+    display: flex; flex-direction: column;
+    gap: 25px;
+}
+
+.operation-header h2 {
+    font-family: var(--font-ui); font-size: 18px; color: var(--text-white); font-weight: 600;
+    letter-spacing: -0.5px; margin-bottom: 2px;
+}
+.subtitle { font-family: var(--font-ui); color: var(--text-gray); font-size: 13px; }
+
+/* INPUT GIGANTE */
+.input-huge-container {
+    position: relative; display: flex; align-items: center;
+    border-bottom: 2px solid rgba(255,255,255,0.1);
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.input-huge-container:focus-within {
+    border-bottom-color: var(--primary-accent);
+}
+
+.input-currency {
+    font-family: var(--font-tech); font-size: 28px; color: var(--text-gray);
+    margin-right: 15px;
+}
+
+.input-huge-container input {
+    width: 100%; background: transparent; border: none; outline: none;
+    font-family: var(--font-tech); 
+    font-size: 56px;
+    color: var(--text-white);
+    font-weight: 600; letter-spacing: -2px;
+    padding: 5px 0;
+}
+
+.input-huge-container input::placeholder { color: rgba(255,255,255,0.1); }
+
+/* SLIDER CUSTOM */
+.slider-control { position: relative; height: 30px; display: flex; align-items: center; }
+
+input[type=range] {
+    width: 100%; -webkit-appearance: none; background: transparent; z-index: 2;
+}
+
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; height: 20px; width: 10px;
+    background: var(--text-white); cursor: pointer; border-radius: 2px;
+    box-shadow: 0 0 15px rgba(255,255,255,0.5);
+    margin-top: -8px;
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+    width: 100%; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px;
+}
+
+/* GRID DE CÁLCULO */
+.calc-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    background: rgba(0,0,0,0.3); padding: 20px; border-radius: 12px;
+}
+
+.calc-item { display: flex; flex-direction: column; gap: 5px; }
+.calc-item span { font-family: var(--font-ui); font-size: 10px; color: var(--text-gray); letter-spacing: 1px; font-weight: 600; text-transform: uppercase; }
+.calc-item strong { font-family: var(--font-tech); font-size: 20px; font-weight: 600; }
+
+.text-danger { color: var(--danger); }
+.text-success { color: var(--success); text-shadow: 0 0 20px rgba(16, 185, 129, 0.2); }
+
+/* FOOTER ACTIONS */
+.action-footer { 
+    margin-top: auto;
+    display: flex; gap: 15px; height: 60px; 
+}
+
+.btn-secondary {
+    flex: 1; background: transparent; border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text-gray); font-family: var(--font-ui); font-weight: 600;
+    cursor: pointer; transition: 0.3s; border-radius: 8px; font-size: 12px;
+}
+.btn-secondary:hover { border-color: var(--text-white); color: var(--text-white); }
+
+.btn-primary {
+    flex: 2; border: none; position: relative; overflow: hidden;
+    background: var(--text-white); border-radius: 8px; cursor: pointer;
+    display: flex; justify-content: center; align-items: center;
+    font-family: var(--font-ui); font-weight: 800; color: #000;
+    font-size: 13px; letter-spacing: 1px; transition: 0.3s;
+}
+
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255,255,255,0.2); }

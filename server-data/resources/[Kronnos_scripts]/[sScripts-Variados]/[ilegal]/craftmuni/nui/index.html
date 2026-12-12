@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Fabricação de Munição</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-['Rajdhani']">
+    <!-- Menu Principal de Fabricação -->
+    <div id="craftingMenu" class="hidden fixed inset-0 bg-black/90 text-white">
+        <div class="container mx-auto p-8">
+            <div class="flex justify-between items-center mb-8">
+                <h1 class="text-4xl font-bold text-blue-400">FABRICAÇÃO DE MUNIÇÃO</h1>
+                <div class="flex items-center gap-2">
+                    <span id="playerName" class="text-white">Nome do Jogador</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-[1fr_2fr] gap-8 mt-4">
+                <!-- Lista de Munições -->
+                <div class="ammo-list space-y-2 overflow-y-auto max-h-[600px]" id="ammoList">
+                    <!-- Munições serão inseridas aqui -->
+                </div>
+
+                <!-- Detalhes da Munição Selecionada -->
+                <div class="ammo-details bg-[#0a1922] rounded-lg p-6">
+                    <div class="flex justify-between items-start">
+                        <h2 id="selectedAmmoName" class="text-3xl font-bold mb-4">Selecione uma munição</h2>
+                    </div>
+
+                    <div class="crafting-requirements">
+                        <h3 class="text-xl mb-4">PARA FABRICAR VOCÊ PRECISA:</h3>
+                        <div class="grid grid-cols-4 gap-4" id="materialsList">
+                            <!-- Materiais serão inseridos aqui -->
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end gap-4 mt-8">
+                        <button id="craftBtn" class="craft-btn disabled">FABRICAR</button>
+                        <button id="productionBtn" class="production-btn">PRODUÇÃO</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu de Produção -->
+    <div id="productionMenu" class="hidden fixed inset-0 bg-black/90 text-white">
+        <div class="container mx-auto p-8 max-w-2xl">
+            <div class="flex justify-between items-center mb-8">
+                <h1 class="text-4xl font-bold text-blue-400">PRODUÇÃO EM ANDAMENTO</h1>
+                <button id="closeProductionBtn" class="text-white hover:text-blue-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="bg-[#0a1922] rounded-lg p-6">
+                <div id="productionList" class="space-y-4">
+                    <!-- Produções em andamento serão inseridas aqui -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

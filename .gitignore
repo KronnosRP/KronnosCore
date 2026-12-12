@@ -1,0 +1,54 @@
+# FiveM runtime data
+build/
+server-data/cache/
+server-data/db/
+server-data/logs/
+server-data/server.cfg
+server-data/.replxx_history
+
+# Assets grandes (distribuidos via GitHub Releases)
+server-data/resources/\[-KronnosMods\]/
+assets-release/
+*.7z
+*.7z.*
+*.zip
+*.part
+
+# Recursos de terceiros com bypass de licenca (nao redistribuir)
+server-data/resources/\[Kronnos_scripts\]/\[sScripts-Variados\]/\[nation\]/nation_creator/
+server-data/resources/\[Kronnos_scripts\]/\[sScripts-Variados\]/\[nation\]/nation_barbershop/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+server-data/resources/\[smartphone\]/smartphone/config.json
+**/config.local.*
+**/secrets.local.*
+
+# Database and backup artifacts
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.sqlite-journal
+*.bak
+*.backup
+*.dump
+*.log
+
+# Dependencies and build outputs
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+
+# Editor and operating-system artifacts
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

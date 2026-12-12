@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kronnos Craft</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <div class="interface-container">
+            
+            <header class="top-bar">
+                <div class="logo-section">
+                    KRONNOS <span class="text-red-500">CRAFT</span>
+                </div>
+                
+                <div class="player-info">
+                    <div class="stat">
+                        <small>SEU SALDO</small>
+                        <span id="playerMoney">R$ 0</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <nav class="sidebar">
+                    <button class="nav-btn active" onclick="filterCategory('all', this)">
+                        <i class="fa-solid fa-layer-group"></i> TODOS
+                    </button>
+                    <button class="nav-btn" onclick="filterCategory('pistol', this)">
+                        <i class="fa-solid fa-gun"></i> PISTOLAS
+                    </button>
+                    <button class="nav-btn" onclick="filterCategory('sub', this)">
+                        <i class="fa-solid fa-person-rifle"></i> SMGs
+                    </button>
+                    <button class="nav-btn" onclick="filterCategory('rifle', this)">
+                        <i class="fa-solid fa-crosshairs"></i> RIFLES
+                    </button>
+                </nav>
+
+                <section class="weapon-grid-container">
+                    <div class="search-bar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchInput" placeholder="BUSCAR PROJETO..." onkeyup="searchWeapon()">
+                    </div>
+                    <div id="weaponsList" class="grid-content">
+                        </div>
+                </section>
+
+                <aside class="details-panel">
+                    <div id="emptyState" class="flex flex-col items-center justify-center h-full text-gray-500 opacity-50">
+                        <i class="fa-solid fa-microchip text-6xl mb-4 text-red-500"></i>
+                        <p>SELECIONE UM ITEM</p>
+                    </div>
+
+                    <div id="weaponDetails" class="details-content hidden h-full flex flex-col">
+                        <div class="weapon-header">
+                            <h2 id="selectedWeaponName">NOME DA ARMA</h2>
+                            <span class="level-tag">LVL <span id="weaponLevel">0</span></span>
+                        </div>
+
+                        <div class="image-showcase">
+                            <div class="scan-line"></div>
+                            <img id="selectedWeaponImg" src="" alt="Arma">
+                        </div>
+
+                        <div class="materials-section flex-1">
+                            <h3 class="text-sm text-gray-400 mb-2 font-bold uppercase">Componentes Necessários</h3>
+                            <div id="materialsList" class="materials-list">
+                                </div>
+                        </div>
+
+                        <button id="craftBtn" class="craft-button mt-4">
+                            <span class="btn-text">INICIAR FABRICAÇÃO</span>
+                            <span class="btn-icon"><i class="fa-solid fa-hammer"></i></span>
+                        </button>
+                    </div>
+                </aside>
+            </main>
+
+            <footer class="production-dock">
+                <div class="dock-title">
+                    <i class="fa-solid fa-fire-burner"></i> STATUS DA PRODUÇÃO
+                </div>
+                <div id="productionQueue" class="queue-container">
+                    </div>
+            </footer>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

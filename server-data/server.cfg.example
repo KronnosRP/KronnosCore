@@ -1,0 +1,82 @@
+# ==========================================================
+# KRONNOS SOLUTIONS | KRONNOSCORE
+# Desenvolvedor: Kronnos
+# Empresa: Kronnos Solutions
+# Projeto: KronnosCore
+# Descrição: Modelo seguro de configuração do servidor.
+# ==========================================================
+
+# KronnosCore - exemplo de configuracao
+
+endpoint_add_tcp "0.0.0.0:30120"
+endpoint_add_udp "0.0.0.0:30120"
+
+set sv_enforceGameBuild 2802
+set mysql_connection_string "mysql://USUARIO:SENHA@127.0.0.1/DATABASE"
+set mysql_slow_query_warning 200
+set mysql_debug false
+set mysql_transaction_isolation_level 2
+
+setr voice_useNativeAudio true
+setr voice_use2dAudio false
+setr voice_use3dAudio true
+setr voice_useSendingRangeOnly true
+
+setr game_enableFlyThroughWindscreen true
+
+sv_hostname "KronnosCore"
+sets sv_projectName "KronnosCore"
+sets sv_projectDesc "Base FiveM da Kronnos Solutions"
+sets tags "GTA RP, Brasil, FiveM"
+sets locale "pt-BR"
+sets base "KronnosCore"
+
+sv_maxclients 48
+sv_endpointprivacy true
+sv_scriptHookAllowed 0
+
+add_ace group.admin command allow
+add_ace group.admin command.quit deny
+add_ace group.admin kronnosguard.admin allow
+add_ace group.admin kronnosguard.bans allow
+add_ace group.admin kronnosguard.bypass allow
+add_principal identifier.discord:SEU_ID_DISCORD group.admin
+
+add_ace group.sync "changeWeather" allow
+add_ace group.sync "changeTime" allow
+add_ace group.sync "freezeTime" allow
+add_ace group.sync command.weather allow
+add_ace group.sync command.time allow
+add_ace group.sync command.freezetime allow
+
+set onesync on
+set onesync_population true
+set onesync_enableInfinity 1
+set onesync_forceMigration true
+set onesync_distanceCullVehicles true
+set onesync_workaround763185 true
+
+sv_licenseKey "SUA_CHAVE_CFX"
+set kronnos_guard_webhook "https://discord.com/api/webhooks/WEBHOOK_ID/WEBHOOK_TOKEN"
+set kronnos_money_webhook "https://discord.com/api/webhooks/WEBHOOK_ID/WEBHOOK_TOKEN"
+setr kronnos_image_server "http://127.0.0.1/images/vrp_itens"
+
+ensure oxmysql
+ensure kronnos_config
+ensure [-KronnosFamework]
+ensure vrp
+ensure vrp_oxmysql
+ensure Kronnos_core
+ensure [-KronnosMods]
+ensure [kronnos_module]
+ensure Kronnos_tuning
+ensure kronnos_guard
+ensure [sScripts-Variados]
+ensure [Kronnos_scripts]
+ensure kronnos_loadingscreen
+ensure screencapture
+ensure FavelaBarragemRDshop
+ensure FavelaCampinhoRDshop
+ensure helipa
+ensure tfx-favpaleto
+ensure [smartphone]

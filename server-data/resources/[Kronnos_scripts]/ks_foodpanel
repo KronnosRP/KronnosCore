@@ -1,0 +1,231 @@
+-- ks_foodpanel - Painel de Venda de Comidas para vRPx
+-- By: KronnosCore
+-- Versão: 1.0.0
+
+-- =============================================
+-- CONFIGURAÇÕES
+-- =============================================
+
+local Config = {
+    -- Comandos
+    command_name = "foodpanel",
+    
+    -- Preços de venda (preço que o jogador vende para o NPC/lojista)
+    prices = {
+        pao = 15,
+        sanduiche = 25,
+        pizza = 40,
+        barrac = 30,
+        cachorroq = 35,
+        pipoca = 20,
+        donut = 25,
+        paoq = 35,
+        marmita = 45,
+        coxinha = 30
+    },
+    
+    -- Distância para interação
+    interaction_distance = 2.0,
+    
+    -- Tempo de animação para comer (em segundos)
+    eat_time = {
+        pao = 5,
+        sanduiche = 8,
+        pizza = 10,
+        barrac = 7,
+        cachorroq = 6,
+        pipoca = 4,
+        donut = 5,
+        paoq = 8,
+        marmita = 12,
+        coxinha = 7
+    }
+}
+
+-- =============================================
+-- TABELAS DE ITENS
+-- =============================================
+
+-- Itens de comida disponíveis para compra
+local food_items = {
+    {name = "Pão", item = "pao", price = Config.prices.pao, prop = "prop_food_burg2"},
+    {name = "Sanduíche", item = "sanduiche", price = Config.prices.sanduiche, prop = "prop_sandwich_01"},
+    {name = "Pizza", item = "pizza", price = Config.prices.pizza, prop = "prop_pizza_slice_1"},
+    {name = "Barra de Chocolate", item = "barrac", price = Config.prices.barrac, prop = "prop_choc_meto"},
+    {name = "Cachorro-Quente", item = "cachorroq", price = Config.prices.cachorroq, prop = "prop_cs_hotdog_01"},
+    {name = "Pipoca", item = "pipoca", price = Config.prices.pipoca, prop = "ng_proc_food_chips01b"},
+    {name = "Donut", item = "donut", price = Config.prices.donut, prop = "prop_amb_donut"},
+    {name = "Pastel", item = "paoq", price = Config.prices.paoq, prop = "prop_food_cb_nugets"},
+    {name = "Marmita", item = "marmita", price = Config.prices.marmita, prop = "prop_taco_01"},
+    {name = "Coxinha", item = "coxinha", price = Config.prices.coxinha, prop = "prop_food_cb_nugets"}
+}
+
+-- =============================================
+-- FUNÇÕES AUXILIARES
+-- =============================================
+
+-- Verificar se jogador está perto de um NPC de comida
+function isNearFoodNPC()
+    local ped = PlayerPedId()
+    local coords = GetEntityCoords(ped)
+    
+    -- Procurar NPCs nas proximidades
+    local nearbyNPCs = GetGamePool('CPed')
+    for _, npc in pairs(nearbyNPCs) do
+        if DoesEntityExist(npc) then
+            local npcCoords = GetEntityCoords(npc)
+            local distance = #(coords - npcCoords)
+            if distance < Config.interaction_distance then
+                return true, npc
+            end
+        end
+    end
+    return false, nil
+end
+
+-- Iniciar animação de comer
+function startEatAnimation(itemType, seconds)
+    local ped = PlayerPedId()
+    local prop = Config.prices[itemType] and food_items[itemType].prop or "prop_sandwich_01"
+    
+    -- Carregar objeto
+    RequestModel(prop)
+    while not HasModelLoaded(prop) do
+        Wait(100)
+    end
+    
+    TaskPlayAnim(ped, "amb@code_human_wander_eating_donut@male@idle_a", "idle_c", 8.0, -8, seconds*1000, 49, 0, false, false, false)
+    
+    -- Remover objeto após o tempo
+    SetTimeout(seconds*1000, function()
+        ClearPedTasks(ped)
+        DeleteEntity(prop)
+    end)
+end
+
+-- =============================================
+-- COMANDO PRINCIPAL
+-- =============================================
+
+RegisterCommand(Config.command_name, function(source, args, rawCommand)
+    local src = source
+    local Player = vRP.getUserId({src})
+    if Player then
+        local found, npc = isNearFoodNPC()
+        if found then
+            -- Abrir painel de vendas
+            openFoodPanel(src, npc)
+        else
+            vRP.notify({src, "~r~Não há um vendedor de comida nas proximidades."})
+        end
+    end
+end, false)
+
+-- =============================================
+-- PAINEL DE VENDA
+-- =============================================
+
+function openFoodPanel(source, npc)
+    local user_id = vRP.getUserId({source})
+    if not user_id then return end
+    
+    vRP.openMenu({source, {
+        ["title"] = "Painel de Venda de Comidas",
+        ["description"] = "Selecione o item para vender:",
+        ["cancel"] = "Fechar Menu"
+    }}, function(menu, button, selectedItem)
+        -- Lógica de seleção
+    end, function(menu)
+        -- Fechar menu
+        vRP.closeMenu({source})
+    end)
+end
+
+-- =============================================
+-- MÉTODO DE COMPRA/VENDA
+-- =============================================
+
+RegisterNetEvent('ks_foodpanel:buyFood')
+AddEventHandler('ks_foodpanel:buyFood', function(foodItem)
+    local source = source
+    local user_id = vRP.getUserId({source})
+    
+    if not user_id then return end
+    
+    -- Verificar se o item existe
+    local itemData = nil
+    for _, v in pairs(food_items) do
+        if v.item == foodItem then
+            itemData = v
+            break
+        end
+    end
+    
+    if not itemData then
+        vRP.notify({source, "~r~Item inválido!"})
+        return
+    end
+    
+    -- Verificar dinheiro
+    local price = itemData.price
+    local haveMoney = vRP.tryPayment({source, price})
+    
+    if haveMoney then
+        -- Dar item ao jogador
+        vRP.giveItem({source, itemData.item, 1})
+        vRP.notify({source, "~g~Você comprou um " .. itemData.name .. " por $" .. price})
+        
+        -- Iniciar animação de comer
+        local seconds = Config.eat_time[itemData.item] or 5
+        startEatAnimation(itemData.item, seconds)
+    else
+        vRP.notify({source, "~r~Não tem dinheiro suficiente!"})
+    end
+end)
+
+-- =============================================
+-- EVENTO PARA COMER ITEM DO INVENTÁRIO
+-- =============================================
+
+RegisterNetEvent('ks_foodpanel:eatItem')
+AddEventHandler('ks_foodpanel:eatItem', function(foodItem)
+    local source = source
+    local user_id = vRP.getUserId({source})
+    
+    if not user_id then return end
+    
+    -- Verificar se tem o item no inventário
+    local hasItem = vRP.tryGetItem({source, foodItem, 1})
+    
+    if hasItem then
+        -- Iniciar animação de comer
+        local seconds = Config.eat_time[foodItem] or 5
+        startEatAnimation(foodItem, seconds)
+        
+        -- Remover item após comer (já foi pego com tryGetItem)
+        vRP.notify({source, "~g~Você comeu o " .. foodItem})
+    else
+        vRP.notify({source, "~r~Você não tem este item no inventário!"})
+    end
+end)
+
+-- =============================================
+-- SINCRONIZAÇÃO COM KS_ADMIN
+-- =============================================
+
+-- Verificar se o KS_ADMIN quer integrar com este painel
+-- Adicionar comandos ou eventos aqui se necessário
+
+-- =============================================
+-- INICIALIZAÇÃO
+-- =============================================
+
+-- Registrar itens no inventário se não existirem
+for _, item in pairs(food_items) do
+    if not vRP.tryGetItem({_, item.item, 1}) then
+        -- Item já deve ser definido no config do inventário
+    end
+end
+
+print("^2[ks_foodpanel]^0 Painel de venda de comidas carregado com sucesso!")
+print("^2[ks_foodpanel]^0 Itens disponíveis: " .. #food_items)

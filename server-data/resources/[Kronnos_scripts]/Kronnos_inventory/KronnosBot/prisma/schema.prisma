@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model GuildConfig {
+  id                       String   @id @default(cuid())
+  guildId                  String   @unique
+  staffRoleId              String?
+  ticketCategoryId         String?
+  ticketLogChannelId       String?
+  verificationLogChannelId String?
+  verifiedRoleId           String?
+  unverifiedRoleId         String?
+  embedColor               String   @default("#C9A227")
+  serverName               String   @default("Kronnos")
+  serverLogo               String?
+  verificationMode         String   @default("select")
+  maxAttempts              Int      @default(3)
+  codeExpirationMinutes    Int      @default(5)
+  cooldownAfterFailMinutes Int      @default(15)
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+}
+
+model Ticket {
+  id          String    @id @default(cuid())
+  guildId     String
+  channelId   String    @unique
+  userId      String
+  category    String
+  status      String    @default("OPEN")
+  claimedBy   String?
+  closedBy    String?
+  closeReason String?
+  createdAt   DateTime  @default(now())
+  closedAt    DateTime?
+
+  @@index([guildId, userId, status])
+  @@index([guildId, status])
+}
+
+model Verification {
+  id           String    @id @default(cuid())
+  guildId      String
+  userId       String
+  verified     Boolean   @default(false)
+  attempts     Int       @default(0)
+  blockedUntil DateTime?
+  verifiedAt   DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@unique([guildId, userId])
+  @@index([guildId, verified])
+}
+
+model Log {
+  id          String   @id @default(cuid())
+  guildId     String
+  type        String
+  userId      String?
+  staffId     String?
+  channelId   String?
+  description String
+  createdAt   DateTime @default(now())
+
+  @@index([guildId, type])
+  @@index([guildId, createdAt])
+}

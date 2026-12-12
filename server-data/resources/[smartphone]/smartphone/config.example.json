@@ -1,0 +1,72 @@
+{
+    "token": "",
+    "client": {
+        "apps": {
+            "settings": "assets/apps/settingss.png",
+            "contacts": "assets/apps/contactss.png",
+            "sms": "assets/apps/smss.png",
+            "gallery": "assets/apps/galleryy.png",
+            "calculator": { "name": "Calculadora", "icon": "assets/apps/calculatorr.png" },
+            "notes": { "name": "Anotações", "icon": "assets/apps/notess.png" },
+            "truco": { "name": "Truco", "icon": "assets/apps/trucoo.png" },
+            "bank": { "name": "Itaú", "icon": "assets/apps/itau.png" },
+            "instagram": { "name": "Instagram", "icon": "assets/apps/instagramm.png" },
+            "minesweeper": { "name": "Campo Minado", "icon": "assets/apps/minadoo.png" },
+            "yellowpages": { "name": "Yellow Pages", "icon": "assets/apps/yellowpagess.png" },
+            "tinder": { "name": "Tinder", "icon": "assets/apps/tinderr.png" },
+            "whatsapp": { "name": "Whatsapp", "icon": "assets/apps/whatsappp.png" },
+            "tor": { "name": "Deep Web", "icon": "assets/apps/torr.png" },
+            "twitter": { "name": "Twitter", "icon": "assets/apps/twitterr.png" },
+            "casino": { "name": "Blaze", "icon": "assets/apps/blazee.png" },
+            "weazel": { "name": "Weazel News", "icon": "assets/apps/weazell.png" },
+            "olx": { "name": "OLX", "icon": "assets/apps/olxx.png" },
+            "paypal": { "name": "PayPal", "icon": "assets/apps/paypall.png" }
+        },
+        "bankType": "fleeca",
+        "uploadServer": "https://discord.com/api/webhooks/SEU_WEBHOOK_ID/SEU_WEBHOOK_TOKEN",
+        "uploadServer2": "",
+        "uploadServerVideo": "https://discord.com/api/webhooks/SEU_WEBHOOK_ID/SEU_WEBHOOK_TOKEN",
+        "allowUnsafeURL": true,
+        "videoServer": "ws://127.0.0.1:8080",
+        "case": "iphone14pro",
+        "isAndroid": true,
+        "useGameClock": false,
+        "phone_template": "XXX-XXX",
+        "backgroundURL": "assets/stock/wallpapers/background.png",
+        "db_driver": "oxmysql",
+        "disabledApps": ["paypal","weazel","yellowpages","minesweeper","casino","loja","store","tigrinho","wallpapers","capas" ],
+        "ringSound": "assets/stock/ring.mp3",
+        "notificationSound": "assets/stock/notification.mp3"
+    },
+
+    "call_mode": "pma-voice",
+    "webhookURL": "",
+    "instagram_verify": "verificado.permissao",
+    "instagram_accounts": {
+        "*": 1,
+        "Premium": 2
+    },
+
+    "tor_blocked": "Police",
+    "exclusive": {
+        "casino": {
+            "maxBet": 500000
+        },
+        "weazel": {
+            "permission": "Admin",
+            "tags": ["Autos","Economia","Educação","Política","Saúde","Segurança","Trabalho e empregos","Turismo","Cotidiano"]
+        }
+    },
+
+    "moderator": "Admin",
+    "item": "celular",
+    "services": [
+        { "name": "Policia", "number": "190", "permission": "Police", "dev": true },
+        { "name": "Paramédico", "number": "192", "permission": "hospital.permissao", "dev": true },
+        { "name": "Mecânica", "number": "0800 041", "permission": "mecanico.permissao", "dev": true },
+        { "name": "Prefeitura", "number": "0800 021", "permission": "staff.permissao", "dev": true }
+    ],
+
+    "base": "vrpex",
+    "channel": "stable"
+}

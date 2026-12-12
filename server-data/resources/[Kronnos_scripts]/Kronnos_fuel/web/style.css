@@ -1,0 +1,562 @@
+/*
+==========================================================
+KRONNOS SOLUTIONS | KRONNOSCORE
+==========================================================
+
+Desenvolvedor: Kronnos
+Empresa: Kronnos Solutions
+Projeto: KronnosCore
+
+Descrição: Código-fonte do recurso Kronnos_fuel: style.css.
+
+==========================================================
+*/
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --accent: #ff2a2a; /* Vermelho premium ultra vibrante */
+    --accent-glow: rgba(255, 42, 42, 0.4);
+    --accent-dark: #cc0000;
+    --bg-glass: rgba(10, 10, 12, 0.65);
+    --border-glass: rgba(255, 255, 255, 0.06);
+    --text-main: #ffffff;
+    --text-muted: #8e959c;
+    --card-bg: rgba(255, 255, 255, 0.02);
+    --card-hover: rgba(255, 255, 255, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+    user-select: none;
+}
+
+html, body {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+body {
+    color: var(--text-main);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+body.is-open {
+    opacity: 1;
+}
+
+/* ================================
+   MAIN PANEL (SIDE FLOATING)
+================================ */
+.fuel-wrapper {
+    position: absolute;
+    left: 70px; /* 10px mais para a direita (era 60) */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 420px;
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    animation: slideInLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideInLeft {
+    from { transform: translate(-100px, -50%); opacity: 0; }
+    to { transform: translate(0, -50%); opacity: 1; }
+}
+
+.panel-card {
+    background: rgba(10, 10, 12, 0.95);
+    border: 1px solid var(--border-glass);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.brand-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 4px 15px var(--accent-glow);
+}
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+header h1 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 2px;
+    color: var(--text-main);
+}
+
+.icon-button {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border-glass);
+    color: var(--text-muted);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.icon-button:hover {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+    transform: rotate(90deg);
+}
+
+/* ================================
+   CIRCULAR GAUGE
+================================ */
+.gauge-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin: 10px 0 24px;
+}
+
+.circular-chart {
+    display: block;
+    width: 180px;
+    height: 180px;
+    filter: drop-shadow(0 0 10px rgba(0,0,0,0.3));
+}
+
+.circle-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.05);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+}
+
+.circle {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke: var(--accent);
+    transition: stroke-dasharray 1s cubic-bezier(0.16, 1, 0.3, 1);
+    filter: drop-shadow(0 0 6px var(--accent-glow));
+}
+
+.gauge-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.gauge-content .percent {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 2px;
+}
+.gauge-content .percent span {
+    font-size: 20px;
+    color: var(--text-muted);
+}
+
+.gauge-content .liters-text {
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.vehicle-details {
+    display: flex;
+    justify-content: space-between;
+    background: var(--card-bg);
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border-glass);
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+}
+.detail-item span {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.detail-item strong {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* ================================
+   CONTROLS PANEL
+================================ */
+.section-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.text-button {
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.slider-container {
+    margin-bottom: 20px;
+}
+
+/* Styled Range */
+input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    background: transparent;
+}
+input[type=range]:focus {
+    outline: none;
+}
+input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 6px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+}
+input[type=range]::-webkit-slider-thumb {
+    height: 24px;
+    width: 24px;
+    border-radius: 50%;
+    background: #ffffff;
+    cursor: pointer;
+    -webkit-appearance: none;
+    margin-top: -9px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.4), inset 0 0 0 4px var(--accent);
+    transition: transform 0.2s;
+}
+input[type=range]::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+}
+
+.quick-values {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.quick-values button {
+    background: var(--card-bg);
+    border: 1px solid var(--border-glass);
+    color: var(--text-main);
+    padding: 12px 0;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.quick-values button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.payment-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.payment-option {
+    background: var(--card-bg);
+    border: 1px solid var(--border-glass);
+    color: var(--text-main);
+    padding: 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.payment-option span {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.payment-option strong {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.payment-option.active {
+    background: rgba(255, 42, 42, 0.1);
+    border-color: var(--accent);
+    box-shadow: 0 10px 20px rgba(255, 42, 42, 0.1);
+}
+.payment-option.active::after {
+    content: '\f058';
+    font-family: 'FontAwesome';
+    position: absolute;
+    right: 12px;
+    top: 14px;
+    color: var(--accent);
+    font-size: 16px;
+}
+.payment-option.active span { color: white; }
+
+.footer-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-glass);
+}
+
+.total-price {
+    display: flex;
+    flex-direction: column;
+}
+.total-price span {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.total-price strong {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+.primary-button {
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    color: white;
+    border: none;
+    padding: 0 30px;
+    height: 50px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 8px 20px var(--accent-glow);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.primary-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px var(--accent-glow);
+    filter: brightness(1.1);
+}
+
+.primary-button:disabled {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-muted);
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+/* ================================
+   JERRY CAN ACTIONS
+================================ */
+.jerry-panel {
+    display: flex;
+    gap: 10px;
+}
+
+.jerry-button {
+    flex: 1;
+    background: var(--card-bg);
+    border: 1px solid var(--border-glass);
+    color: var(--text-muted);
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.jerry-button strong {
+    color: white;
+}
+
+.jerry-button:hover {
+    background: rgba(255,255,255,0.1);
+    color: white;
+}
+
+.feedback {
+    text-align: center;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 10px;
+    min-height: 20px;
+}
+
+/* ================================
+   PROGRESS DASHBOARD
+================================ */
+.progress-panel {
+    display: none;
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    background: rgba(10, 10, 12, 0.95);
+    border: 1px solid var(--border-glass);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.1);
+    animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+    from { transform: translate(-50%, 60px); opacity: 0; }
+    to { transform: translate(-50%, 0); opacity: 1; }
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 24px;
+}
+
+.progress-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.progress-title i {
+    animation: blink 1s infinite alternate;
+}
+@keyframes blink {
+    from { opacity: 0.3; text-shadow: 0 0 0 var(--accent); }
+    to { opacity: 1; text-shadow: 0 0 15px var(--accent); }
+}
+
+.progress-liters-big {
+    font-size: 54px;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+.progress-liters-big span {
+    font-size: 20px;
+    color: var(--text-muted);
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 14px;
+    background: rgba(0,0,0,0.5);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255,255,255,0.05);
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-dark), var(--accent), #ff6b6b);
+    box-shadow: 0 0 20px var(--accent-glow);
+    width: 0%;
+    border-radius: 14px;
+    transition: width 0.2s linear;
+}
+
+.progress-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+.progress-footer strong {
+    color: white;
+    font-size: 22px;
+}
+
+.progress-hint {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+}

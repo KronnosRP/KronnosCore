@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kronnos Tactical Cloakroom</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app">
+        <div class="tactical-overlay"></div>
+
+        <div class="dashboard-container">
+            <aside class="sidebar">
+                <div class="brand">
+                    <div class="brand-logo" id="org-logo"></div>
+                    <div class="brand-text">
+                        <h2>VESTIÁRIO</h2>
+                        <span>SISTEMA TÁTICO</span>
+                    </div>
+                </div>
+
+                <div class="user-panel">
+                    <div class="panel-header">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>STATUS OPERACIONAL</span>
+                    </div>
+                    <div class="status-box">
+                        <p>CONEXÃO: <span class="online">ESTÁVEL</span></p>
+                        <p>UNIDADE: <span id="org-name">POLÍCIA</span></p>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn-action civil" onclick="selectOutfit('off-uniform')">
+                        <i class="fa-solid fa-user-large"></i>
+                        RETIRAR FARDAMENTO
+                    </button>
+                    <button class="btn-action close" onclick="closeMenu()">
+                        <i class="fa-solid fa-power-off"></i>
+                        FECHAR SISTEMA
+                    </button>
+                </div>
+            </aside>
+
+            <main class="content-area">
+                <header>
+                    <div class="header-title">
+                        <h1>SELEÇÃO DE FARDAMENTO</h1>
+                        <p>Escolha o equipamento adequado para sua patente</p>
+                    </div>
+                    <div class="header-decoration">
+                        <span>/// V.3.0 SYSTEM</span>
+                    </div>
+                </header>
+
+                <div class="outfit-grid" id="outfit-container">
+                    </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="ui.js"></script>
+</body>
+</html>

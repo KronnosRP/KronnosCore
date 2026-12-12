@@ -1,0 +1,118 @@
+/*
+==========================================================
+KRONNOS SOLUTIONS | KRONNOSCORE
+==========================================================
+
+Desenvolvedor: Kronnos
+Empresa: Kronnos Solutions
+Projeto: KronnosCore
+
+Descrição: Código-fonte do recurso ks_drugs: style.css.
+
+==========================================================
+*/
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: transparent;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#app {
+    width: 70vw;
+    max-width: 1000px;
+    height: 70vh;
+    background: radial-gradient(circle at top right, #2a2a2a, #111111);
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+    border: 1px solid #333;
+    animation: fadeIn 0.4s ease;
+}
+
+header h1 {
+    color: #fff;
+    font-weight: 800;
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+}
+header .accent { color: #db2424; text-shadow: 0 0 10px rgba(247, 39, 12, 0.4); }
+header p { color: #777; font-size: 0.9rem; margin-bottom: 30px; }
+
+.drugs-container {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+/* Card da Droga */
+.drug-card {
+    background: #1e1e1e;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid #2e2e2e;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.drug-card:hover {
+    transform: translateY(-5px);
+    border-color: #db2424;
+    background: #252525;
+}
+
+.drug-icon {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.drug-title { color: #fff; font-weight: 600; font-size: 1.1rem; margin-bottom: 5px; }
+.drug-desc { color: #666; font-size: 0.8rem; margin-bottom: 15px; height: 30px; }
+
+.ingredients-list {
+    width: 100%;
+    background: #151515;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 0.75rem;
+    color: #aaa;
+    margin-bottom: 15px;
+}
+.ing-item { display: flex; justify-content: space-between; margin-bottom: 2px; }
+
+.btn-craft {
+    background: #b31919;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: 600;
+    width: 100%;
+    transition: background 0.2s;
+}
+.btn-craft:hover { background: #ff2525; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #111; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }

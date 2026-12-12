@@ -1,0 +1,148 @@
+/*
+==========================================================
+KRONNOS SOLUTIONS | KRONNOSCORE
+==========================================================
+
+Desenvolvedor: Kronnos
+Empresa: Kronnos Solutions
+Projeto: KronnosCore
+
+Descrição: Código-fonte do recurso Kronnos_conce: style.css.
+
+==========================================================
+*/
+:root {
+    --bg-base: #030303;
+    --bg-panel: #0a0a0c;
+    --bg-card: #121214;
+    --border-color: #1f1f23;
+    --text-main: #ffffff;
+    --text-muted: #8b8b93;
+    --accent-red: #c01818;
+    --accent-hover: #e02020;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; user-select: none; outline: none; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+
+html, body {
+    height: 100vh; width: 100vw;
+    background: transparent !important;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+}
+
+.app-container {
+    width: 1200px; height: 750px;
+    background: var(--bg-base);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.9);
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 260px; background: var(--bg-panel);
+    border-right: 1px solid var(--border-color);
+    padding: 30px 20px; display: flex; flex-direction: column;
+}
+
+.brand { margin-bottom: 40px; }
+.brand h2 { font-weight: 800; font-size: 1.4rem; color: var(--text-main); letter-spacing: -0.5px; }
+.brand span { font-size: 0.65rem; color: var(--text-muted); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+
+.categories-header { margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+.categories-header span { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+nav { display: flex; flex-direction: column; gap: 8px; flex: 1; overflow-y: auto; padding-right: 5px; }
+
+.cat-btn {
+    background: transparent; border: 1px solid transparent;
+    color: var(--text-muted); padding: 12px 15px; border-radius: 6px;
+    text-align: left; font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; transition: 0.2s ease;
+    display: flex; justify-content: space-between; align-items: center;
+}
+.cat-btn:hover { color: var(--text-main); background: rgba(255,255,255,0.03); }
+.cat-btn.active { background: var(--border-color); color: var(--text-main); font-weight: 600; border-left: 3px solid var(--accent-red); border-radius: 0 6px 6px 0;}
+
+.btn-close {
+    margin-top: auto; background: transparent; border: 1px solid var(--border-color);
+    color: var(--text-muted); padding: 12px; border-radius: 6px; cursor: pointer;
+    font-weight: 600; font-size: 0.8rem; transition: 0.2s;
+}
+.btn-close:hover { background: var(--accent-red); color: #fff; border-color: var(--accent-red); }
+
+/* MAIN CONTENT */
+.content { flex: 1; display: flex; flex-direction: column; padding: 40px; overflow: hidden; }
+
+header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 30px; }
+.header-titles h1 { font-size: 1.8rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.5px; }
+.header-titles p { font-size: 0.9rem; color: var(--text-muted); margin-top: 5px; }
+
+.wallet-info { text-align: right; }
+.wallet-info span { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+.wallet-info h3 { font-size: 1.5rem; font-weight: 700; color: #4fffc0; letter-spacing: -0.5px; display: flex; align-items: center; justify-content: flex-end; gap: 8px;}
+.wallet-info h3 i { font-size: 1.1rem; color: #4fffc0; opacity: 0.8;}
+
+/* GRID DE VEÍCULOS */
+.vehicle-grid {
+    flex: 1; overflow-y: auto;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px; padding-right: 10px; align-content: start;
+}
+
+.veh-card {
+    background: var(--bg-card); border: 1px solid var(--border-color);
+    border-radius: 8px; padding: 15px; display: flex; flex-direction: column;
+    transition: transform 0.2s, border-color 0.2s; cursor: pointer;
+}
+.veh-card:hover { transform: translateY(-3px); border-color: #333; }
+
+.veh-img-box { width: 100%; height: 120px; display: flex; align-items: center; justify-content: center; margin-bottom: 15px; }
+.veh-img-box img { max-width: 90%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5)); transition: transform 0.3s; }
+.veh-card:hover .veh-img-box img { transform: scale(1.05); }
+
+.veh-info { border-top: 1px solid var(--border-color); padding-top: 12px; }
+.veh-info h3 { font-size: 1rem; font-weight: 600; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+.veh-price { font-size: 1.2rem; font-weight: 700; color: var(--text-main); margin-top: 4px; letter-spacing: -0.5px;}
+
+.veh-performance { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.perf-bar { display: flex; flex-direction: column; gap: 3px; }
+.perf-bar span { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; }
+.bar-bg { width: 100%; height: 4px; background: #1a1a1d; border-radius: 2px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--text-main); border-radius: 2px; transition: width 0.5s ease-out; }
+
+.veh-stats { display: flex; gap: 10px; margin-top: 10px; }
+.stat { font-size: 0.75rem; color: var(--text-muted); background: rgba(255,255,255,0.05); padding: 4px 8px; border-radius: 4px; font-weight: 600; }
+
+.btn-buy {
+    margin-top: 15px; width: 100%; background: var(--text-main); color: #000;
+    border: none; padding: 10px; border-radius: 4px; font-weight: 700;
+    cursor: pointer; transition: 0.2s; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.btn-buy:hover { background: #d1d1d1; }
+
+/* MODAL DE COMPRA */
+.purchase-overlay { position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; z-index: 100; }
+.purchase-box { width: 400px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.9); }
+.box-header { display: flex; justify-content: space-between; padding: 20px; border-bottom: 1px solid var(--border-color); }
+.box-header h3 { font-size: 1.1rem; color: var(--text-main); font-weight: 700;}
+.box-header i { color: var(--text-muted); cursor: pointer; transition: 0.2s;}
+.box-header i:hover { color: var(--accent-red); }
+.box-content { padding: 30px 20px; text-align: center; }
+.box-content img { width: 80%; margin-bottom: 20px; }
+.box-content h2 { font-size: 1.5rem; color: var(--text-main); font-weight: 700; letter-spacing: -0.5px;}
+.modal-price { font-size: 2rem; font-weight: 700; color: #4fffc0; margin-top: 10px; letter-spacing: -1px;}
+.box-actions { display: flex; padding: 20px; gap: 10px; background: #080809; border-top: 1px solid var(--border-color); }
+.btn-outline, .btn-solid { flex: 1; padding: 12px; border-radius: 4px; font-weight: 700; cursor: pointer; transition: 0.2s; font-size: 0.9rem;}
+.btn-outline { background: transparent; border: 1px solid var(--border-color); color: var(--text-main); }
+.btn-outline:hover { background: rgba(255,255,255,0.05); }
+.btn-solid { background: var(--accent-red); border: none; color: #fff; }
+.btn-solid:hover { background: var(--accent-hover); }
+
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }

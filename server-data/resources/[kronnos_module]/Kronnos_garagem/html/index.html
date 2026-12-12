@@ -1,0 +1,114 @@
+<!--
+==========================================================
+KRONNOS SOLUTIONS | KRONNOSCORE
+Desenvolvedor: Kronnos
+Empresa: Kronnos Solutions
+Projeto: KronnosCore
+Descrição: Código-fonte do recurso Kronnos_garagem: index.html.
+==========================================================
+-->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Kronnos Garage</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="kronnos-garage-app" style="display: none;">
+        
+        <div class="panel-container" id="player-panel">
+            <header class="panel-header">
+                <div>
+                    <h2 id="garage-title">KRONNOS</h2>
+                    <span>SISTEMA LOGÍSTICO</span>
+                </div>
+                <button class="btn-close" onclick="closeUI()"><i class="fa-solid fa-xmark"></i></button>
+            </header>
+            <div class="vehicle-list" id="vehicle-list"></div>
+        </div>
+
+        <div class="panel-container admin-panel" id="admin-panel" style="display: none;">
+            <header class="panel-header">
+                <div>
+                    <h2>ADMINISTRAÇÃO</h2>
+                    <span>CONTROLE DE REDE LOGÍSTICA</span>
+                </div>
+                <button class="btn-close" onclick="closeUI()"><i class="fa-solid fa-xmark"></i></button>
+            </header>
+
+            <div class="admin-tabs">
+                <button class="tab-btn active" onclick="switchAdminTab('create')" id="tab-create">ESTABELECER</button>
+                <button class="tab-btn" onclick="switchAdminTab('manage')" id="tab-manage">MONITORAR</button>
+            </div>
+
+            <div id="admin-tab-create" class="admin-tab-content">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>ID Operacional</label>
+                        <input type="text" id="gar-id" placeholder="Ex: dp_centro" autocomplete="off">
+                    </div>
+                    <div class="input-group">
+                        <label>Designação Pública</label>
+                        <input type="text" id="gar-name" placeholder="Ex: Central DP" autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="form-grid" style="margin-bottom: 15px;">
+                    <div class="input-group">
+                        <label>Categoria do Hub</label>
+                        <select id="gar-type">
+                            <option value="public">Pública (Civil Livre)</option>
+                            <option value="police">Departamento de Polícia</option>
+                            <option value="ems">Paramédicos / Hospital</option>
+                            <option value="mechanic">Oficina Mecânica</option>
+                            <option value="faction">Organização / Facção</option>
+                            <option value="vip">Terminal VIP</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Cód. de Acesso (Permissão)</label>
+                        <input type="text" id="gar-permission" placeholder="Ex: policia.permissao (Vazio = Livre)" autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="input-group" style="margin-bottom: 15px;">
+                    <label>Assinatura no Radar (Blip)</label>
+                    <div class="visual-grid" id="blip-grid">
+                        <div class="box-btn active" data-val="357" onclick="selectOpt(this, 'blip')"><i class="fa-solid fa-square-parking"></i></div>
+                        <div class="box-btn" data-val="60" onclick="selectOpt(this, 'blip')"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div class="box-btn" data-val="61" onclick="selectOpt(this, 'blip')"><i class="fa-solid fa-staff-snake"></i></div>
+                        <div class="box-btn" data-val="524" onclick="selectOpt(this, 'blip')"><i class="fa-solid fa-gem"></i></div>
+                    </div>
+                </div>
+
+                <div class="input-group" style="margin-bottom: 20px;">
+                    <label>Espectro do Blip (Cor)</label>
+                    <div class="visual-grid" id="color-grid">
+                        <div class="box-btn color-box active" style="background: #3498db" data-val="3" onclick="selectOpt(this, 'color')"></div>
+                        <div class="box-btn color-box" style="background: #e74c3c" data-val="1" onclick="selectOpt(this, 'color')"></div>
+                        <div class="box-btn color-box" style="background: #2ecc71" data-val="2" onclick="selectOpt(this, 'color')"></div>
+                        <div class="box-btn color-box" style="background: #ffffff" data-val="0" onclick="selectOpt(this, 'color')"></div>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <button class="action-btn secondary-btn" onclick="startPlacement('blip')" id="lbl-blip">1. Definir Terminal</button>
+                    <button class="action-btn secondary-btn" onclick="startPlacement('spawn')" id="lbl-spawn">2. Definir Vaga</button>
+                </div>
+
+                <button class="action-btn" onclick="submitNewGarage()" style="margin-top: 5px;">EXECUTAR PROTOCOLO</button>
+            </div>
+
+            <div id="admin-tab-manage" class="admin-tab-content" style="display: none;">
+                <div class="vehicle-list" id="manage-list" style="height: 480px;">
+                    </div>
+            </div>
+
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

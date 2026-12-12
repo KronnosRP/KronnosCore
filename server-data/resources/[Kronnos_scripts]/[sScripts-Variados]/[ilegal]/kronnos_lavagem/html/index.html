@@ -1,0 +1,87 @@
+<!--
+==========================================================
+KRONNOS SOLUTIONS | KRONNOSCORE
+Desenvolvedor: Kronnos
+Empresa: Kronnos Solutions
+Projeto: KronnosCore
+Descrição: Código-fonte do recurso kronnos_lavagem: index.html.
+==========================================================
+-->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Kronnos Black Ops</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600&family=Saira:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app" class="hidden">
+        
+        <div class="backdrop-blur"></div>
+        <div class="ambient-light"></div>
+        
+        <main class="interface-container">
+            
+            <section class="left-panel">
+                <div class="brand-id">
+                    <div class="brand-line"></div>
+                    <span>KRONNOS<br>SYSTEMS</span>
+                </div>
+
+                <div class="balance-wrapper">
+                    <label>CAPITAL IDENTIFICADO</label>
+                    <div class="balance-display">
+                        <span class="currency">R$</span>
+                        <span id="available-money" class="hero-number">0</span>
+                    </div>
+                </div>
+
+                <div class="security-status">
+                    <div class="status-dot"></div>
+                    <span>CONEXÃO SEGURA: <strong style="color: #fff;">ENCRIPTADA</strong></span>
+                </div>
+            </section>
+
+            <section class="right-panel">
+                
+                <div class="operation-header">
+                    <h2>PROTOCOLO DE LIMPEZA</h2>
+                    <span class="subtitle">Insira o montante para conversão</span>
+                </div>
+
+                <div class="input-huge-container">
+                    <span class="input-currency">R$</span>
+                    <input type="text" id="input-amount" placeholder="0" autocomplete="off">
+                </div>
+
+                <div class="slider-control">
+                    <input type="range" id="range-slider" min="0" value="0" step="1">
+                    <div class="slider-progress"></div>
+                </div>
+
+                <div class="calc-grid">
+                    <div class="calc-item">
+                        <span>TAXA DE SERVIÇO</span>
+                        <strong id="tax-value" class="text-danger">R$ 0,00</strong>
+                    </div>
+                    <div class="calc-item highlight">
+                        <span>MONTANTE LÍQUIDO</span>
+                        <strong id="final-value" class="text-success">R$ 0,00</strong>
+                    </div>
+                </div>
+
+                <div class="action-footer">
+                    <button class="btn-secondary" onclick="closeUI()">CANCELAR</button>
+                    <button class="btn-primary" onclick="confirmWash()">
+                        <div class="btn-bg"></div>
+                        <span>EXECUTAR TRANSAÇÃO</span>
+                    </button>
+                </div>
+
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

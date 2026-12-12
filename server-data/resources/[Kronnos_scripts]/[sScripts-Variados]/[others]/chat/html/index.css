@@ -1,0 +1,164 @@
+.color-0 {
+	color: #dbdbdb;
+}
+
+.color-1 {
+	color: #dfdfdf;
+	font-size: 14px;
+}
+
+.color-2 {
+	color: #8bcb00;
+}
+
+.color-3 {
+	color: #e0c117;
+}
+
+.color-4 {
+	color: #dadada;
+}
+
+.color-5 {
+	color: #ff9293;
+}
+
+.color-6 {
+	color: #bfd863;
+}
+
+.color-7 {
+	color: #9ecdeb;
+}
+
+.color-8 {
+	color: #3c3c3c;
+	font-size: 18px;
+	margin-left: 3px;
+	text-shadow: none;
+}
+
+.color-9 {
+	color: #ffffff;
+	font-size: 18px;
+	margin-left: 3px;
+	text-shadow: none;
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	color: rgba(255, 255, 255, 0.486);
+	font-size: 13px;
+	word-wrap: break-word;
+	z-index: 900 !important;
+	font-family: "Roboto",Arial,Helvetica,sans-serif;
+}
+
+.no-grow {
+	flex-grow: 0;
+}
+
+em {
+	font-style: normal;
+}
+
+#app {
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+.chat-window {
+	top: 50px;
+	left: 50px;
+	width: 500px;
+	height: 300px;
+	position: absolute;
+	box-sizing: border-box;
+}
+
+.chat-messages {
+	height: 300px;
+	overflow: hidden;
+	position: relative;
+}
+
+.chat-input {
+	top: 350px;
+    left: 50px;
+    width: 500px;
+    position: absolute;
+    padding: 5px 10px;
+    margin-top: 10px;
+    border-radius: 5px;
+    background: #3339;
+}
+
+.prefix {
+	top: 7.5px;
+	color: #ccc;
+	position: absolute;
+	letter-spacing: 1.5px;
+}
+
+textarea {
+	border: 0;
+	color: #fff;
+	width: 500px;
+	display: block;
+	overflow: hidden;
+	padding: 4px 0 0 60px;
+	box-sizing: border-box;
+	background-color: transparent;
+}
+
+textarea:focus, input:focus {
+	outline: none;
+}
+
+.msg {
+	width: 500px;
+    line-height: 16px;
+    margin-bottom: 5px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    background: rgb(119,119,119);
+	background: -webkit-linear-gradient(90deg, rgba(119,119,119,0.6) 0%, rgba(119,119,119,0) 100%);
+	background: linear-gradient(90deg, rgba(119,119,119,0.6) 0%, rgba(119,119,119,0) 100%);
+}
+
+.multiline {
+	white-space: pre-line;
+}
+
+.suggestions {
+	width: 500px;
+	font-size: 13px;
+	margin-top: 10px;
+	line-height: 16px;
+	border-radius: 3px;
+	letter-spacing: 0.7px;
+	list-style-type: none;
+	box-sizing: border-box;
+	padding: 20px 20px 10px;
+	border-left: 5px solid #ffffff;
+	background-color: rgba(0,0,0,0.5);
+}
+
+.help {
+	font-weight: 300;
+	font-size: 11px;
+	opacity: 0.5;
+}
+
+.disabled {
+	color: #4C4166;
+}
+
+.suggestion {
+	margin-bottom: 10px;
+}
+
+.hidden {
+	display: none;
+}
