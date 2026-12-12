@@ -1,18 +1,16 @@
 <div align="center">
 
-<img src="assets/branding/logo-tile.png" alt="Kronnos Solutions" width="132" />
-
 # KronnosCore
 
 **Base FiveM vRP/VRPEX em português brasileiro**
 
-[![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
+![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)
 [![FiveM](https://img.shields.io/badge/FiveM-build%202802-orange.svg)](https://fivem.net)
 [![Banco](https://img.shields.io/badge/banco-MySQL%20%2F%20MariaDB-4479A1.svg)](https://mariadb.org)
-[![Versão](https://img.shields.io/badge/vers%C3%A3o-v1.0.0-green.svg)](CHANGELOG.md)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-v1.0.0-green.svg)
 [![Pacote completo](https://img.shields.io/badge/download-pacote%20completo%20%2B%20mods-2ea44f?logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1k8QAi_tgYtXJ836i1VwRzvZ0YksFToj9/view?usp=sharing)
 
-[Visão geral](#visão-geral) • [Funcionalidades](#funcionalidades) • [Instalação](#instalação) • [Configuração](#configuração) • [Documentação](#documentação)
+[Visão geral](#visão-geral) • [Funcionalidades](#funcionalidades) • [Instalação](#instalação) • [Configuração](#configuração)
 
 </div>
 
@@ -123,7 +121,7 @@ git clone https://github.com/MamuteRP/KronnosCore.git
 cd KronnosCore
 ```
 
-O código do repositório tem ~105 MB. A pasta `[-KronnosMods]` (~5,5 GB) não é versionada e precisa ser instalada à parte, com o instalador descrito em [Assets grandes](#assets-grandes). Também é possível baixar o ZIP do repositório pelo GitHub e extrair.
+O código do repositório tem ~105 MB. A pasta `[-KronnosMods]` (~5,5 GB) não é versionada e precisa ser extraída à parte (veja [Assets grandes](#assets-grandes)). Também é possível baixar o ZIP do repositório pelo GitHub e extrair.
 
 ### 3. Crie as configurações locais
 
@@ -132,7 +130,7 @@ Copy-Item server-data\server.cfg.example server-data\server.cfg
 Copy-Item "server-data\resources\[smartphone]\smartphone\config.example.json" "server-data\resources\[smartphone]\smartphone\config.json"
 ```
 
-Os arquivos reais são ignorados pelo Git.
+Os arquivos reais não devem ser versionados: eles contêm chave Cfx.re, conexão MySQL e webhooks.
 
 ### 4. Importe o banco
 
@@ -151,34 +149,25 @@ Edite `server-data\server.cfg` com a chave Cfx.re, a conexão MySQL, os webhooks
 | `KronnosCore.rar` | código + `server-data` + `[-KronnosMods]` | ~5,5 GB |
 | `KronnosMods.zip` | apenas `[-KronnosMods]` | ~5,3 GB |
 
-O pacote completo fica no Google Drive: [KronnosCore.rar](https://drive.google.com/file/d/1k8QAi_tgYtXJ836i1VwRzvZ0YksFToj9/view?usp=sharing). O ZIP só com os assets é uma extração desse pacote, gerada com `scripts/build-package.ps1` e distribuída sob demanda no Discord. Hash de referência do ZIP validado localmente:
+O pacote completo fica no Google Drive: [KronnosCore.rar](https://drive.google.com/file/d/1k8QAi_tgYtXJ836i1VwRzvZ0YksFToj9/view?usp=sharing). O ZIP só com os assets é uma extração desse pacote, distribuída sob demanda no Discord. Hash de referência do ZIP validado localmente:
 
 ```text
 ca6d20a13c21381b72f722714b30eab8f562652c89d9fa907095d1dbeeedfb95  KronnosMods.zip
 ```
 
-O instalador aceita o RAR completo e extrai apenas a pasta `[-KronnosMods]`:
+Instalação manual dos assets:
 
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -Archive C:\Downloads\KronnosCore.rar
-```
+1. Baixe o `KronnosCore.rar` (ou o `KronnosMods.zip`) e extraia com 7-Zip ou WinRAR.
+2. Copie a pasta `[-KronnosMods]` para `server-data\resources`.
+3. Confirme que `[-KronnosMods]` está listado no `server.cfg`.
 
-Ou baixa direto do Google Drive (o link de compartilhamento é convertido em download):
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 `
-  -Url "https://drive.google.com/file/d/1k8QAi_tgYtXJ836i1VwRzvZ0YksFToj9/view?usp=sharing"
-```
-
-Conferência de integridade (opcional), quando o hash for divulgado:
+Conferência de integridade (opcional):
 
 ```powershell
 Get-FileHash C:\Downloads\KronnosMods.zip -Algorithm SHA256
 ```
 
-O script extrai em `server-data\resources\[-KronnosMods]`, aceita `.zip`, `.7z` e `.rar` e localiza a pasta mesmo quando o pacote vem aninhado (`KronnosCore\server-data\resources\[-KronnosMods]`).
-
-> O pacote tem cerca de 5,5 GB: reserve ~12 GB livres durante a extração. Nunca versione o RAR ou o ZIP no Git.
+> A extração precisa de ~12 GB livres. Nunca versione o RAR, o ZIP ou a pasta `[-KronnosMods]` no Git.
 
 ## Configuração
 
@@ -238,56 +227,11 @@ KronnosCore/
 │   │   ├── [kronnos_module]/     # conce, garagem, tuning e config
 │   │   ├── [Kronnos_scripts]/    # scripts próprios e de terceiros
 │   │   ├── [smartphone]/         # smartphone NUI
-│   │   └── [-KronnosMods]/       # assets (não versionado; ZIP no Drive)
+│   │   └── [-KronnosMods]/       # assets (não versionado; pacote no Drive)
 │   ├── [- APIs ]/                # DataBase, Spotify e chamada de vídeo
 │   ├── server.cfg.example        # modelo público de configuração
 │   └── start.bat
-├── assets/                       # identidade visual (logo e tile)
-├── scripts/                      # instalador dos assets e empacotador do release
-├── SECURITY.md                   # política de segurança
-├── CHANGELOG.md
-├── LICENSE
 └── README.md
-```
-
-## Scripts
-
-### `scripts/install-assets.ps1`
-
-Instala os assets a partir do pacote baixado do Google Drive (RAR completo, ZIP de assets ou 7z).
-
-| Parâmetro | Descrição |
-|---|---|
-| `-Archive <arquivo>` | caminho do `.zip`, `.7z` ou `.rar` baixado |
-| `-Url <link>` | baixa o pacote direto de um link (aceita link de compartilhamento do Drive) |
-| `-Sha256 <hash>` | confere a integridade antes de extrair |
-| `-Destination <pasta>` | destino (padrão: `server-data\resources`) |
-| `-Force` | substitui uma instalação existente |
-| `-KeepDownload` | mantém o arquivo baixado por `-Url` |
-
-Exemplos:
-
-```powershell
-# arquivo local ou pacote completo
-powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -Archive C:\Downloads\KronnosCore.rar
-
-# link direto + hash
-powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -Url "https://..." -Sha256 0123abcd...
-
-# reinstalar
-powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -Archive C:\Downloads\KronnosMods.zip -Force
-```
-
-### `scripts/build-package.ps1`
-
-Gera o pacote completo para publicação no Google Drive, sem `server.cfg`, `smartphone/config.json`, `build/`, cache, logs, `node_modules` e `.git`. O script recusa o resultado se encontrar credenciais no arquivo final.
-
-```powershell
-# ZIP completo (código + mods)
-powershell -ExecutionPolicy Bypass -File scripts\build-package.ps1 -Output C:\BASE\KronnosCore.rar
-
-# somente os assets, sem o código
-powershell -ExecutionPolicy Bypass -File scripts\build-package.ps1 -AssetsOnly -Output C:\BASE\KronnosMods.zip
 ```
 
 ## Segurança
@@ -303,7 +247,7 @@ Antes da publicação, a base passou por auditoria estática e revisão manual:
 
 Os arquivos originais maliciosos ficam em quarentena fora do repositório. Não restaure esses arquivos em produção.
 
-Encontrou uma vulnerabilidade? Siga a [política de segurança](SECURITY.md) e evite abrir issue pública para falhas exploráveis.
+Encontrou uma vulnerabilidade? Reporte em privado para a staff no [Discord](https://discord.gg/rDCXcctEjV) e evite abrir issue pública para falhas exploráveis.
 
 ## Desenvolvimento
 
@@ -314,6 +258,8 @@ Para adicionar um recurso:
 3. Declare apenas arquivos que existem (`client_scripts`, `server_scripts`, `files`, `ui_page`).
 4. Registre o recurso no `server.cfg` na ordem correta.
 5. Valide sintaxe, caminhos, exports e eventos antes de subir.
+
+> Este repositório não mantém `.gitignore`. Nunca use `git add .`: adicione apenas as pastas de recursos desejadas. `server.cfg`, `smartphone/config.json` e `[-KronnosMods]` não devem ser versionados.
 
 Convenções da base:
 
@@ -336,18 +282,11 @@ Convenções da base:
 
 ## Documentação
 
-| Documento | Conteúdo |
-|---|---|
-| [README.md](README.md) | visão geral, instalação, configuração e solução de problemas |
-| [SECURITY.md](SECURITY.md) | política de segurança e canal de contato |
-| [CHANGELOG.md](CHANGELOG.md) | histórico de mudanças |
-| [LICENSE](LICENSE) | licença do código próprio |
-| [SECURITY.md](SECURITY.md) | política de segurança |
-| [CHANGELOG.md](CHANGELOG.md) | histórico de mudanças |
+Toda a documentação do projeto está neste README: visão geral, funcionalidades, instalação, configuração, banco de dados, estrutura e solução de problemas.
 
 ## Licença
 
-O código próprio da Kronnos Solutions é disponibilizado sob a licença **MIT**. Componentes de terceiros continuam sujeitos às suas licenças originais (LGPL-3.0, AGPL-3.0, MIT ou não identificadas). Consulte [LICENSE](LICENSE) e os arquivos de licença de cada componente antes de redistribuir.
+O código próprio da Kronnos Solutions é disponibilizado sob a licença **MIT** (texto em <https://opensource.org/license/mit>). Componentes de terceiros continuam sujeitos às suas licenças originais (LGPL-3.0, AGPL-3.0, MIT ou não identificadas). Consulte os arquivos de licença de cada componente antes de redistribuir.
 
 ## Créditos
 
