@@ -121,6 +121,17 @@ SHA256SUMS.txt
 
 O script preserva a pasta `[-KronnosMods]` na raiz do arquivo e gera partes de até 1,8 GB.
 
+O pacote já foi gerado em `assets-release/` e validado:
+
+```text
+KronnosMods.7z.001   1.800,0 MB
+KronnosMods.7z.002   1.800,0 MB
+KronnosMods.7z.003     944,3 MB
+SHA256SUMS.txt
+```
+
+O teste de integridade do 7-Zip retornou `Everything is Ok` para 7.879 arquivos e os três hashes conferem com o `SHA256SUMS.txt`. O conteúdo da raiz é apenas `[-KronnosMods]`.
+
 ## 7. Publicar a Release
 
 1. No GitHub, abra **Releases → Draft a new release**.
