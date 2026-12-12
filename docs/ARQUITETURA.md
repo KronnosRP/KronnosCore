@@ -50,4 +50,4 @@ O KronnosGuard atua no servidor e no cliente. O servidor valida permissões, eve
 
 ## Conteúdo
 
-`[-KronnosMods]` contém mapas, veículos, fardas e assets. Esses recursos devem ser tratados como componentes separados para fins de licença e redistribuição. Por causa do tamanho (~5,5 GB), a pasta não entra no histórico Git: é publicada como um ZIP no Google Drive e instalada pelo `scripts/install-assets.ps1`.
+`[-KronnosMods]` contém mapas, veículos, fardas e assets. Esses recursos devem ser tratados como componentes separados para fins de licença e redistribuição. Por causa do tamanho (~5,5 GB), a pasta não entra no histórico Git: é distribuída no pacote completo (`KronnosCore.rar`) ou em um ZIP só de assets, instalado pelo `scripts/install-assets.ps1`.

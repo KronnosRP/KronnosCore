@@ -1,19 +1,20 @@
 # ==========================================================
 # KronnosCore - Instalador dos assets (pacote do Google Drive)
 # ==========================================================
-# Extrai o pacote [-KronnosMods] baixado do Google Drive para
-# server-data\resources, conferindo o hash quando informado.
+# Extrai a pasta [-KronnosMods] de um pacote baixado do Google
+# Drive (RAR completo, ZIP de assets ou 7z), conferindo o hash
+# quando informado.
 #
 # Uso com arquivo baixado (recomendado):
-#   powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -Archive C:\Downloads\KronnosMods.zip
+#   powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -Archive C:\Downloads\KronnosCore.rar
 #
-# Uso com link direto:
-#   powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -Url "https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t"
+# Uso com link do Drive (convertido automaticamente para download):
+#   powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -Url "https://drive.google.com/file/d/ID/view?usp=sharing"
 #
 # Com verificacao de integridade:
 #   ... -Sha256 0123456789abcdef...
 #
-# Requisitos: PowerShell 5.1+. ZIP usa Expand-Archive; 7z exige 7-Zip instalado.
+# Requisitos: PowerShell 5.1+. ZIP usa Expand-Archive; 7z e rar exigem 7-Zip.
 
 [CmdletBinding(DefaultParameterSetName = 'Archive')]
 param(
@@ -48,16 +49,41 @@ function Get-SevenZip {
     return @($candidates)[0]
 }
 
+function Resolve-DownloadUrl {
+    param([string]$Link)
+
+    # https://drive.google.com/file/d/<ID>/view?usp=sharing
+    if ($Link -match 'drive\.google\.com/file/d/([A-Za-z0-9_-]+)') {
+        return "https://drive.usercontent.google.com/download?id=$($Matches[1])&export=download&confirm=t"
+    }
+    # https://drive.google.com/open?id=<ID>
+    if ($Link -match 'drive\.google\.com/open\?id=([A-Za-z0-9_-]+)') {
+        return "https://drive.usercontent.google.com/download?id=$($Matches[1])&export=download&confirm=t"
+    }
+    return $Link
+}
+
 function Get-PackageKind {
     param([string]$File)
 
-    $bytes = New-Object byte[] 6
+    $bytes = New-Object byte[] 8
     $stream = [System.IO.File]::OpenRead($File)
-    try { [void]$stream.Read($bytes, 0, 6) } finally { $stream.Dispose() }
+    try { [void]$stream.Read($bytes, 0, 8) } finally { $stream.Dispose() }
 
     if ($bytes[0] -eq 0x50 -and $bytes[1] -eq 0x4B) { return 'zip' }
-    if ($bytes[0] -eq 0x37 -and $bytes[1] -eq 0x7A) { return '7z' }
-    throw 'Formato do pacote nao reconhecido. Use um arquivo .zip ou .7z.'
+    if ($bytes[0] -eq 0x37 -and $bytes[1] -eq 0x7A -and $bytes[2] -eq 0xBC -and $bytes[3] -eq 0xAF) { return '7z' }
+    if ($bytes[0] -eq 0x52 -and $bytes[1] -eq 0x61 -and $bytes[2] -eq 0x72 -and $bytes[3] -eq 0x21) { return 'rar' }
+    throw 'Formato do pacote nao reconhecido. Use um arquivo .zip, .7z ou .rar.'
+}
+
+function Test-SevenZip {
+    try {
+        $null = Get-SevenZip
+        return $true
+    }
+    catch {
+        return $false
+    }
 }
 
 function Expand-Package {
@@ -67,17 +93,36 @@ function Expand-Package {
     )
 
     New-Item -ItemType Directory -Path $Target -Force | Out-Null
+    $kind = Get-PackageKind -File $File
 
-    if ((Get-PackageKind -File $File) -eq 'zip') {
+    if ($kind -eq 'zip' -and -not (Test-SevenZip)) {
         Expand-Archive -LiteralPath $File -DestinationPath $Target -Force
         return
     }
 
     $sevenZip = Get-SevenZip
-    & $sevenZip x $File "-o$Target" -y | Out-Null
+    if ($kind -ne 'zip') {
+        Write-Host "Pacote $kind grande: a extracao pode levar varios minutos..."
+    }
+    & $sevenZip x $File "-o$Target" -y
     if ($LASTEXITCODE -ne 0) {
         throw "7-Zip retornou codigo $LASTEXITCODE."
     }
+}
+
+function Find-AssetFolder {
+    param([string]$Root)
+
+    $candidate = Join-Path $Root '[-KronnosMods]'
+    if (Test-Path -LiteralPath $candidate) { return $candidate }
+
+    # Pacote completo: KronnosCore\server-data\resources\[-KronnosMods]
+    $match = Get-ChildItem -LiteralPath $Root -Recurse -Directory -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -eq '[-KronnosMods]' } |
+        Select-Object -First 1
+
+    if ($match) { return $match.FullName }
+    return $null
 }
 
 $downloaded = $false
@@ -85,11 +130,19 @@ $staging = $null
 $package = $null
 
 if ($PSCmdlet.ParameterSetName -eq 'Url') {
+    $downloadUrl = Resolve-DownloadUrl -Link $Url
     $package = Join-Path ([System.IO.Path]::GetTempPath()) ('kronnos-assets-' + [Guid]::NewGuid().ToString('N') + '.bin')
     $downloaded = $true
-    Write-Host "Baixando pacote de $Url"
-    $headers = @{ 'User-Agent' = 'KronnosCore-installer' }
-    Invoke-WebRequest -Uri $Url -Headers $headers -OutFile $package -MaximumRedirection 10
+    Write-Host "Baixando pacote de $downloadUrl"
+    Write-Host 'Arquivos de ~5 GB podem levar bastante tempo, dependendo da conexao.'
+    $client = New-Object System.Net.WebClient
+    try {
+        $client.Headers.Add('User-Agent', 'KronnosCore-installer')
+        $client.DownloadFile($downloadUrl, $package)
+    }
+    finally {
+        $client.Dispose()
+    }
 }
 else {
     if (-not (Test-Path -LiteralPath $Archive)) {
@@ -115,9 +168,14 @@ try {
     Write-Host "Extraindo $([System.IO.Path]::GetFileName($package))..."
     Expand-Package -File $package -Target $staging
 
-    $source = Join-Path $staging '[-KronnosMods]'
-    if (-not (Test-Path -LiteralPath $source)) {
+    $source = Find-AssetFolder -Root $staging
+    if (-not $source) {
         # Pacote criado a partir do conteudo da pasta, sem a pasta raiz.
+        $nested = Get-ChildItem -LiteralPath $staging -Directory -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -eq 'KronnosCore' }
+        if ($nested) {
+            throw 'A pasta [-KronnosMods] nao foi encontrada dentro do pacote completo. Verifique se o RAR esta integro.'
+        }
         $source = $staging
     }
 

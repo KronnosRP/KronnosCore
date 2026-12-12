@@ -8,6 +8,7 @@
 [![FiveM](https://img.shields.io/badge/FiveM-build%202802-orange.svg)](https://fivem.net)
 [![Banco](https://img.shields.io/badge/banco-MySQL%20%2F%20MariaDB-4479A1.svg)](https://mariadb.org)
 [![Versão](https://img.shields.io/badge/vers%C3%A3o-v1.0.0-green.svg)](CHANGELOG.md)
+[![Pacote completo](https://img.shields.io/badge/download-pacote%20completo%20%2B%20mods-2ea44f?logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1k8QAi_tgYtXJ836i1VwRzvZ0YksFToj9/view?usp=sharing)
 
 [Visão geral](#visão-geral) • [Funcionalidades](#funcionalidades) • [Instalação](#instalação) • [Configuração](#configuração) • [Documentação](#documentação)
 
@@ -23,11 +24,11 @@ O código é publicado para uso em servidor próprio, estudo técnico e adaptaç
 
 | Indicador | Valor |
 |---|---:|
-| Recursos versionados | 58 |
+| Recursos versionados | 60 |
 | Recursos no pacote de assets | 43 |
-| Recursos com NUI | 40 |
+| Recursos com NUI | 42 |
 | Tabelas no schema SQL | 26 |
-| Pacote de assets | ~5,5 GB (ZIP no Google Drive) |
+| Pacote completo (código + mods) | ~5,5 GB (RAR no Google Drive) |
 | Versão | v1.0.0 |
 
 > A presença de um recurso no repositório não significa que ele foi validado em servidor real. O estado de cada módulo está em [docs/AUDITORIA.md](docs/AUDITORIA.md).
@@ -78,7 +79,7 @@ O código é publicado para uso em servidor próprio, estudo técnico e adaptaç
 | `[kronnos_module]` | 4 | `Kronnos_conce`, `Kronnos_garagem`, `Kronnos_tuning`, `kronnos_config` |
 | `[Kronnos_scripts]` | 45 | inventário, HUD, empregos, guard, admin, polícia, ilegal, utilitários |
 | `[smartphone]` | 1 | smartphone NUI completo |
-| `[-KronnosMods]` | 43 | mapas, viaturas, fardas, favelas e interiores (ZIP no Drive) |
+| `[-KronnosMods]` | 43 | mapas, viaturas, fardas, favelas e interiores (RAR completo ou ZIP de assets no Drive) |
 
 ## Requisitos
 
@@ -88,24 +89,39 @@ O código é publicado para uso em servidor próprio, estudo técnico e adaptaç
 | Banco | MySQL 5.7+ ou MariaDB 10.4+ |
 | Chave | `sv_licenseKey` própria, obtida no Cfx.re |
 | Sistema | Windows Server ou Linux com artifacts correspondentes |
-| Disco | ~8 GB livres (código + assets + banco) |
+| Disco | ~8 GB para uso; ~12 GB livres durante a extração do pacote completo |
 | Node.js | 18+ apenas para APIs auxiliares (`lafyapi`, `KronnosBot`) |
-| 7-Zip | Opcional, necessário apenas para pacotes `.7z` |
+| 7-Zip | Necessário para `.7z` e `.rar`; recomendado para `.zip` |
 
 ## Instalação
 
-### 1. Baixe o código
+Escolha uma das opções. O resultado final é o mesmo; muda o que já vem pronto no download.
+
+### Opção 1 — pacote completo (código + mods)
+
+Indicado para quem quer subir a base rapidamente, sem clonar o repositório e sem instalar os assets em separado.
+
+[![Baixar pacote completo](https://img.shields.io/badge/Google%20Drive-KronnosCore.rar%20(~5,5%20GB)-2ea44f?logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1k8QAi_tgYtXJ836i1VwRzvZ0YksFToj9/view?usp=sharing)
+
+O `KronnosCore.rar` já contém `server-data`, todos os recursos versionados e a pasta `[-KronnosMods]` completa.
+
+1. Baixe e extraia o arquivo (7-Zip ou WinRAR).
+2. Copie a pasta extraída para o diretório do servidor.
+3. Crie as configurações locais (passo 3 abaixo). O pacote pode incluir um `server.cfg` da máquina de origem: **substitua a chave Cfx.re, a conexão MySQL e os webhooks por valores seus**.
+4. Importe o banco e inicie o artifact.
+
+> O pacote completo é um snapshot. O repositório Git é a fonte oficial do código; correções chegam primeiro nele.
+
+### Opção 2 — clonar o repositório e instalar os assets
+
+Indicado para acompanhar atualizações via Git.
 
 ```powershell
 git clone https://github.com/MamuteRP/KronnosCore.git
 cd KronnosCore
 ```
 
-Também é possível baixar o ZIP do repositório e extrair.
-
-### 2. Instale os assets
-
-O pacote `[-KronnosMods]` (~5,5 GB) é distribuído separadamente no Google Drive. Veja [Assets grandes](#assets-grandes).
+O código do repositório tem ~105 MB. A pasta `[-KronnosMods]` (~5,5 GB) não é versionada e precisa ser instalada à parte, com o instalador descrito em [Assets grandes](#assets-grandes). Também é possível baixar o ZIP do repositório pelo GitHub e extrair.
 
 ### 3. Crie as configurações locais
 
@@ -130,35 +146,39 @@ Passo a passo detalhado: [docs/INSTALACAO.md](docs/INSTALACAO.md).
 
 ## Assets grandes
 
-A pasta `server-data/resources/[-KronnosMods]` contém mapas, viaturas, fardas e favelas. Por causa do tamanho (~5,5 GB), ela **não é versionada no Git** e é publicada como um ZIP no Google Drive.
+| Pacote | Conteúdo | Tamanho |
+|---|---|---:|
+| `KronnosCore.rar` | código + `server-data` + `[-KronnosMods]` | ~5,5 GB |
+| `KronnosMods.zip` | apenas `[-KronnosMods]` | ~5,3 GB |
 
-1. Baixe o pacote `KronnosMods.zip` no link informado pela Kronnos Solutions (descrição do repositório ou Discord).
-2. Extraia com o instalador:
+O pacote completo fica no Google Drive: [KronnosCore.rar](https://drive.google.com/file/d/1k8QAi_tgYtXJ836i1VwRzvZ0YksFToj9/view?usp=sharing). O ZIP só com os assets é uma extração desse pacote, gerada com `scripts/build-package.ps1` e distribuída sob demanda no Discord. Hash de referência do ZIP validado localmente:
 
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -Archive C:\Downloads\KronnosMods.zip
+```text
+ca6d20a13c21381b72f722714b30eab8f562652c89d9fa907095d1dbeeedfb95  KronnosMods.zip
 ```
 
-O script extrai em `server-data\resources\[-KronnosMods]` e aceita `.zip` ou `.7z`, com ou sem a pasta `[-KronnosMods]` na raiz do arquivo.
+O instalador aceita o RAR completo e extrai apenas a pasta `[-KronnosMods]`:
 
-Conferência de integridade (opcional):
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -Archive C:\Downloads\KronnosCore.rar
+```
+
+Ou baixa direto do Google Drive (o link de compartilhamento é convertido em download):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 `
+  -Url "https://drive.google.com/file/d/1k8QAi_tgYtXJ836i1VwRzvZ0YksFToj9/view?usp=sharing"
+```
+
+Conferência de integridade (opcional), quando o hash for divulgado:
 
 ```powershell
 Get-FileHash C:\Downloads\KronnosMods.zip -Algorithm SHA256
 ```
 
-Guarde o hash exibido. Se um hash for divulgado junto ao download, compare os dois valores antes de extrair.
+O script extrai em `server-data\resources\[-KronnosMods]`, aceita `.zip`, `.7z` e `.rar` e localiza a pasta mesmo quando o pacote vem aninhado (`KronnosCore\server-data\resources\[-KronnosMods]`).
 
-Download direto pelo instalador (quando o link estiver disponível):
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 `
-  -Url "https://drive.usercontent.google.com/download?id=ID_DO_ARQUIVO&export=download&confirm=t"
-```
-
-Instalação manual: extraia o ZIP e copie a pasta `[-KronnosMods]` para `server-data\resources`.
-
-> O pacote tem cerca de 5,5 GB e passa por validação antes de ser publicado. Enquanto o link definitivo não estiver no repositório, solicite o acesso no Discord da comunidade. Nunca versione o ZIP no Git.
+> O pacote tem cerca de 5,5 GB: reserve ~12 GB livres durante a extração. Nunca versione o RAR ou o ZIP no Git.
 
 ## Configuração
 
@@ -223,7 +243,7 @@ KronnosCore/
 │   ├── server.cfg.example        # modelo público de configuração
 │   └── start.bat
 ├── docs/                         # auditoria, instalação, arquitetura e créditos
-├── scripts/                      # instalador dos assets
+├── scripts/                      # instalador dos assets e empacotador do release
 ├── SECURITY.md                   # política de segurança
 ├── CHANGELOG.md
 ├── LICENSE
@@ -234,12 +254,12 @@ KronnosCore/
 
 ### `scripts/install-assets.ps1`
 
-Instala o pacote de assets baixado do Google Drive.
+Instala os assets a partir do pacote baixado do Google Drive (RAR completo, ZIP de assets ou 7z).
 
 | Parâmetro | Descrição |
 |---|---|
-| `-Archive <arquivo>` | caminho do `.zip` ou `.7z` baixado |
-| `-Url <link>` | baixa o pacote direto de um link |
+| `-Archive <arquivo>` | caminho do `.zip`, `.7z` ou `.rar` baixado |
+| `-Url <link>` | baixa o pacote direto de um link (aceita link de compartilhamento do Drive) |
 | `-Sha256 <hash>` | confere a integridade antes de extrair |
 | `-Destination <pasta>` | destino (padrão: `server-data\resources`) |
 | `-Force` | substitui uma instalação existente |
@@ -248,14 +268,26 @@ Instala o pacote de assets baixado do Google Drive.
 Exemplos:
 
 ```powershell
-# arquivo local
-powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -Archive C:\Downloads\KronnosMods.zip
+# arquivo local ou pacote completo
+powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -Archive C:\Downloads\KronnosCore.rar
 
 # link direto + hash
 powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -Url "https://..." -Sha256 0123abcd...
 
 # reinstalar
 powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -Archive C:\Downloads\KronnosMods.zip -Force
+```
+
+### `scripts/build-package.ps1`
+
+Gera o pacote completo para publicação no Google Drive, sem `server.cfg`, `smartphone/config.json`, `build/`, cache, logs, `node_modules` e `.git`. O script recusa o resultado se encontrar credenciais no arquivo final.
+
+```powershell
+# ZIP completo (código + mods)
+powershell -ExecutionPolicy Bypass -File scripts\build-package.ps1 -Output C:\BASE\KronnosCore.rar
+
+# somente os assets, sem o código
+powershell -ExecutionPolicy Bypass -File scripts\build-package.ps1 -AssetsOnly -Output C:\BASE\KronnosMods.zip
 ```
 
 ## Segurança

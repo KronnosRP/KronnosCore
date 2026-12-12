@@ -2,6 +2,24 @@
 
 Todas as mudanças relevantes deste projeto serão documentadas neste arquivo.
 
+## Não lançado — pacote completo e instalador (2026-12-12)
+
+### Distribuição
+
+- README agora oferece duas formas de instalação: pacote completo (`KronnosCore.rar`, ~5,5 GB, já com `[-KronnosMods]`) e clone do repositório com os assets à parte.
+- Publicado o link do pacote completo no Google Drive e divulgado o SHA-256 de referência do `KronnosMods.zip`.
+- `scripts/install-assets.ps1` passou a aceitar `.rar`, links de compartilhamento do Google Drive e pacotes com a pasta `[-KronnosMods]` aninhada.
+- Novo `scripts/build-package.ps1`: gera o pacote público sem `server.cfg`, `smartphone/config.json`, `.git`, `build/`, cache, logs e `node_modules`, com validação de conteúdo e hash SHA-256.
+
+### Documentação
+
+- `INSTALACAO.md`, `ARQUITETURA.md` e `GUIA_PUBLICACAO.md` atualizados para as duas opções de download.
+- Contagens do README corrigidas: 60 recursos versionados e 42 com NUI.
+
+### Segurança
+
+- Documentado que o pacote completo não deve ser publicado direto da pasta de instalação: use `scripts/build-package.ps1` para remover credenciais antes de subir ao Drive.
+
 ## Não lançado — preparação para publicação (2026-12-12)
 
 ### Segurança

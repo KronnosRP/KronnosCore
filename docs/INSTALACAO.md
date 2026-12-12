@@ -8,21 +8,32 @@
 - Chave Cfx.re.
 - Node.js somente para APIs auxiliares opcionais.
 
-## 1. Preparar o diretório
+## 1. Escolher o pacote
+
+| Opção | O que baixar | Quando usar |
+|---|---|---|
+| Completo | `KronnosCore.rar` (~5,5 GB) no [Google Drive](https://drive.google.com/file/d/1k8QAi_tgYtXJ836i1VwRzvZ0YksFToj9/view?usp=sharing) | subir rápido, sem Git; já inclui `[-KronnosMods]` |
+| Git + assets | repositório (~105 MB) + assets (~5,5 GB) | acompanhar atualizações e correções |
+
+## 2. Preparar o diretório
 
 Faça backup da instalação atual e copie `server-data` para o diretório de dados do seu servidor FiveM.
 
-## 2. Instalar os assets
+> O pacote completo pode trazer um `server.cfg` da máquina de origem. Substitua a chave Cfx.re, a conexão MySQL e os webhooks por valores seus antes de iniciar.
 
-O pacote `server-data/resources/[-KronnosMods]` (~5,5 GB) não está no Git. Baixe `KronnosMods.zip` no Google Drive e extraia com:
+## 3. Instalar os assets (opção Git)
+
+O pacote `server-data/resources/[-KronnosMods]` (~5,5 GB) não está no Git. O instalador aceita o RAR completo ou um ZIP/7z só com os assets:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -Archive C:\Downloads\KronnosMods.zip
+powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -Archive C:\Downloads\KronnosCore.rar
 ```
 
-O script também aceita um link direto (`-Url`) e a verificação de integridade (`-Sha256`). Na instalação manual, basta extrair o ZIP e copiar a pasta `[-KronnosMods]` para `server-data\resources`.
+Ou pule esta etapa se você baixou o pacote completo e já tem a pasta `[-KronnosMods]` em `server-data\resources`.
 
-## 3. Criar configurações locais
+O script também aceita um link do Google Drive (`-Url`) e a verificação de integridade (`-Sha256`). Na instalação manual, basta extrair o pacote e copiar a pasta `[-KronnosMods]` para `server-data\resources`.
+
+## 4. Criar configurações locais
 
 ```text
 server-data/server.cfg.example -> server-data/server.cfg
@@ -31,7 +42,7 @@ server-data/resources/[smartphone]/smartphone/config.example.json -> config.json
 
 Os arquivos reais são ignorados pelo Git.
 
-## 4. Configurar o banco
+## 5. Configurar o banco
 
 Crie o banco e importe:
 
@@ -45,7 +56,7 @@ Configure a conexão em `server.cfg`:
 set mysql_connection_string "mysql://USUARIO:SENHA@127.0.0.1/DATABASE"
 ```
 
-## 5. Configurar o servidor
+## 6. Configurar o servidor
 
 Preencha:
 
@@ -57,15 +68,15 @@ Preencha:
 
 Não reutilize chaves ou webhooks presentes em uma instalação pública.
 
-## 6. Validar recursos
+## 7. Validar recursos
 
 Confira os `ensure` em `server.cfg` e confirme que os diretórios referenciados existem. Recursos com arquivos ausentes são registrados em `docs/AUDITORIA.md`.
 
-## 7. Iniciar
+## 8. Iniciar
 
 Inicie o servidor FiveM com o artifact compatível e o `server.cfg` local. Observe o console para erros de manifest, dependência, banco ou asset.
 
-## 8. Verificação mínima
+## 9. Verificação mínima
 
 - Conexão ao banco concluída.
 - vRP carregado.
