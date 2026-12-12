@@ -8,7 +8,6 @@
 [![FiveM](https://img.shields.io/badge/FiveM-build%202802-orange.svg)](https://fivem.net)
 [![Banco](https://img.shields.io/badge/banco-MySQL%20%2F%20MariaDB-4479A1.svg)](https://mariadb.org)
 [![Versão](https://img.shields.io/badge/vers%C3%A3o-v1.0.0-green.svg)](CHANGELOG.md)
-[![Download](https://img.shields.io/badge/download-assets%20%2B%20mods-2ea44f?logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1k8QAi_tgYtXJ836i1VwRzvZ0YksFToj9/view?usp=sharing)
 
 [Visão geral](#visão-geral) • [Funcionalidades](#funcionalidades) • [Instalação](#instalação) • [Configuração](#configuração) • [Documentação](#documentação)
 
@@ -133,7 +132,7 @@ Passo a passo detalhado: [docs/INSTALACAO.md](docs/INSTALACAO.md).
 
 A pasta `server-data/resources/[-KronnosMods]` contém mapas, viaturas, fardas e favelas. Por causa do tamanho (~5,5 GB), ela **não é versionada no Git** e é publicada como um ZIP no Google Drive.
 
-1. Baixe o [pacote de assets no Google Drive](https://drive.google.com/file/d/1k8QAi_tgYtXJ836i1VwRzvZ0YksFToj9/view?usp=sharing) — arquivo `KronnosMods.zip`.
+1. Baixe o pacote `KronnosMods.zip` no link informado pela Kronnos Solutions (descrição do repositório ou Discord).
 2. Extraia com o instalador:
 
 ```powershell
@@ -150,16 +149,16 @@ Get-FileHash C:\Downloads\KronnosMods.zip -Algorithm SHA256
 
 Guarde o hash exibido. Se um hash for divulgado junto ao download, compare os dois valores antes de extrair.
 
-Download direto pelo instalador:
+Download direto pelo instalador (quando o link estiver disponível):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 `
-  -Url "https://drive.usercontent.google.com/download?id=1k8QAi_tgYtXJ836i1VwRzvZ0YksFToj9&export=download&confirm=t"
+  -Url "https://drive.usercontent.google.com/download?id=ID_DO_ARQUIVO&export=download&confirm=t"
 ```
 
 Instalação manual: extraia o ZIP e copie a pasta `[-KronnosMods]` para `server-data\resources`.
 
-> O pacote tem cerca de 5,5 GB. Se o Drive exibir aviso de cota excedida, faça uma cópia do arquivo na sua conta ou tente o download mais tarde. Nunca versione o ZIP no Git.
+> O pacote tem cerca de 5,5 GB e passa por validação antes de ser publicado. Enquanto o link definitivo não estiver no repositório, solicite o acesso no Discord da comunidade. Nunca versione o ZIP no Git.
 
 ## Configuração
 
