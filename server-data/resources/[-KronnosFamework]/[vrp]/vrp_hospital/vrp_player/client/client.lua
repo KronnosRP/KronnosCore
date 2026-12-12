@@ -2608,7 +2608,7 @@ Citizen.CreateThread(function()
         SetDiscordRichPresenceAction(
             1,
             "💬 Discord",
-            "https://discord.gg/S2dMBN7uFD"
+            "https://discord.gg/rDCXcctEjV"
         )
 
         Citizen.Wait(60000)

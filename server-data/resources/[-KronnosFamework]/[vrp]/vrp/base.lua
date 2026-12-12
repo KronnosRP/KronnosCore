@@ -376,11 +376,11 @@ AddEventHandler("queue:playerConnecting",function(source,ids,name,setKickReason,
 						deferrals.done()
 					end
 				else
-					deferrals.done("Você não possui visto na cidade! [ Adquira seu visto em: https://discord.gg/S2dMBN7uFD Realizando whitlist e informando o seu: ][ ID: "..user_id.." ]")
+					deferrals.done("Você não possui visto na cidade! [ Adquira seu visto em: https://discord.gg/rDCXcctEjV Realizando whitlist e informando o seu: ][ ID: "..user_id.." ]")
 					TriggerEvent("queue:playerConnectingRemoveQueues",ids)
 				end
 			else
-				deferrals.done("Você foi banido! [ Mais informações em: https://discord.gg/S2dMBN7uFD ] ")
+				deferrals.done("Você foi banido! [ Mais informações em: https://discord.gg/rDCXcctEjV ] ")
 				TriggerEvent("queue:playerConnectingRemoveQueues",ids)
 			end
 		else

@@ -362,7 +362,7 @@ O código próprio da Kronnos Solutions é disponibilizado sob a licença **MIT*
 
 ## Comunidade
 
-- Discord: <https://discord.gg/S2dMBN7uFD>
+- Discord: <https://discord.gg/rDCXcctEjV>
 - Empresa: Kronnos Solutions
 - Desenvolvedor: Kronnos
 

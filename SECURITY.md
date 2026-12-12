@@ -14,7 +14,7 @@ Não abra issue pública para vulnerabilidades exploráveis. Envie um relato pri
 - impacto esperado;
 - sugestão de correção, se houver.
 
-Canal: mensagem direta para a staff no Discord da Kronnos Solutions — https://discord.gg/S2dMBN7uFD.
+Canal: mensagem direta para a staff no Discord da Kronnos Solutions — https://discord.gg/rDCXcctEjV.
 
 Você receberá confirmação de recebimento em até 7 dias. Correções são publicadas no repositório e registradas no `CHANGELOG.md`, com crédito ao autor do relato quando autorizado.
 
