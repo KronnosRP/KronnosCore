@@ -23,11 +23,15 @@ param(
     [Parameter(ParameterSetName = 'Local', Mandatory = $true)]
     [string]$PartsDirectory,
 
-    [string]$Destination = (Join-Path (Split-Path -Parent $PSScriptRoot) 'server-data\resources'),
+    [string]$Destination,
     [switch]$KeepArchive
 )
 
 $ErrorActionPreference = 'Stop'
+
+# $PSScriptRoot pode vir vazio na avaliacao dos defaults do param no PowerShell 5.1.
+$scriptDir = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
+if (-not $Destination) { $Destination = Join-Path (Split-Path -Parent $scriptDir) 'server-data\resources' }
 
 function Find-SevenZip {
     $candidates = @(
@@ -39,7 +43,7 @@ function Find-SevenZip {
     if (-not $candidates) {
         throw '7-Zip nao encontrado. Instale em https://7-zip.org/ e rode novamente.'
     }
-    return $candidates[0]
+    return @($candidates)[0]
 }
 
 function Test-Checksums {

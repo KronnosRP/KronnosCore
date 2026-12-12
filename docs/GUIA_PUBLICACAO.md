@@ -59,6 +59,14 @@ O GitHub recomenda repositórios abaixo de 1 GB e limita cada asset de Release a
 
 ## 4. Primeiro commit
 
+O commit inicial já foi criado localmente:
+
+```text
+aba2ee2 chore: prepare KronnosCore for public release
+```
+
+Para conferir o estado a qualquer momento:
+
 ```powershell
 $repo = 'C:\BASE\KronnosCore'
 git -C $repo status
@@ -67,18 +75,19 @@ git -C $repo check-ignore -v "server-data/resources/[smartphone]/smartphone/conf
 git -C $repo check-ignore -v "server-data/resources/[-KronnosMods]/"
 ```
 
-Limpe objetos órfãos do repositório local antes do commit:
+Se precisar refazer o índice, limpe objetos órfãos antes de commitar:
 
 ```powershell
 git -C $repo gc --prune=now
-```
-
-Adicione, revise e crie o commit:
-
-```powershell
 git -C $repo add .
 git -C $repo status
 git -C $repo commit -m "chore: prepare KronnosCore for public release"
+```
+
+Crie a tag da versão depois do commit final:
+
+```powershell
+git -C $repo tag -a v1.0.0 -m "KronnosCore v1.0.0"
 ```
 
 ## 5. Criar o repositório remoto

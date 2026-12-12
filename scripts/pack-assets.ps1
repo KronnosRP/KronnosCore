@@ -13,14 +13,21 @@
 
 [CmdletBinding()]
 param(
-    [string]$Source = (Join-Path (Split-Path -Parent $PSScriptRoot) 'server-data\resources\[-KronnosMods]'),
-    [string]$Output = (Join-Path (Split-Path -Parent $PSScriptRoot) 'assets-release'),
+    [string]$Source,
+    [string]$Output,
     [string]$ArchiveName = 'KronnosMods.7z',
     [string]$VolumeSize = '1800m',
     [int]$CompressionLevel = 5
 )
 
 $ErrorActionPreference = 'Stop'
+
+# $PSScriptRoot pode vir vazio na avaliacao dos defaults do param no PowerShell 5.1.
+$scriptDir = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
+$repoRoot = Split-Path -Parent $scriptDir
+
+if (-not $Source) { $Source = Join-Path $repoRoot 'server-data\resources\[-KronnosMods]' }
+if (-not $Output) { $Output = Join-Path $repoRoot 'assets-release' }
 
 function Find-SevenZip {
     $candidates = @(
@@ -32,7 +39,7 @@ function Find-SevenZip {
     if (-not $candidates) {
         throw '7-Zip nao encontrado. Instale em https://7-zip.org/ e rode novamente.'
     }
-    return $candidates[0]
+    return @($candidates)[0]
 }
 
 $sevenZip = Find-SevenZip

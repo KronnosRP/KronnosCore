@@ -131,6 +131,8 @@ Instalação automática (baixa a release `latest`, confere os hashes e extrai):
 powershell -ExecutionPolicy Bypass -File scripts\install-assets.ps1 -Repo SEU_USUARIO/KronnosCore
 ```
 
+Substitua `SEU_USUARIO` pelo dono do repositório publicado.
+
 Instalação manual: baixe todas as partes `KronnosMods.7z.001`, `.002`, ... e o `SHA256SUMS.txt` da release e execute:
 
 ```powershell
@@ -159,6 +161,10 @@ Consulte:
 
 - [docs/DEPENDENCIAS.md](docs/DEPENDENCIAS.md)
 - [docs/CREDITOS.md](docs/CREDITOS.md)
+
+## Segurança
+
+Encontrou uma vulnerabilidade? Siga a [política de segurança](SECURITY.md). Evite abrir issue pública para falhas exploráveis.
 
 ## Licença
 

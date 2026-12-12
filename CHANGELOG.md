@@ -28,6 +28,7 @@ Todas as mudanças relevantes deste projeto serão documentadas neste arquivo.
 
 - Assets grandes (`[-KronnosMods]`, ~5,5 GB) passam a ser distribuídos por GitHub Releases, fora do histórico Git.
 - Adicionados `scripts/pack-assets.ps1` (partes de até 1,8 GB + SHA256) e `scripts/install-assets.ps1` (download, verificação e extração).
+- Scripts de distribuição validados com um pacote de teste: empacotamento, checksum e extração local aprovados.
 - `.gitignore` atualizado para excluir assets, arquivos compactados, banco runtime e históricos locais.
 
 ### Documentação

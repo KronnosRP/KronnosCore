@@ -108,10 +108,10 @@ O KronnosCore foi auditado, saneado e preparado para publicação no GitHub. O b
 ## Preparação para GitHub
 
 - Repositório local inicializado na branch `main`.
-- Estrutura, documentação, exemplos e scripts prontos.
-- Arquivos privados confirmados como ignorados.
+- Commit inicial criado com os 1.496 arquivos elegíveis; `server.cfg`, `config.json` e `[-KronnosMods]` ficaram fora do índice.
+- Scripts `pack-assets.ps1` e `install-assets.ps1` validados com um pacote de teste (empacotamento, checksum e extração).
 - Assets grandes fora do Git e prontos para empacotamento.
-- Publicação depende apenas de revisão de licenças, rotação de credenciais e teste real.
+- Publicação depende apenas de revisão de licenças, rotação de credenciais, teste real e envio ao repositório remoto.
 
 ## Testes realizados
 
