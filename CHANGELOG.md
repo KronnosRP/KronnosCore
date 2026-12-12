@@ -2,6 +2,12 @@
 
 Todas as mudanças relevantes deste projeto serão documentadas neste arquivo.
 
+## Não lançado — limpeza do repositório (2026-12-12)
+
+### Remoção
+
+- Pasta `docs/` removida do repositório. Instalação, configuração e solução de problemas continuam no `README.md`.
+
 ## Não lançado — pacote completo e instalador (2026-12-12)
 
 ### Distribuição

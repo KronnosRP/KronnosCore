@@ -40,4 +40,4 @@ Se você encontrar uma credencial real em qualquer arquivo do repositório, trat
 
 ## Arquivos maliciosos
 
-A base original continha backdoors e droppers, removidos antes da publicação. Os originais ficam em quarentena fora do repositório. Não restaure esses arquivos em produção. Detalhes em [docs/AUDITORIA.md](docs/AUDITORIA.md).
+A base original continha backdoors e droppers, removidos antes da publicação. Os originais ficam em quarentena fora do repositório. Não restaure esses arquivos em produção.

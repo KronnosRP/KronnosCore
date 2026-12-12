@@ -33,7 +33,7 @@ O código é publicado para uso em servidor próprio, estudo técnico e adaptaç
 | Pacote completo (código + mods) | ~5,5 GB (RAR no Google Drive) |
 | Versão | v1.0.0 |
 
-> A presença de um recurso no repositório não significa que ele foi validado em servidor real. O estado de cada módulo está em [docs/AUDITORIA.md](docs/AUDITORIA.md).
+> A presença de um recurso no repositório não significa que ele foi validado em servidor real.
 
 ## Funcionalidades
 
@@ -144,8 +144,6 @@ mysql -u USUARIO -p NOME_DO_BANCO < "server-data\[- APIs ]\[DataBase]\DATABASE.s
 
 Edite `server-data\server.cfg` com a chave Cfx.re, a conexão MySQL, os webhooks e os identificadores administrativos. Depois inicie o artifact FiveM apontando para o diretório `server-data`.
 
-Passo a passo detalhado: [docs/INSTALACAO.md](docs/INSTALACAO.md).
-
 ## Assets grandes
 
 | Pacote | Conteúdo | Tamanho |
@@ -214,7 +212,7 @@ Smartphone (`config.json`):
 - `client.db_driver`: driver do banco.
 - `token`: apenas se a integração exigir.
 
-KronnosGuard (`kronnos_guard/config.lua`) controla permissões de staff, módulos ativos, limites de risco e retenção de evidências. Detalhes em [docs/CONFIGURACAO.md](docs/CONFIGURACAO.md).
+KronnosGuard (`kronnos_guard/config.lua`) controla permissões de staff, módulos ativos, limites de risco e retenção de evidências.
 
 ## Banco de dados
 
@@ -244,7 +242,7 @@ KronnosCore/
 │   ├── [- APIs ]/                # DataBase, Spotify e chamada de vídeo
 │   ├── server.cfg.example        # modelo público de configuração
 │   └── start.bat
-├── docs/                         # auditoria, instalação, arquitetura e créditos
+├── assets/                       # identidade visual (logo e tile)
 ├── scripts/                      # instalador dos assets e empacotador do release
 ├── SECURITY.md                   # política de segurança
 ├── CHANGELOG.md
@@ -340,27 +338,23 @@ Convenções da base:
 
 | Documento | Conteúdo |
 |---|---|
-| [docs/INSTALACAO.md](docs/INSTALACAO.md) | instalação passo a passo |
-| [docs/CONFIGURACAO.md](docs/CONFIGURACAO.md) | convars, banco, webhooks e módulos |
-| [docs/ARQUITETURA.md](docs/ARQUITETURA.md) | organização dos recursos e fluxo de dados |
-| [docs/DEPENDENCIAS.md](docs/DEPENDENCIAS.md) | dependências e versões |
-| [docs/CREDITOS.md](docs/CREDITOS.md) | autores e licenças de terceiros |
-| [docs/AUDITORIA.md](docs/AUDITORIA.md) | achados e correções de segurança |
-| [docs/RELATORIO_FINAL.md](docs/RELATORIO_FINAL.md) | métricas e pendências |
-| [docs/GUIA_PUBLICACAO.md](docs/GUIA_PUBLICACAO.md) | publicação do repositório e dos assets |
+| [README.md](README.md) | visão geral, instalação, configuração e solução de problemas |
+| [SECURITY.md](SECURITY.md) | política de segurança e canal de contato |
+| [CHANGELOG.md](CHANGELOG.md) | histórico de mudanças |
+| [LICENSE](LICENSE) | licença do código próprio |
 | [SECURITY.md](SECURITY.md) | política de segurança |
 | [CHANGELOG.md](CHANGELOG.md) | histórico de mudanças |
 
 ## Licença
 
-O código próprio da Kronnos Solutions é disponibilizado sob a licença **MIT**. Componentes de terceiros continuam sujeitos às suas licenças originais (LGPL-3.0, AGPL-3.0, MIT ou não identificadas). Consulte [LICENSE](LICENSE) e [docs/CREDITOS.md](docs/CREDITOS.md) antes de redistribuir.
+O código próprio da Kronnos Solutions é disponibilizado sob a licença **MIT**. Componentes de terceiros continuam sujeitos às suas licenças originais (LGPL-3.0, AGPL-3.0, MIT ou não identificadas). Consulte [LICENSE](LICENSE) e os arquivos de licença de cada componente antes de redistribuir.
 
 ## Créditos
 
 - **Kronnos Solutions** — framework, módulos, scripts próprios e documentação.
 - **overextended** — oxmysql (LGPL-3.0).
 - **Michael Afrin** — PolyZone (MIT).
-- Autores de mapas, veículos, fardas e demais recursos de terceiros, conforme [docs/CREDITOS.md](docs/CREDITOS.md).
+- Autores de mapas, veículos, fardas e demais recursos de terceiros, conforme os arquivos de cada recurso.
 
 ## Comunidade
 
