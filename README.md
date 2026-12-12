@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/branding/logo-tile.png" alt="Kronnos Solutions" width="132" />
+
 # KronnosCore
 
 **Base FiveM vRP/VRPEX em português brasileiro**

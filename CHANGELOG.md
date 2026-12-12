@@ -15,6 +15,7 @@ Todas as mudanças relevantes deste projeto serão documentadas neste arquivo.
 
 - `INSTALACAO.md`, `ARQUITETURA.md` e `GUIA_PUBLICACAO.md` atualizados para as duas opções de download.
 - Contagens do README corrigidas: 60 recursos versionados e 42 com NUI.
+- Adicionada a identidade visual em `assets/branding` (logo transparente, tile para o README e guia de aplicação).
 
 ### Segurança
 
