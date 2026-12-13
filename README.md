@@ -247,7 +247,7 @@ Antes da publicação, a base passou por auditoria estática e revisão manual:
 
 Os arquivos originais maliciosos ficam em quarentena fora do repositório. Não restaure esses arquivos em produção.
 
-Encontrou uma vulnerabilidade? Reporte em privado para a staff no [Discord](https://discord.gg/rDCXcctEjV) e evite abrir issue pública para falhas exploráveis.
+Encontrou uma vulnerabilidade? Reporte em privado para a staff no [Discord](https://discord.gg/TfpvMZat87) e evite abrir issue pública para falhas exploráveis.
 
 ## Desenvolvimento
 
@@ -297,7 +297,7 @@ O código próprio da Kronnos Solutions é disponibilizado sob a licença **MIT*
 
 ## Comunidade
 
-- Discord: <https://discord.gg/rDCXcctEjV>
+- Discord: <https://discord.gg/TfpvMZat87>
 - Empresa: Kronnos Solutions
 - Desenvolvedor: Kronnos
 
