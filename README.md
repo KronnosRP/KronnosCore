@@ -217,13 +217,13 @@ O schema tem 26 tabelas, agrupadas por área:
 
 ### Instalação e wipe
 
-O arquivo `DATABASE.sql` cria o banco `kronnoscore` e as tabelas ausentes. Em uma instalação nova, o primeiro jogador recebe o **ID 2**. O vRP reserva o ID 1 para o grupo mestre. O ID 2 não recebe esse grupo automaticamente. Reimportar o schema preserva os registros e os contadores das tabelas existentes.
+O arquivo `DATABASE.sql` cria o banco `kronnoscore` e as tabelas ausentes. Em uma instalação nova ou após o wipe, o primeiro cadastro recebe o **ID 1**. O vRP atribui o grupo `dono` ao ID 1 no primeiro spawn. Faça o primeiro acesso com a conta do responsável antes de liberar o servidor ao público. Reimportar o schema preserva os registros e os contadores das tabelas existentes.
 
 **O arquivo `WIPE.sql` apaga os dados da base.** Use-o apenas para reiniciar a cidade em MariaDB 10.4 ou superior. Ele limpa as 26 tabelas principais e, se existirem, os dados de garagem e do Kronnos Guard, incluindo banimentos e configurações. O recurso de garagem recria as garagens padrão na inicialização. Tabelas de outros recursos ficam de fora.
 
 1. Pare o FXServer, faça um backup completo e teste a restauração em outro banco.
 2. No HeidiSQL, selecione `kronnoscore` e execute somente `server-data/[- APIs ]/[DataBase]/WIPE.sql`. Nunca adicione esse arquivo à inicialização.
-3. Confira o resultado esperado de 0 jogadores e próximo ID 2 antes de iniciar o FXServer. Os demais contadores voltam a 1.
+3. Confira o resultado esperado de 0 jogadores e próximo ID 1 antes de iniciar o FXServer. Os demais contadores voltam a 1.
 
 As exclusões são transacionais. A redefinição dos contadores ocorre depois do commit. Se essa etapa falhar, mantenha o servidor parado e verifique os contadores antes de liberar conexões.
 

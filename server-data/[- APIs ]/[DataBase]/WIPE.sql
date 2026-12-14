@@ -1,6 +1,6 @@
 -- WIPE TOTAL para MariaDB 10.4+. Execute somente com o servidor parado e backup verificado.
 -- Selecione o banco kronnoscore no HeidiSQL. Não inclua este arquivo na inicialização.
--- O ID 1 é reservado pelo vRP. Não crie um jogador fictício para ocupar esse ID.
+-- Após o wipe, o primeiro cadastro recebe o ID 1 e o grupo dono no primeiro spawn.
 
 DELIMITER //
 BEGIN NOT ATOMIC
@@ -42,7 +42,7 @@ BEGIN NOT ATOMIC
             SET core_tables = core_tables + 1;
         END IF;
         EXECUTE IMMEDIATE CONCAT('DELETE FROM `', tab.tbl, '`');
-        IF tab.next_id IS NOT NULL AND tab.tbl <> 'vrp_users' THEN
+        IF tab.next_id IS NOT NULL THEN
             SET counters = CONCAT(counters, tab.tbl, ',');
         END IF;
     END FOR;
@@ -52,7 +52,6 @@ BEGIN NOT ATOMIC
     COMMIT;
 
     -- ALTER TABLE faz commit implícito. Ajuste os contadores só após a limpeza completa.
-    ALTER TABLE vrp_users AUTO_INCREMENT = 2;
     WHILE counters <> '' DO
         SET target_name = SUBSTRING_INDEX(counters, ',', 1);
         EXECUTE IMMEDIATE CONCAT('ALTER TABLE `', target_name, '` AUTO_INCREMENT = 1');

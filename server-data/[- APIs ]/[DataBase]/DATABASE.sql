@@ -351,7 +351,7 @@ CREATE TABLE IF NOT EXISTS `vrp_user_vehicles` (
 
 -- Exportação de dados foi desmarcado.
 
--- O vRP reserva o ID 1 para o grupo mestre. Em banco novo, o primeiro jogador recebe o ID 2.
+-- O primeiro cadastro recebe o ID 1 e o grupo dono no primeiro spawn.
 CREATE TABLE IF NOT EXISTS `vrp_users` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `whitelisted` tinyint(1) DEFAULT NULL,
@@ -371,7 +371,7 @@ CREATE TABLE IF NOT EXISTS `vrp_users` (
   `Motivo_UNBAN` varchar(255) DEFAULT NULL,
   `health` int(11) DEFAULT 400,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 -- Exportação de dados foi desmarcado.
 
