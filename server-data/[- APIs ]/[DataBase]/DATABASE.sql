@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS `bank` (
   `value` int(50) NOT NULL,
   `type` varchar(255) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=53 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Exportação de dados foi desmarcado.
 
@@ -141,7 +141,7 @@ CREATE TABLE IF NOT EXISTS `police_logs` (
   `details` text DEFAULT NULL,
   `timestamp` datetime DEFAULT current_timestamp(),
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=236 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Exportação de dados foi desmarcado.
 
@@ -157,7 +157,7 @@ CREATE TABLE IF NOT EXISTS `tablet_ocorrencias` (
   `descricao` text NOT NULL,
   `data_criacao` timestamp NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=27 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Exportação de dados foi desmarcado.
 
@@ -175,7 +175,7 @@ CREATE TABLE IF NOT EXISTS `vrp_cameras` (
   `creator_id` int(11) DEFAULT NULL,
   `model` varchar(50) DEFAULT 'prop_cctv_cam_06a',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Exportação de dados foi desmarcado.
 
@@ -351,7 +351,7 @@ CREATE TABLE IF NOT EXISTS `vrp_user_vehicles` (
 
 -- Exportação de dados foi desmarcado.
 
--- Copiando estrutura para tabela kronnoscore.vrp_users
+-- O vRP reserva o ID 1 para o grupo mestre. Em banco novo, o primeiro jogador recebe o ID 2.
 CREATE TABLE IF NOT EXISTS `vrp_users` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `whitelisted` tinyint(1) DEFAULT NULL,
