@@ -1,0 +1,17 @@
+# Dados e histórico gerados localmente
+/history.json
+/smartphone/storage/videos/*
+/smartphone/metadata/*
+/jester/audios/*
+/jester/images/*
+/jester/videos/*
+!**/.gitkeep
+# Arquivos locais de código ofuscado com extensão JSON
+/*cl.json
+/*sv.json
+/*sv.json.json
+# Metadados do sistema e credenciais locais
+desktop.ini
+Thumbs.db
+.env
+.env.*

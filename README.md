@@ -10,7 +10,7 @@
 ![Versão](https://img.shields.io/badge/vers%C3%A3o-v1.0.0-green.svg)
 [![Pacote completo](https://img.shields.io/badge/download-pacote%20completo%20%2B%20mods-2ea44f?logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1k8QAi_tgYtXJ836i1VwRzvZ0YksFToj9/view?usp=sharing)
 
-[Visão geral](#visão-geral) • [Funcionalidades](#funcionalidades) • [Instalação](#instalação) • [Configuração](#configuração)
+[Visão geral](#visão-geral) • [Funcionalidades](#funcionalidades) • [Instalação](#instalação) • [htdocs e XAMPP](#htdocs-e-xampp) • [Configuração](#configuração)
 
 </div>
 
@@ -20,7 +20,7 @@
 
 O **KronnosCore** é uma base de servidor FiveM mantida pela **Kronnos Solutions**, construída sobre um framework **vRP/VRPEX** customizado e persistência em **MySQL/MariaDB via oxmysql**. O projeto reúne administração, inventário, economia, empregos, polícia, garagem, tuning, HUD, smartphone NUI e uma camada de proteção de servidor.
 
-O código é publicado para uso em servidor próprio, estudo técnico e adaptação. Configurações privadas, banco de dados de produção e assets de grande porte não fazem parte do histórico Git.
+O código é publicado para uso em servidor próprio, estudo técnico e adaptação. A pasta [`htdocs/`](htdocs/) reúne os arquivos web da base. Configurações privadas, banco de produção e o pacote de mods ficam fora do Git.
 
 | Indicador | Valor |
 |---|---:|
@@ -79,6 +79,7 @@ O código é publicado para uso em servidor próprio, estudo técnico e adaptaç
 | `[kronnos_module]` | 4 | `Kronnos_conce`, `Kronnos_garagem`, `Kronnos_tuning`, `kronnos_config` |
 | `[Kronnos_scripts]` | 45 | inventário, HUD, empregos, guard, admin, polícia, ilegal, utilitários |
 | `[smartphone]` | 1 | smartphone NUI completo |
+| [`htdocs/`](htdocs/) | — | imagens de itens e veículos, interfaces, áudio, vídeo e arquivos web do XAMPP |
 | `[-KronnosMods]` | 43 | mapas, viaturas, fardas, favelas e interiores (RAR completo ou ZIP de assets no Drive) |
 
 ## Requisitos
@@ -91,11 +92,13 @@ O código é publicado para uso em servidor próprio, estudo técnico e adaptaç
 | Sistema | Windows Server ou Linux com artifacts correspondentes |
 | Disco | ~8 GB para uso; ~12 GB livres durante a extração do pacote completo |
 | Node.js | 18+ apenas para APIs auxiliares (`lafyapi`, `KronnosBot`) |
+| Servidor web | Apache do XAMPP ou outro servidor HTTP para os arquivos estáticos. Os endpoints PHP exigem PHP. |
+| Git LFS | Para baixar o vídeo original de `htdocs/loadscreen/` ao clonar o projeto |
 | 7-Zip | Necessário para `.7z` e `.rar`; recomendado para `.zip` |
 
 ## Instalação
 
-Escolha uma das opções. O resultado final é o mesmo; muda o que já vem pronto no download.
+Escolha uma das opções e siga a seção [htdocs e XAMPP](#htdocs-e-xampp) para instalar os arquivos web.
 
 ### Opção 1 — pacote completo (código + mods)
 
@@ -107,6 +110,7 @@ O `KronnosCore.rar` já contém `server-data`, todos os recursos versionados e a
 
 1. Baixe e extraia o arquivo (7-Zip ou WinRAR).
 2. Copie a pasta extraída para o diretório do servidor.
+   Se o pacote não trouxer `htdocs`, baixe a pasta atual seguindo as instruções abaixo.
 3. Crie as configurações locais (passo 3 abaixo). O pacote pode incluir um `server.cfg` da máquina de origem: **substitua a chave Cfx.re, a conexão MySQL e os webhooks por valores seus**.
 4. Importe o banco e inicie o artifact.
 
@@ -117,17 +121,19 @@ O `KronnosCore.rar` já contém `server-data`, todos os recursos versionados e a
 Indicado para acompanhar atualizações via Git.
 
 ```powershell
+git lfs install
 git clone https://github.com/KronnosRP/KronnosCore.git
 cd KronnosCore
+git lfs pull
 ```
 
-O código do repositório tem ~105 MB. A pasta `[-KronnosMods]` (~5,5 GB) não é versionada e precisa ser extraída à parte (veja [Assets grandes](#assets-grandes)). Também é possível baixar o ZIP do repositório pelo GitHub e extrair.
+A pasta `htdocs` ocupa cerca de **820 MiB** com o vídeo original. A pasta `[-KronnosMods]` (~5,5 GB) precisa ser extraída à parte. Veja [Assets grandes](#assets-grandes).
 
 ### 3. Crie as configurações locais
 
 ```powershell
 Copy-Item server-data\server.cfg.example server-data\server.cfg
-Copy-Item "server-data\resources\[smartphone]\smartphone\config.example.json" "server-data\resources\[smartphone]\smartphone\config.json"
+Copy-Item -LiteralPath "server-data\resources\[smartphone]\smartphone\config.example.json" -Destination "server-data\resources\[smartphone]\smartphone\config.json"
 ```
 
 Os arquivos reais não devem ser versionados: eles contêm chave Cfx.re, conexão MySQL e webhooks.
@@ -141,6 +147,59 @@ mysql -u USUARIO -p NOME_DO_BANCO < "server-data\[- APIs ]\[DataBase]\DATABASE.s
 ### 5. Configure e inicie
 
 Edite `server-data\server.cfg` com a chave Cfx.re, a conexão MySQL, os webhooks e os identificadores administrativos. Depois inicie o artifact FiveM apontando para o diretório `server-data`.
+
+## htdocs e XAMPP
+
+O Apache entrega as imagens, os sons e os vídeos usados pelas interfaces do FiveM. Quando o inventário pede `http://localhost/inventario/agua.png`, por exemplo, o Apache procura `C:\xampp\htdocs\inventario\agua.png` na instalação padrão do Windows.
+
+| Pasta | O que contém |
+|---|---|
+| [inventario](htdocs/inventario/) e [veiculos](htdocs/veiculos/) | Ícones dos itens e fotos de veículos da garagem e da concessionária |
+| [nation](htdocs/nation/) | Imagens de criação de personagem, roupas, barbearia e tatuagens |
+| [apps](htdocs/apps/), [img](htdocs/img/) e [peds](htdocs/peds/) | Ícones, fundos, imagens e sons das interfaces |
+| [loading](htdocs/loading/) e [loadscreen](htdocs/loadscreen/) | Músicas, imagens e vídeo da tela de carregamento |
+| [jester](htdocs/jester/) e [smartphone](htdocs/smartphone/) | Integrações PHP e pastas de armazenamento vazias |
+
+### Baixar apenas o htdocs
+
+Se você já clonou o projeto com Git LFS, pule para a instalação. Se veio pelo pacote do Drive, abra o PowerShell em uma pasta livre e execute estes comandos com Git e [Git LFS](https://git-lfs.com/) instalados.
+
+```powershell
+git lfs install
+git clone --depth 1 --filter=blob:none --sparse https://github.com/KronnosRP/KronnosCore.git KronnosWeb
+cd KronnosWeb
+git sparse-checkout set htdocs
+git lfs pull --include="htdocs/loadscreen/video.mp4"
+```
+
+O [vídeo original](htdocs/loadscreen/video.mp4) tem **176.492.291 bytes**. Se você baixou um ZIP e encontrou um arquivo de texto pequeno no lugar do MP4, use o download acima ou baixe o vídeo pelo link e salve-o em `htdocs\loadscreen\video.mp4`.
+
+### Instalar no Windows
+
+1. Faça uma cópia de segurança de `C:\xampp\htdocs` se já usa o XAMPP. Abra a pasta `htdocs` baixada do GitHub.
+2. Copie para `C:\xampp\htdocs\` as pastas de mídia que usa. Para uma instalação local com todos os arquivos estáticos, execute o bloco abaixo **na pasta que contém o htdocs baixado**. Ele preserva arquivos que já existem no destino.
+
+```powershell
+$destino = 'C:\xampp\htdocs'
+$pastas = 'apps','arsenal','box','crafts','esq','hp','img','inventario','loading','loadscreen','mods','nation','openbox','peds','stock','veiculos'
+foreach ($pasta in $pastas) {
+    robocopy ".\htdocs\$pasta" "$destino\$pasta" /E /XC /XN /XO /R:1 /W:1 /XF .gitkeep
+    if ($LASTEXITCODE -ge 8) { throw "Falha ao copiar $pasta" }
+}
+robocopy '.\htdocs' $destino havanabanner.gif /XC /XN /XO /R:1 /W:1
+if ($LASTEXITCODE -ge 8) { throw 'Falha ao copiar o banner' }
+```
+
+3. Abra o **XAMPP Control Panel** e clique em **Start** ao lado de **Apache**. Teste [um item](http://localhost/inventario/agua.png) e [um veículo](http://localhost/veiculos/adder.png) no navegador. Se o Apache usa outra porta, inclua-a no endereço, por exemplo `http://localhost:8080/inventario/agua.png`.
+4. No `server-data/server.cfg`, ajuste a linha existente para os recursos que leem a convar de imagens.
+
+```cfg
+setr kronnos_image_server "http://localhost/inventario"
+```
+
+**Para outros jogadores**, use um endereço HTTPS acessível pelo cliente. Na interface de cada jogador, `localhost` aponta para o computador dele. Algumas interfaces usam URLs fixas, inclusive o inventário, a garagem e a concessionária. Procure por `localhost` e `127.0.0.1` nesses recursos e ajuste os caminhos de mídia. Mantenha as conexões locais do banco e das APIs como estão. Confira também diferenças de nome, como `/apps/` e `/smartphone/apps/`.
+
+**Privacidade e uploads.** A cópia pública preserva a estrutura das pastas, sem gravações de jogadores, histórico real ou código Lua ofuscado disfarçado de JSON. O [modelo de histórico](htdocs/history.example.json) começa vazio. O painel do XAMPP, `phpinfo.php` e os endpoints PHP ficam fora da cópia automática acima. Mantenha os arquivos administrativos em ambiente local. Antes de habilitar uploads, revise os endereços em `jester/config.php` e `smartphone/storage/upload.v2.php` e configure autenticação, limites de tamanho e validação de arquivos.
 
 ## Assets grandes
 
@@ -231,6 +290,11 @@ As exclusões são transacionais. A redefinição dos contadores ocorre depois d
 
 ```text
 KronnosCore/
+├── htdocs/                       # arquivos web do XAMPP
+│   ├── inventario/                # ícones dos itens
+│   ├── veiculos/                  # imagens dos veículos
+│   ├── nation/                    # personalização do personagem
+│   └── loadscreen/                # músicas e vídeo via Git LFS
 ├── server-data/
 │   ├── resources/
 │   │   ├── [-KronnosFamework]/   # vRP, oxmysql e integrações do núcleo
@@ -269,7 +333,7 @@ Para adicionar um recurso:
 4. Registre o recurso no `server.cfg` na ordem correta.
 5. Valide sintaxe, caminhos, exports e eventos antes de subir.
 
-> Este repositório não mantém `.gitignore`. Nunca use `git add .`: adicione apenas as pastas de recursos desejadas. `server.cfg`, `smartphone/config.json` e `[-KronnosMods]` não devem ser versionados.
+> O [`.gitignore` de htdocs](htdocs/.gitignore) cobre apenas os arquivos web locais. Adicione ao Git somente os arquivos que pretende publicar. Mantenha `server.cfg`, `smartphone/config.json` e `[-KronnosMods]` fora do repositório.
 
 Convenções da base:
 
@@ -285,6 +349,8 @@ Convenções da base:
 | Recurso não inicia | manifest, dependências e arquivos declarados |
 | Erro de banco | string MySQL, schema importado e permissões do usuário |
 | NUI em branco | `ui_page`, caminhos de `files` e console do cliente |
+| Ícones ou veículos sem imagem | [Teste o Apache](#htdocs-e-xampp), a porta, o endereço usado pela NUI e se existe uma pasta `htdocs\htdocs` por engano |
+| Vídeo de carregamento muito pequeno ou inválido | Execute `git lfs pull` e confira o tamanho de `htdocs/loadscreen/video.mp4` |
 | Webhook não envia | convar configurada e URL válida |
 | Asset não aparece | pasta `stream`, manifest e `[-KronnosMods]` instalado |
 | Smartphone sem funções | `config.json` criado a partir do exemplo |
