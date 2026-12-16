@@ -1,8 +1,8 @@
 -- --------------------------------------------------------
 -- Servidor:                     127.0.0.1
--- Versão do servidor:           10.4.32-MariaDB - mariadb.org binary distribution
+-- Versão do servidor:           13.1.2-MariaDB - MariaDB Server
 -- OS do Servidor:               Win64
--- HeidiSQL Versão:              12.14.0.7165
+-- HeidiSQL Versão:              12.23.0.7453
 -- --------------------------------------------------------
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
@@ -16,7 +16,7 @@
 
 
 -- Copiando estrutura do banco de dados para kronnoscore
-CREATE DATABASE IF NOT EXISTS `kronnoscore` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci */;
+CREATE DATABASE IF NOT EXISTS `kronnoscore` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE `kronnoscore`;
 
 -- Copiando estrutura para tabela kronnoscore.bank
@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS `bank` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Exportação de dados foi desmarcado.
+-- Copiando dados para a tabela kronnoscore.bank: ~0 rows (aproximadamente)
 
 -- Copiando estrutura para tabela kronnoscore.bank_transfer
 CREATE TABLE IF NOT EXISTS `bank_transfer` (
@@ -45,7 +45,7 @@ CREATE TABLE IF NOT EXISTS `bank_transfer` (
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Exportação de dados foi desmarcado.
+-- Copiando dados para a tabela kronnoscore.bank_transfer: ~0 rows (aproximadamente)
 
 -- Copiando estrutura para tabela kronnoscore.bjornstriper
 CREATE TABLE IF NOT EXISTS `bjornstriper` (
@@ -53,7 +53,7 @@ CREATE TABLE IF NOT EXISTS `bjornstriper` (
   `Fundos` int(11) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Exportação de dados foi desmarcado.
+-- Copiando dados para a tabela kronnoscore.bjornstriper: ~0 rows (aproximadamente)
 
 -- Copiando estrutura para tabela kronnoscore.cc_boletim
 CREATE TABLE IF NOT EXISTS `cc_boletim` (
@@ -71,7 +71,135 @@ CREATE TABLE IF NOT EXISTS `cc_boletim` (
   PRIMARY KEY (`token`)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
--- Exportação de dados foi desmarcado.
+-- Copiando dados para a tabela kronnoscore.cc_boletim: ~0 rows (aproximadamente)
+
+-- Copiando estrutura para tabela kronnoscore.kg_admin_actions
+CREATE TABLE IF NOT EXISTS `kg_admin_actions` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `admin_source` int(11) DEFAULT NULL,
+  `admin_name` varchar(128) NOT NULL,
+  `admin_user_id` varchar(64) DEFAULT NULL,
+  `action` varchar(64) NOT NULL,
+  `target_source` int(11) DEFAULT NULL,
+  `target_name` varchar(128) DEFAULT NULL,
+  `target_user_id` varchar(64) DEFAULT NULL,
+  `details_json` longtext DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `idx_kg_admin_created` (`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
+-- Copiando dados para a tabela kronnoscore.kg_admin_actions: ~0 rows (aproximadamente)
+
+-- Copiando estrutura para tabela kronnoscore.kg_bans
+CREATE TABLE IF NOT EXISTS `kg_bans` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `ban_id` varchar(64) NOT NULL,
+  `player_name` varchar(128) NOT NULL,
+  `user_id` varchar(64) DEFAULT NULL,
+  `license` varchar(128) DEFAULT NULL,
+  `license2` varchar(128) DEFAULT NULL,
+  `discord` varchar(128) DEFAULT NULL,
+  `fivem` varchar(128) DEFAULT NULL,
+  `steam` varchar(128) DEFAULT NULL,
+  `live` varchar(128) DEFAULT NULL,
+  `xbl` varchar(128) DEFAULT NULL,
+  `ip_hash` varchar(128) DEFAULT NULL,
+  `reason` varchar(512) NOT NULL,
+  `evidence_json` longtext DEFAULT NULL,
+  `risk_score` int(11) NOT NULL DEFAULT 0,
+  `banned_by` varchar(128) NOT NULL,
+  `ban_type` enum('temp','permanent') NOT NULL,
+  `expires_at` datetime DEFAULT NULL,
+  `active` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_kg_ban_id` (`ban_id`),
+  KEY `idx_kg_ban_license` (`license`),
+  KEY `idx_kg_ban_discord` (`discord`),
+  KEY `idx_kg_ban_user` (`user_id`),
+  KEY `idx_kg_ban_active` (`active`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
+-- Copiando dados para a tabela kronnoscore.kg_bans: ~0 rows (aproximadamente)
+
+-- Copiando estrutura para tabela kronnoscore.kg_config
+CREATE TABLE IF NOT EXISTS `kg_config` (
+  `key` varchar(128) NOT NULL,
+  `value_json` longtext NOT NULL,
+  `updated_by` varchar(128) NOT NULL,
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
+-- Copiando dados para a tabela kronnoscore.kg_config: ~0 rows (aproximadamente)
+
+-- Copiando estrutura para tabela kronnoscore.kg_detections
+CREATE TABLE IF NOT EXISTS `kg_detections` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `player_name` varchar(128) NOT NULL,
+  `source` int(11) NOT NULL,
+  `user_id` varchar(64) DEFAULT NULL,
+  `license` varchar(128) DEFAULT NULL,
+  `detection_type` varchar(96) NOT NULL,
+  `severity` varchar(16) NOT NULL,
+  `risk_score_added` int(11) NOT NULL,
+  `details_json` longtext DEFAULT NULL,
+  `coords_json` text DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `idx_kg_detection_license` (`license`),
+  KEY `idx_kg_detection_type` (`detection_type`),
+  KEY `idx_kg_detection_created` (`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
+-- Copiando dados para a tabela kronnoscore.kg_detections: ~0 rows (aproximadamente)
+
+-- Copiando estrutura para tabela kronnoscore.kg_logs
+CREATE TABLE IF NOT EXISTS `kg_logs` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `log_type` varchar(64) NOT NULL,
+  `message` varchar(512) NOT NULL,
+  `data_json` longtext DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `idx_kg_log_type` (`log_type`),
+  KEY `idx_kg_log_created` (`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
+-- Copiando dados para a tabela kronnoscore.kg_logs: ~0 rows (aproximadamente)
+
+-- Copiando estrutura para tabela kronnoscore.kg_trusted_players
+CREATE TABLE IF NOT EXISTS `kg_trusted_players` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `identifier_type` varchar(32) NOT NULL,
+  `identifier_value` varchar(128) NOT NULL,
+  `note` varchar(256) DEFAULT NULL,
+  `added_by` varchar(128) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `active` tinyint(1) NOT NULL DEFAULT 1,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_kg_trusted_identifier` (`identifier_type`,`identifier_value`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+
+-- Copiando dados para a tabela kronnoscore.kg_trusted_players: ~0 rows (aproximadamente)
+
+-- Copiando estrutura para tabela kronnoscore.kronnos_garages_data
+CREATE TABLE IF NOT EXISTS `kronnos_garages_data` (
+  `id` varchar(50) NOT NULL,
+  `name` varchar(100) DEFAULT NULL,
+  `blip_coords` longtext DEFAULT NULL,
+  `spawn_coords` longtext DEFAULT NULL,
+  `blip_sprite` int(11) DEFAULT NULL,
+  `blip_color` int(11) DEFAULT NULL,
+  `slots` int(11) DEFAULT NULL,
+  `type` varchar(50) DEFAULT 'public',
+  `permission` varchar(100) DEFAULT '',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Copiando dados para a tabela kronnoscore.kronnos_garages_data: ~0 rows (aproximadamente)
 
 -- Copiando estrutura para tabela kronnoscore.mirtin_homes
 CREATE TABLE IF NOT EXISTS `mirtin_homes` (
@@ -88,7 +216,7 @@ CREATE TABLE IF NOT EXISTS `mirtin_homes` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
--- Exportação de dados foi desmarcado.
+-- Copiando dados para a tabela kronnoscore.mirtin_homes: ~0 rows (aproximadamente)
 
 -- Copiando estrutura para tabela kronnoscore.mirtin_users_homes
 CREATE TABLE IF NOT EXISTS `mirtin_users_homes` (
@@ -104,7 +232,7 @@ CREATE TABLE IF NOT EXISTS `mirtin_users_homes` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
--- Exportação de dados foi desmarcado.
+-- Copiando dados para a tabela kronnoscore.mirtin_users_homes: ~0 rows (aproximadamente)
 
 -- Copiando estrutura para tabela kronnoscore.police_bulletins
 CREATE TABLE IF NOT EXISTS `police_bulletins` (
@@ -118,7 +246,7 @@ CREATE TABLE IF NOT EXISTS `police_bulletins` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Exportação de dados foi desmarcado.
+-- Copiando dados para a tabela kronnoscore.police_bulletins: ~0 rows (aproximadamente)
 
 -- Copiando estrutura para tabela kronnoscore.police_fines
 CREATE TABLE IF NOT EXISTS `police_fines` (
@@ -131,7 +259,7 @@ CREATE TABLE IF NOT EXISTS `police_fines` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Exportação de dados foi desmarcado.
+-- Copiando dados para a tabela kronnoscore.police_fines: ~0 rows (aproximadamente)
 
 -- Copiando estrutura para tabela kronnoscore.police_logs
 CREATE TABLE IF NOT EXISTS `police_logs` (
@@ -143,7 +271,7 @@ CREATE TABLE IF NOT EXISTS `police_logs` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Exportação de dados foi desmarcado.
+-- Copiando dados para a tabela kronnoscore.police_logs: ~0 rows (aproximadamente)
 
 -- Copiando estrutura para tabela kronnoscore.tablet_ocorrencias
 CREATE TABLE IF NOT EXISTS `tablet_ocorrencias` (
@@ -159,7 +287,7 @@ CREATE TABLE IF NOT EXISTS `tablet_ocorrencias` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Exportação de dados foi desmarcado.
+-- Copiando dados para a tabela kronnoscore.tablet_ocorrencias: ~0 rows (aproximadamente)
 
 -- Copiando estrutura para tabela kronnoscore.vrp_cameras
 CREATE TABLE IF NOT EXISTS `vrp_cameras` (
@@ -177,7 +305,7 @@ CREATE TABLE IF NOT EXISTS `vrp_cameras` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Exportação de dados foi desmarcado.
+-- Copiando dados para a tabela kronnoscore.vrp_cameras: ~0 rows (aproximadamente)
 
 -- Copiando estrutura para tabela kronnoscore.vrp_homes_permissions
 CREATE TABLE IF NOT EXISTS `vrp_homes_permissions` (
@@ -188,7 +316,7 @@ CREATE TABLE IF NOT EXISTS `vrp_homes_permissions` (
   PRIMARY KEY (`home`,`owner`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Exportação de dados foi desmarcado.
+-- Copiando dados para a tabela kronnoscore.vrp_homes_permissions: ~0 rows (aproximadamente)
 
 -- Copiando estrutura para tabela kronnoscore.vrp_logs
 CREATE TABLE IF NOT EXISTS `vrp_logs` (
@@ -200,14 +328,14 @@ CREATE TABLE IF NOT EXISTS `vrp_logs` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Exportação de dados foi desmarcado.
+-- Copiando dados para a tabela kronnoscore.vrp_logs: ~0 rows (aproximadamente)
 
 -- Copiando estrutura para tabela kronnoscore.vrp_multas
 CREATE TABLE IF NOT EXISTS `vrp_multas` (
   `multas` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Exportação de dados foi desmarcado.
+-- Copiando dados para a tabela kronnoscore.vrp_multas: ~0 rows (aproximadamente)
 
 -- Copiando estrutura para tabela kronnoscore.vrp_priority
 CREATE TABLE IF NOT EXISTS `vrp_priority` (
@@ -215,7 +343,7 @@ CREATE TABLE IF NOT EXISTS `vrp_priority` (
   `steam` varchar(50) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Exportação de dados foi desmarcado.
+-- Copiando dados para a tabela kronnoscore.vrp_priority: ~0 rows (aproximadamente)
 
 -- Copiando estrutura para tabela kronnoscore.vrp_prison
 CREATE TABLE IF NOT EXISTS `vrp_prison` (
@@ -224,7 +352,7 @@ CREATE TABLE IF NOT EXISTS `vrp_prison` (
   PRIMARY KEY (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Exportação de dados foi desmarcado.
+-- Copiando dados para a tabela kronnoscore.vrp_prison: ~0 rows (aproximadamente)
 
 -- Copiando estrutura para tabela kronnoscore.vrp_shops
 CREATE TABLE IF NOT EXISTS `vrp_shops` (
@@ -239,9 +367,9 @@ CREATE TABLE IF NOT EXISTS `vrp_shops` (
   `vault` int(11) DEFAULT NULL,
   `maxvault` int(11) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Exportação de dados foi desmarcado.
+-- Copiando dados para a tabela kronnoscore.vrp_shops: ~0 rows (aproximadamente)
 
 -- Copiando estrutura para tabela kronnoscore.vrp_srv_data
 CREATE TABLE IF NOT EXISTS `vrp_srv_data` (
@@ -250,7 +378,7 @@ CREATE TABLE IF NOT EXISTS `vrp_srv_data` (
   PRIMARY KEY (`dkey`)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
--- Exportação de dados foi desmarcado.
+-- Copiando dados para a tabela kronnoscore.vrp_srv_data: ~0 rows (aproximadamente)
 
 -- Copiando estrutura para tabela kronnoscore.vrp_user_data
 CREATE TABLE IF NOT EXISTS `vrp_user_data` (
@@ -261,7 +389,7 @@ CREATE TABLE IF NOT EXISTS `vrp_user_data` (
   CONSTRAINT `fk_user_data_users` FOREIGN KEY (`user_id`) REFERENCES `vrp_users` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
--- Exportação de dados foi desmarcado.
+-- Copiando dados para a tabela kronnoscore.vrp_user_data: ~0 rows (aproximadamente)
 
 -- Copiando estrutura para tabela kronnoscore.vrp_user_fines
 CREATE TABLE IF NOT EXISTS `vrp_user_fines` (
@@ -270,7 +398,7 @@ CREATE TABLE IF NOT EXISTS `vrp_user_fines` (
   PRIMARY KEY (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Exportação de dados foi desmarcado.
+-- Copiando dados para a tabela kronnoscore.vrp_user_fines: ~0 rows (aproximadamente)
 
 -- Copiando estrutura para tabela kronnoscore.vrp_user_homes
 CREATE TABLE IF NOT EXISTS `vrp_user_homes` (
@@ -281,7 +409,7 @@ CREATE TABLE IF NOT EXISTS `vrp_user_homes` (
   CONSTRAINT `fk_user_homes_users` FOREIGN KEY (`user_id`) REFERENCES `vrp_users` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
--- Exportação de dados foi desmarcado.
+-- Copiando dados para a tabela kronnoscore.vrp_user_homes: ~0 rows (aproximadamente)
 
 -- Copiando estrutura para tabela kronnoscore.vrp_user_identities
 CREATE TABLE IF NOT EXISTS `vrp_user_identities` (
@@ -304,7 +432,7 @@ CREATE TABLE IF NOT EXISTS `vrp_user_identities` (
   CONSTRAINT `fk_user_identities_users` FOREIGN KEY (`user_id`) REFERENCES `vrp_users` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
--- Exportação de dados foi desmarcado.
+-- Copiando dados para a tabela kronnoscore.vrp_user_identities: ~0 rows (aproximadamente)
 
 -- Copiando estrutura para tabela kronnoscore.vrp_user_ids
 CREATE TABLE IF NOT EXISTS `vrp_user_ids` (
@@ -315,7 +443,7 @@ CREATE TABLE IF NOT EXISTS `vrp_user_ids` (
   CONSTRAINT `fk_user_ids_users` FOREIGN KEY (`user_id`) REFERENCES `vrp_users` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
--- Exportação de dados foi desmarcado.
+-- Copiando dados para a tabela kronnoscore.vrp_user_ids: ~0 rows (aproximadamente)
 
 -- Copiando estrutura para tabela kronnoscore.vrp_user_moneys
 CREATE TABLE IF NOT EXISTS `vrp_user_moneys` (
@@ -326,7 +454,7 @@ CREATE TABLE IF NOT EXISTS `vrp_user_moneys` (
   CONSTRAINT `fk_user_moneys_users` FOREIGN KEY (`user_id`) REFERENCES `vrp_users` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
--- Exportação de dados foi desmarcado.
+-- Copiando dados para a tabela kronnoscore.vrp_user_moneys: ~0 rows (aproximadamente)
 
 -- Copiando estrutura para tabela kronnoscore.vrp_user_vehicles
 CREATE TABLE IF NOT EXISTS `vrp_user_vehicles` (
@@ -349,9 +477,9 @@ CREATE TABLE IF NOT EXISTS `vrp_user_vehicles` (
   CONSTRAINT `fk_user_vehicles_users` FOREIGN KEY (`user_id`) REFERENCES `vrp_users` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
--- Exportação de dados foi desmarcado.
+-- Copiando dados para a tabela kronnoscore.vrp_user_vehicles: ~0 rows (aproximadamente)
 
--- O primeiro cadastro recebe o ID 1 e o grupo dono no primeiro spawn.
+-- Copiando estrutura para tabela kronnoscore.vrp_users
 CREATE TABLE IF NOT EXISTS `vrp_users` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `whitelisted` tinyint(1) DEFAULT NULL,
@@ -373,7 +501,7 @@ CREATE TABLE IF NOT EXISTS `vrp_users` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
--- Exportação de dados foi desmarcado.
+-- Copiando dados para a tabela kronnoscore.vrp_users: ~0 rows (aproximadamente)
 
 /*!40103 SET TIME_ZONE=IFNULL(@OLD_TIME_ZONE, 'system') */;
 /*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;

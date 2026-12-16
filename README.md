@@ -27,7 +27,7 @@ O código é publicado para uso em servidor próprio, estudo técnico e adaptaç
 | Recursos versionados | 60 |
 | Recursos no pacote de assets | 43 |
 | Recursos com NUI | 42 |
-| Tabelas no schema SQL | 26 |
+| Tabelas no schema SQL | 33 |
 | Pacote completo (código + mods) | ~5,5 GB (RAR no Google Drive) |
 | Versão | v1.0.0 |
 
@@ -39,7 +39,7 @@ O código é publicado para uso em servidor próprio, estudo técnico e adaptaç
 - vRP/VRPEX customizado com Proxy/Tunnel, grupos, permissões e itens.
 - Driver `vrp_oxmysql` com pool de conexões e transações.
 - Identidades, multas, prisão, casas, lojas, baús e logs de auditoria.
-- Schema SQL único em `server-data/[- APIs ]/[DataBase]/DATABASE.sql`.
+- Banco inicial em [KRONNOSCORE.sql](server-data/%5B-%20APIs%20%5D/%5BDataBase%5D/KRONNOSCORE.sql), com as tabelas de garagem e do Kronnos Guard.
 
 **Administração e staff**
 - `ks_admin` com comandos, punições e gestão de jogadores.
@@ -87,7 +87,7 @@ O código é publicado para uso em servidor próprio, estudo técnico e adaptaç
 | Item | Detalhe |
 |---|---|
 | Servidor | Artifact FiveM atualizado, build de GTA V **2802** (definido no exemplo) |
-| Banco | MySQL 5.7+ ou MariaDB 10.4+ |
+| Banco | MariaDB com suporte a `utf8mb4_uca1400_ai_ci`. Importação testada no MariaDB 10.11.19. |
 | Chave | `sv_licenseKey` própria, obtida no Cfx.re |
 | Sistema | Windows Server ou Linux com artifacts correspondentes |
 | Disco | ~8 GB para uso; ~12 GB livres durante a extração do pacote completo |
@@ -140,9 +140,15 @@ Os arquivos reais não devem ser versionados: eles contêm chave Cfx.re, conexã
 
 ### 4. Importe o banco
 
-```powershell
-mysql -u USUARIO -p NOME_DO_BANCO < "server-data\[- APIs ]\[DataBase]\DATABASE.sql"
+No HeidiSQL, conecte-se ao MariaDB, abra **Arquivo → Carregar arquivo SQL** e selecione [KRONNOSCORE.sql](server-data/%5B-%20APIs%20%5D/%5BDataBase%5D/KRONNOSCORE.sql). Execute o arquivo inteiro e atualize a lista de bancos. Em uma instalação nova, o banco `kronnoscore` deve aparecer com **33 tabelas**.
+
+Também é possível importar pelo Prompt de Comando do Windows (`cmd.exe`), na raiz do projeto. Substitua `USUARIO` pelo seu usuário do MariaDB.
+
+```bat
+mariadb -u USUARIO -p < "server-data\[- APIs ]\[DataBase]\KRONNOSCORE.sql"
 ```
+
+Em `server.cfg`, substitua `DATABASE` por `kronnoscore` na conexão. **Não execute `WIPE.sql` durante a instalação.** Esse arquivo apaga dados.
 
 ### 5. Configure e inicie
 
@@ -247,7 +253,7 @@ As configurações ficam em `server-data/server.cfg` (privado) e nos arquivos `c
 Banco de dados:
 
 ```cfg
-set mysql_connection_string "mysql://USUARIO:SENHA@127.0.0.1/DATABASE"
+set mysql_connection_string "mysql://USUARIO:SENHA@127.0.0.1/kronnoscore"
 set mysql_slow_query_warning 200
 set mysql_debug false
 set mysql_transaction_isolation_level 2
@@ -264,7 +270,7 @@ KronnosGuard (`kronnos_guard/config.lua`) controla permissões de staff, módulo
 
 ## Banco de dados
 
-O schema tem 26 tabelas, agrupadas por área:
+O arquivo `KRONNOSCORE.sql` cria 33 tabelas vazias.
 
 | Área | Tabelas |
 |---|---|
@@ -273,10 +279,14 @@ O schema tem 26 tabelas, agrupadas por área:
 | Polícia | `police_bulletins`, `police_fines`, `police_logs`, `tablet_ocorrencias`, `vrp_prison`, `vrp_cameras`, `vrp_priority` |
 | Economia | `bank`, `bank_transfer`, `vrp_shops`, `vrp_multas`, `vrp_user_fines` |
 | Conteúdo | `bjornstriper`, `cc_boletim` |
+| Garagem | `kronnos_garages_data` |
+| Kronnos Guard | `kg_admin_actions`, `kg_bans`, `kg_config`, `kg_detections`, `kg_logs`, `kg_trusted_players` |
 
 ### Instalação e wipe
 
-O arquivo `DATABASE.sql` cria o banco `kronnoscore` e as tabelas ausentes. Em uma instalação nova ou após o wipe, o primeiro cadastro recebe o **ID 1**. O vRP atribui o grupo `dono` ao ID 1 no primeiro spawn. Faça o primeiro acesso com a conta do responsável antes de liberar o servidor ao público. Reimportar o schema preserva os registros e os contadores das tabelas existentes.
+O arquivo `KRONNOSCORE.sql` cria o banco `kronnoscore` e as tabelas ausentes. O comando `CREATE TABLE IF NOT EXISTS` mantém a estrutura, os registros e os contadores das tabelas já existentes. Para atualizar uma instalação anterior, faça um backup e confira as diferenças de estrutura antes de importar.
+
+Em uma instalação nova ou após o wipe, o primeiro cadastro recebe o **ID 1**. O vRP atribui o grupo `dono` ao ID 1 no primeiro spawn. Faça o primeiro acesso com a conta do responsável antes de liberar o servidor ao público.
 
 **O arquivo `WIPE.sql` apaga os dados da base.** Use-o apenas para reiniciar a cidade em MariaDB 10.4 ou superior. Ele limpa as 26 tabelas principais e, se existirem, os dados de garagem e do Kronnos Guard, incluindo banimentos e configurações. O recurso de garagem recria as garagens padrão na inicialização. Tabelas de outros recursos ficam de fora.
 
@@ -348,6 +358,7 @@ Convenções da base:
 |---|---|
 | Recurso não inicia | manifest, dependências e arquivos declarados |
 | Erro de banco | string MySQL, schema importado e permissões do usuário |
+| `Unknown collation: utf8mb4_uca1400_ai_ci` | Confira a versão do servidor com `SELECT VERSION();`. Use uma versão compatível do MariaDB, como a 10.11.19 testada. |
 | NUI em branco | `ui_page`, caminhos de `files` e console do cliente |
 | Ícones ou veículos sem imagem | [Teste o Apache](#htdocs-e-xampp), a porta, o endereço usado pela NUI e se existe uma pasta `htdocs\htdocs` por engano |
 | Vídeo de carregamento muito pequeno ou inválido | Execute `git lfs pull` e confira o tamanho de `htdocs/loadscreen/video.mp4` |
