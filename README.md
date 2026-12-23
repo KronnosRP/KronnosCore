@@ -9,6 +9,7 @@
 [![Banco](https://img.shields.io/badge/banco-MySQL%20%2F%20MariaDB-4479A1.svg)](https://mariadb.org)
 ![Versão](https://img.shields.io/badge/vers%C3%A3o-v1.0.0-green.svg)
 [![Pacote completo](https://img.shields.io/badge/download-pacote%20completo%20%2B%20mods-2ea44f?logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1k8QAi_tgYtXJ836i1VwRzvZ0YksFToj9/view?usp=sharing)
+[![Baixar somente htdocs para XAMPP](https://img.shields.io/badge/download-htdocs%20%7C%20ZIP%20796%20MiB-0969da?logo=github&logoColor=white)](https://github.com/KronnosRP/KronnosCore/releases/download/htdocs-62e52d4/KronnosCore-htdocs.zip)
 
 [Visão geral](#visão-geral) • [Funcionalidades](#funcionalidades) • [Instalação](#instalação) • [htdocs e XAMPP](#htdocs-e-xampp) • [Configuração](#configuração)
 
@@ -105,12 +106,13 @@ Escolha uma das opções e siga a seção [htdocs e XAMPP](#htdocs-e-xampp) para
 Indicado para quem quer subir a base rapidamente, sem clonar o repositório e sem instalar os assets em separado.
 
 [![Baixar pacote completo](https://img.shields.io/badge/Google%20Drive-KronnosCore.rar%20(~5,5%20GB)-2ea44f?logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1k8QAi_tgYtXJ836i1VwRzvZ0YksFToj9/view?usp=sharing)
+[![Baixar somente htdocs para XAMPP](https://img.shields.io/badge/download-htdocs%20%7C%20ZIP%20796%20MiB-0969da?logo=github&logoColor=white)](https://github.com/KronnosRP/KronnosCore/releases/download/htdocs-62e52d4/KronnosCore-htdocs.zip)
 
 O `KronnosCore.rar` já contém `server-data`, todos os recursos versionados e a pasta `[-KronnosMods]` completa.
 
 1. Baixe e extraia o arquivo (7-Zip ou WinRAR).
 2. Copie a pasta extraída para o diretório do servidor.
-   Se o pacote não trouxer `htdocs`, baixe a pasta atual seguindo as instruções abaixo.
+   Se o pacote não trouxer `htdocs`, use o botão azul acima e siga a [instalação no Windows](#instalar-no-windows).
 3. Crie as configurações locais (passo 3 abaixo). O pacote pode incluir um `server.cfg` da máquina de origem: **substitua a chave Cfx.re, a conexão MySQL e os webhooks por valores seus**.
 4. Importe o banco e inicie o artifact.
 
@@ -168,7 +170,15 @@ O Apache entrega as imagens, os sons e os vídeos usados pelas interfaces do Fiv
 
 ### Baixar apenas o htdocs
 
-Se você já clonou o projeto com Git LFS, pule para a instalação. Se veio pelo pacote do Drive, abra o PowerShell em uma pasta livre e execute estes comandos com Git e [Git LFS](https://git-lfs.com/) instalados.
+[![Baixar somente htdocs para XAMPP](https://img.shields.io/badge/download-htdocs%20%7C%20ZIP%20796%20MiB-0969da?logo=github&logoColor=white)](https://github.com/KronnosRP/KronnosCore/releases/download/htdocs-62e52d4/KronnosCore-htdocs.zip)
+
+O ZIP inclui a pasta `htdocs/` com o vídeo original da tela de carregamento. Extraia o arquivo em uma pasta temporária e siga a [instalação no Windows](#instalar-no-windows). Não é preciso instalar o Git LFS para usar o ZIP.
+
+[Conferir SHA-256 do ZIP](https://github.com/KronnosRP/KronnosCore/releases/download/htdocs-62e52d4/KronnosCore-htdocs.zip.sha256) · [Ver arquivos e detalhes da versão](https://github.com/KronnosRP/KronnosCore/releases/tag/htdocs-62e52d4)
+
+#### Alternativa com Git LFS
+
+Se você já clonou o projeto com Git LFS, pule para a instalação. Para obter a versão mais recente de `htdocs` diretamente do repositório, abra o PowerShell em uma pasta livre com Git e [Git LFS](https://git-lfs.com/) instalados.
 
 ```powershell
 git lfs install
@@ -178,7 +188,7 @@ git sparse-checkout set htdocs
 git lfs pull --include="htdocs/loadscreen/video.mp4"
 ```
 
-O [vídeo original](htdocs/loadscreen/video.mp4) tem **176.492.291 bytes**. Se você baixou um ZIP e encontrou um arquivo de texto pequeno no lugar do MP4, use o download acima ou baixe o vídeo pelo link e salve-o em `htdocs\loadscreen\video.mp4`.
+O [vídeo original](htdocs/loadscreen/video.mp4) tem **176.492.291 bytes**. Se você baixou um ZIP e encontrou um arquivo de texto pequeno no lugar do MP4, use o botão azul de download do htdocs ou baixe o vídeo pelo link e salve-o em `htdocs\loadscreen\video.mp4`.
 
 ### Instalar no Windows
 
